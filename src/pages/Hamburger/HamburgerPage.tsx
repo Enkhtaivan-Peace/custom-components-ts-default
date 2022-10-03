@@ -4,7 +4,7 @@ import React from "react";
 const HamburgerPage = () => {
   return (
     <div>
-      <Hamburger />
+      <Hamburger bg="#edf59a" />
     </div>
   );
 };

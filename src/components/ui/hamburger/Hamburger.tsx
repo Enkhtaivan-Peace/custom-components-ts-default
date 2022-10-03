@@ -6,17 +6,16 @@ const HamburgerCss = styled(motion.div)<{ open: boolean }>`
   width: 60px;
   height: 45px;
   position: relative;
-  margin: 50px auto;
   transform: rotate(0deg);
   transition: 0.5s ease-in-out;
   cursor: pointer;
 `;
-const Line = styled.span<{ open: boolean }>`
+const Line = styled.span<{ open: boolean; bg?: string }>`
   display: block;
   position: absolute;
   height: 9px;
   width: 100%;
-  background: #d3531a;
+  background: ${({ bg }) => (bg ? bg : "#8138e8")};
   border-radius: 9px;
   opacity: 1;
   left: 0;
@@ -34,19 +33,21 @@ const Line = styled.span<{ open: boolean }>`
     top: ${({ open }) => (open ? 15 : 36)}px;
     transform: rotate(${({ open }) => (open ? "-45deg" : "0deg")});
   }
-  &.open {
-  }
 `;
-const Hamburger = () => {
+
+interface IHamburger {
+  bg?: string;
+}
+const Hamburger: React.FC<IHamburger> = ({ bg }) => {
   const [open, setOpen] = useState<boolean>(false);
   const openMenu = useCallback(() => {
     setOpen((prev) => !prev);
   }, [open]);
   return (
     <HamburgerCss onClick={openMenu} open={open}>
-      <Line open={open} />
-      <Line open={open} />
-      <Line open={open} />
+      <Line open={open} bg={bg} />
+      <Line open={open} bg={bg} />
+      <Line open={open} bg={bg} />
     </HamburgerCss>
   );
 };

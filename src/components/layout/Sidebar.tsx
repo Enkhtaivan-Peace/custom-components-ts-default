@@ -1,14 +1,42 @@
 import React from "react";
-import { IMargin } from "styles/styledFunctions";
+import { useWindowSize } from "usehooks-ts";
+import Menu from "components/ui/menu/Menu";
+import { IMargin, IPadding } from "styles/styledFunctions";
 import { layoutPadding, SidebarCss } from "./layoutCss";
+
 interface ISidebar {
   width?: number;
   margin?: IMargin;
+  padding?: IPadding;
 }
-const Sidebar: React.FC<ISidebar> = ({ width, margin }) => {
+const Sidebar: React.FC<ISidebar> = ({ width, margin, padding }) => {
+  const windowSize = useWindowSize();
+  const sidebarVariants = {
+    hidden: {
+      opacity: 0,
+      x: "-100vw",
+    },
+    visible: {
+      opacity: 1,
+      x: 0,
+    },
+    exit: {
+      width: 0,
+      x: "-200vw",
+      transition: { ease: "easeInOut" },
+    },
+  };
   return (
-    <SidebarCss width={width} margin={margin} padding={layoutPadding}>
-      Sidebar
+    <SidebarCss
+      variants={sidebarVariants}
+      initial="hidden"
+      animate={windowSize.width < 900 ? "exit" : "visible"}
+      exit="exit"
+      width={width}
+      margin={margin}
+      padding={padding}
+    >
+      <Menu />
     </SidebarCss>
   );
 };

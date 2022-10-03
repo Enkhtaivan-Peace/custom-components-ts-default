@@ -4,16 +4,24 @@ import { OrderedListPage, HomePage, HamburgerPage } from "pages/_index";
 const AllRoutes = () => {
   const routes = [
     {
+      path: "/",
+      element: <HomePage />,
+    },
+    {
       path: "/hamburger",
       element: <HamburgerPage />,
     },
     {
-      path: "/orderedList",
-      element: <OrderedListPage />,
+      path: "/form",
+      element: <HamburgerPage />,
     },
     {
-      path: "/",
-      element: <HomePage />,
+      path: "/table",
+      element: <HamburgerPage />,
+    },
+    {
+      path: "/list",
+      element: <OrderedListPage />,
     },
   ];
   const mainRouters = useRoutes(routes);
