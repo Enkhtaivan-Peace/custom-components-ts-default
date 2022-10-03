@@ -1,0 +1,39 @@
+@font-face {
+  font-family: "NotoSansBold";
+  src: url(./NotoSansDisplay-Bold.ttf);
+}
+@font-face {
+  font-family: "NotoSansExtraBold";
+  src: url(./NotoSansDisplay-ExtraBold.ttf);
+}
+@font-face {
+  font-family: "NotoSansExtraLight";
+  src: url(./NotoSansDisplay-ExtraLight.ttf);
+}
+
+@font-face {
+  font-family: "NotoSansLight";
+  src: url(./NotoSansDisplay-Light.ttf);
+}
+@font-face {
+  font-family: "NotoSansMedium";
+  src: url(./NotoSansDisplay-Medium.ttf);
+}
+@font-face {
+  font-family: "NotoSansRegular";
+  src: url(./NotoSansDisplay-Regular.ttf);
+}
+@font-face {
+  font-family: "NotoSansSemiBold";
+  src: url(./NotoSansDisplay-SemiBold.ttf);
+}
+
+@font-face {
+  font-family: "NotoSansThin";
+  src: url(./NotoSansDisplay-Thin.ttf);
+}
+
+@font-face {
+  font-family: "NotoSansThinItalic";
+  src: url(./NotoSansDisplay-ThinItalic.ttf);
+}

@@ -1,0 +1,78 @@
+import { createGlobalStyle } from 'styled-components'
+import 'assets/fonts/font-face.css'
+import { IDefaultTheme } from './theme'
+
+const GlobalStyle = createGlobalStyle`
+    :root{
+         // 480px - 1280px -ийн хооронд fluid 
+        //font-family
+        --font-bold: ${(props) =>
+        (props.theme as IDefaultTheme).fontFamily.bold};
+        --font-semi-bold: ${(props) =>
+        (props.theme as IDefaultTheme).fontFamily.semiBold};
+        --font-extra-bold: ${(props) =>
+        (props.theme as IDefaultTheme).fontFamily.extraBold};
+        --font-light: ${(props) =>
+        (props.theme as IDefaultTheme).fontFamily.light};
+        --font-extra-light: ${(props) =>
+        (props.theme as IDefaultTheme).fontFamily.extraLight};
+        --font-medium: ${(props) =>
+        (props.theme as IDefaultTheme).fontFamily.medium};
+        --font-regular: ${(props) =>
+        (props.theme as IDefaultTheme).fontFamily.regular};
+        --font-thin: ${(props) =>
+        (props.theme as IDefaultTheme).fontFamily.thin};
+        --font-thin-italic:${(props) =>
+        (props.theme as IDefaultTheme).fontFamily.thinItalic};
+
+        
+         //font-size
+        --font-size-xs: ${(props) =>
+        (props.theme as IDefaultTheme).fontSize.xs}; // min:8px max: 12px;
+        --font-size-sm:${(props) =>
+        (props.theme as IDefaultTheme).fontSize.sm}; // min:9px max: 14px;  
+        --font-size-default:${(props) =>
+        (props.theme as IDefaultTheme).fontSize
+            .default}; // min: 10px max:16px
+        --font-size-lg:${(props) =>
+        (props.theme as IDefaultTheme).fontSize.lg}; // min: 12px max:18px
+        --font-size-xl:${(props) =>
+        (props.theme as IDefaultTheme).fontSize.xl}; // min: 14px max:20px
+        --font-size-xxl:${(props) =>
+        (props.theme as IDefaultTheme).fontSize.xxl}; // min: 16px max:22px
+        --font-size-xxxl:${(props) =>
+        (props.theme as IDefaultTheme).fontSize.xxxl}; // min: 18px max:24px
+        //spacing
+        --space-sm: ${(props) =>
+        (props.theme as IDefaultTheme).spacing
+            .spaceSm}; //min: 5px max:10px;
+        --space-md: ${(props) =>
+        (props.theme as IDefaultTheme).spacing
+            .spaceMd}; // min-10px max-20px
+        --space-oval: ${(props) =>
+        (props.theme as IDefaultTheme).spacing
+            .spaceOval}; // min30px max50px
+        //transition
+        --transition: .3s;  
+    }
+    *{
+        margin:0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body{
+       font-family: var(--font-regular);
+       font-size: var(--font-size-default);
+    }
+    a{
+        text-decoration: none;
+    }
+  
+    .active{
+        background-color: #baa05f;
+    }
+    input, select{
+        min-width: 250px;
+    }
+`
+export default GlobalStyle
