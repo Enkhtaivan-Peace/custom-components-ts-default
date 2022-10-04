@@ -1,57 +1,54 @@
-import { createGlobalStyle } from 'styled-components'
-import 'assets/fonts/font-face.css'
-import { IDefaultTheme } from './theme'
+import { createGlobalStyle } from "styled-components";
+import "assets/fonts/font-face.css";
+import { IDefaultTheme } from "./theme";
 
 const GlobalStyle = createGlobalStyle`
     :root{
          // 480px - 1280px -ийн хооронд fluid 
         //font-family
         --font-bold: ${(props) =>
-        (props.theme as IDefaultTheme).fontFamily.bold};
+          (props.theme as IDefaultTheme).fontFamily.bold};
         --font-semi-bold: ${(props) =>
-        (props.theme as IDefaultTheme).fontFamily.semiBold};
+          (props.theme as IDefaultTheme).fontFamily.semiBold};
         --font-extra-bold: ${(props) =>
-        (props.theme as IDefaultTheme).fontFamily.extraBold};
+          (props.theme as IDefaultTheme).fontFamily.extraBold};
         --font-light: ${(props) =>
-        (props.theme as IDefaultTheme).fontFamily.light};
+          (props.theme as IDefaultTheme).fontFamily.light};
         --font-extra-light: ${(props) =>
-        (props.theme as IDefaultTheme).fontFamily.extraLight};
+          (props.theme as IDefaultTheme).fontFamily.extraLight};
         --font-medium: ${(props) =>
-        (props.theme as IDefaultTheme).fontFamily.medium};
+          (props.theme as IDefaultTheme).fontFamily.medium};
         --font-regular: ${(props) =>
-        (props.theme as IDefaultTheme).fontFamily.regular};
+          (props.theme as IDefaultTheme).fontFamily.regular};
         --font-thin: ${(props) =>
-        (props.theme as IDefaultTheme).fontFamily.thin};
+          (props.theme as IDefaultTheme).fontFamily.thin};
         --font-thin-italic:${(props) =>
-        (props.theme as IDefaultTheme).fontFamily.thinItalic};
+          (props.theme as IDefaultTheme).fontFamily.thinItalic};
 
         
          //font-size
         --font-size-xs: ${(props) =>
-        (props.theme as IDefaultTheme).fontSize.xs}; // min:8px max: 12px;
+          (props.theme as IDefaultTheme).fontSize.xs}; // min:8px max: 12px;
         --font-size-sm:${(props) =>
-        (props.theme as IDefaultTheme).fontSize.sm}; // min:9px max: 14px;  
+          (props.theme as IDefaultTheme).fontSize.sm}; // min:9px max: 14px;  
         --font-size-default:${(props) =>
-        (props.theme as IDefaultTheme).fontSize
+          (props.theme as IDefaultTheme).fontSize
             .default}; // min: 10px max:16px
         --font-size-lg:${(props) =>
-        (props.theme as IDefaultTheme).fontSize.lg}; // min: 12px max:18px
+          (props.theme as IDefaultTheme).fontSize.lg}; // min: 12px max:18px
         --font-size-xl:${(props) =>
-        (props.theme as IDefaultTheme).fontSize.xl}; // min: 14px max:20px
+          (props.theme as IDefaultTheme).fontSize.xl}; // min: 14px max:20px
         --font-size-xxl:${(props) =>
-        (props.theme as IDefaultTheme).fontSize.xxl}; // min: 16px max:22px
+          (props.theme as IDefaultTheme).fontSize.xxl}; // min: 16px max:22px
         --font-size-xxxl:${(props) =>
-        (props.theme as IDefaultTheme).fontSize.xxxl}; // min: 18px max:24px
+          (props.theme as IDefaultTheme).fontSize.xxxl}; // min: 18px max:24px
         //spacing
         --space-sm: ${(props) =>
-        (props.theme as IDefaultTheme).spacing
-            .spaceSm}; //min: 5px max:10px;
+          (props.theme as IDefaultTheme).spacing.spaceSm}; //min: 5px max:10px;
         --space-md: ${(props) =>
-        (props.theme as IDefaultTheme).spacing
-            .spaceMd}; // min-10px max-20px
+          (props.theme as IDefaultTheme).spacing.spaceMd}; // min-10px max-20px
         --space-oval: ${(props) =>
-        (props.theme as IDefaultTheme).spacing
-            .spaceOval}; // min30px max50px
+          (props.theme as IDefaultTheme).spacing.spaceOval}; // min30px max50px
         //transition
         --transition: .3s;  
     }
@@ -67,12 +64,14 @@ const GlobalStyle = createGlobalStyle`
     a{
         text-decoration: none;
     }
-  
+    li{
+        list-style: none;
+    }
     .active{
         background-color: #baa05f;
     }
     input, select{
         min-width: 250px;
     }
-`
-export default GlobalStyle
+`;
+export default GlobalStyle;

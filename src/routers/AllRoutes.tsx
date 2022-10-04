@@ -1,6 +1,7 @@
 import React from "react";
 import { useRoutes } from "react-router-dom";
 import { OrderedListPage, HomePage, HamburgerPage } from "pages/_index";
+import Products from "components/ProductScreen/Products";
 const AllRoutes = () => {
   const routes = [
     {
@@ -22,6 +23,10 @@ const AllRoutes = () => {
     {
       path: "/list",
       element: <OrderedListPage />,
+    },
+    {
+      path: "/reduxExample",
+      element: <Products />,
     },
   ];
   const mainRouters = useRoutes(routes);

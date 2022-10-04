@@ -1,6 +1,5 @@
 import React from "react";
 import Header from "./Header";
-import Menu from "./Menu";
 import Sidebar from "./Sidebar";
 import { Flex } from "styles/layoutStyle";
 import Content from "./Content";

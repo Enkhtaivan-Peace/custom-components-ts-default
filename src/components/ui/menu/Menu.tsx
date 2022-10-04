@@ -14,6 +14,7 @@ const Menu: React.FC<IMenu> = ({ padding }): JSX.Element => {
       <MenuItem text="Форм" href="/form" />
       <MenuItem text="Table" href="/table" />
       <MenuItem text="Hamburger" href="/hamburger" />
+      <MenuItem text="reduxExample" href="/reduxExample" />
     </MenuCss>
   );
 };
