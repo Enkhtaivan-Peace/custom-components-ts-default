@@ -76,3 +76,16 @@ export const Flex = styled.div<{
     flex-direction: ${({ column }) => (column ? "column" : "row")};
   }
 `;
+
+export const Grid = styled.div<{ gap?: number }>`
+  display: grid;
+  gap: ${({ gap }) => (gap ? gap : "0")}px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+`;
+
+export const Container = styled.div`
+  width: 100%;
+  position: relative;
+  margin-right: auto;
+  margin-left: auto;
+`;

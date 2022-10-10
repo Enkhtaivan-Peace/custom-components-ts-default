@@ -5,3 +5,8 @@ export { default as TablePage } from "./Table/TablePage";
 export { default as FormPage } from "./Form/FormPage";
 export { default as ModalPage } from "./Modal/ModalPage";
 export { default as ButtonPage } from "./Button/ButtonPage";
+export { default as HeaderPage } from "./Header/HeaderPage";
+export { default as SliderPage } from "./Slider/SliderPage";
+export { default as GridPage } from "./Grid/GridPage";
+export { default as MenuPage } from "./Menu/MenuPage";
+export { default as TypographyPage } from "./Typography/TypographyPage";

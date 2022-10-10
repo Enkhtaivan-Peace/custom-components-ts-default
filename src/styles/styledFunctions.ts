@@ -95,12 +95,32 @@ export const BorderRadius = css<{
   }};
 `;
 /*** Background ***/
-export const Background = css<{ bgColor?: string }>`
-  background-color: ${({ bgColor }) => (bgColor ? bgColor : "transparent")};
+export const Background = css<{ variant?: string }>`
+  background-color: ${(props) => {
+    switch (props.variant) {
+      case Variant.PRIMARY:
+        return "palevioletred";
+      case Variant.SECONDARY:
+        return "tomato";
+      case Variant.SUCCESS:
+        return "green";
+      case Variant.INFO:
+        return "blue";
+      case Variant.WARNING:
+        return "yellow";
+      case Variant.DANGER:
+        return "red";
+      case Variant.DISABLED:
+        return "#f1f1f1";
+      default:
+        return "grey";
+    }
+  }};
 `;
 /*** Text ***/
 export const TextColor = css<{ variant?: string }>`
   color: ${(props) => {
+    console.log("props theme : ", props.theme);
     switch (props.variant) {
       case Variant.PRIMARY:
         return "palevioletred";
@@ -163,9 +183,13 @@ export const BgBtnHoverColor = css<{ variant?: string }>`
       case Variant.DISABLED:
         return "none";
       default:
-        return "grey";
+        return "#fff";
     }
   }};
+`;
+
+export const BoxShadow = css`
+  box-shadow: 0 4px 4px 0 rgb(0 0 0 / 25%);
 `;
 
 export const FontSize = css`

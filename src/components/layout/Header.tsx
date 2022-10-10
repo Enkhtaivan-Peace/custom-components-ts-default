@@ -3,21 +3,24 @@ import { IPadding } from "styles/styledFunctions";
 import { HeaderCss, layoutPadding } from "./layoutCss";
 import { useWindowSize } from "usehooks-ts";
 import Hamburger from "components/ui/hamburger/Hamburger";
+import { Variant } from "styles/styleTypes";
 interface IHeader {
-  bg?: string;
   height?: number;
   padding?: IPadding;
+  variant?: Variant;
+  shadow?: boolean;
 }
-const Header: React.FC<IHeader> = ({ bg, height, padding }) => {
+const Header: React.FC<IHeader> = ({ shadow, height, padding, variant }) => {
   const windowSize = useWindowSize();
   return (
     <HeaderCss
-      bgColor={bg}
+      variant={variant}
       height={height}
       padding={padding ? padding : layoutPadding}
+      shadow={shadow}
     >
       {windowSize.width < 900 && <Hamburger />}
-      Header
+      Header Item
     </HeaderCss>
   );
 };

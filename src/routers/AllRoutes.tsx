@@ -6,6 +6,13 @@ import {
   HamburgerPage,
   ModalPage,
   ButtonPage,
+  HeaderPage,
+  SliderPage,
+  FormPage,
+  TablePage,
+  GridPage,
+  MenuPage,
+  TypographyPage,
 } from "pages/_index";
 import Products from "components/ProductScreen/Products";
 const AllRoutes = () => {
@@ -20,11 +27,11 @@ const AllRoutes = () => {
     },
     {
       path: "/form",
-      element: <HamburgerPage />,
+      element: <FormPage />,
     },
     {
       path: "/table",
-      element: <HamburgerPage />,
+      element: <TablePage />,
     },
     {
       path: "/list",
@@ -37,6 +44,26 @@ const AllRoutes = () => {
     {
       path: "/button",
       element: <ButtonPage />,
+    },
+    {
+      path: "/header",
+      element: <HeaderPage />,
+    },
+    {
+      path: "/slider",
+      element: <SliderPage />,
+    },
+    {
+      path: "/grid",
+      element: <GridPage />,
+    },
+    {
+      path: "/menu",
+      element: <MenuPage />,
+    },
+    {
+      path: "/typography",
+      element: <TypographyPage />,
     },
     {
       path: "/reduxExample",

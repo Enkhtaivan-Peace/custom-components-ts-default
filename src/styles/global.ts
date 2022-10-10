@@ -28,20 +28,26 @@ const GlobalStyle = createGlobalStyle`
         
          //font-size
         --font-size-xs: ${(props) =>
-          (props.theme as IDefaultTheme).fontSize.xs}; // min:8px max: 12px;
+          (props.theme as IDefaultTheme).fontSize.fluid
+            .xs}; // min:8px max: 12px;
         --font-size-sm:${(props) =>
-          (props.theme as IDefaultTheme).fontSize.sm}; // min:9px max: 14px;  
+          (props.theme as IDefaultTheme).fontSize.fluid
+            .sm}; // min:9px max: 14px;  
         --font-size-default:${(props) =>
           (props.theme as IDefaultTheme).fontSize
             .default}; // min: 10px max:16px
         --font-size-lg:${(props) =>
-          (props.theme as IDefaultTheme).fontSize.lg}; // min: 12px max:18px
+          (props.theme as IDefaultTheme).fontSize.fluid
+            .lg}; // min: 12px max:18px
         --font-size-xl:${(props) =>
-          (props.theme as IDefaultTheme).fontSize.xl}; // min: 14px max:20px
+          (props.theme as IDefaultTheme).fontSize.fluid
+            .xl}; // min: 14px max:20px
         --font-size-xxl:${(props) =>
-          (props.theme as IDefaultTheme).fontSize.xxl}; // min: 16px max:22px
+          (props.theme as IDefaultTheme).fontSize.fluid
+            .xxl}; // min: 16px max:22px
         --font-size-xxxl:${(props) =>
-          (props.theme as IDefaultTheme).fontSize.xxxl}; // min: 18px max:24px
+          (props.theme as IDefaultTheme).fontSize.fluid
+            .xxxl}; // min: 18px max:24px
         //spacing
         --space-sm: ${(props) =>
           (props.theme as IDefaultTheme).spacing.spaceSm}; //min: 5px max:10px;

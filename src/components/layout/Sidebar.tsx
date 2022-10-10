@@ -3,13 +3,15 @@ import { useWindowSize } from "usehooks-ts";
 import Menu from "components/ui/menu/Menu";
 import { IMargin, IPadding } from "styles/styledFunctions";
 import { layoutPadding, SidebarCss } from "./layoutCss";
+import { Variant } from "styles/styleTypes";
 
 interface ISidebar {
   width?: number;
   margin?: IMargin;
   padding?: IPadding;
+  variant?: Variant;
 }
-const Sidebar: React.FC<ISidebar> = ({ width, margin, padding }) => {
+const Sidebar: React.FC<ISidebar> = ({ width, margin, padding, variant }) => {
   const windowSize = useWindowSize();
   const sidebarVariants = {
     hidden: {
@@ -35,8 +37,9 @@ const Sidebar: React.FC<ISidebar> = ({ width, margin, padding }) => {
       width={width}
       margin={margin}
       padding={padding}
+      variant={variant}
     >
-      <Menu />
+      <Menu column />
     </SidebarCss>
   );
 };

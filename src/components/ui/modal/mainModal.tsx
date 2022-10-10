@@ -8,7 +8,7 @@ import {
   OverLay,
   CleanButton,
 } from "./_style";
-import { Flex } from "styles/layoutStyle";
+import { Flex } from "styles/globalLayout";
 import { useOnClickOutside } from "usehooks-ts";
 interface IModal {
   children: React.ReactNode;

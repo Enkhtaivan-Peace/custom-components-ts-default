@@ -1,22 +1,35 @@
 import React from "react";
-import { IPadding } from "styles/styledFunctions";
+import { IMargin, IPadding } from "styles/styledFunctions";
 import { MenuCss } from "components/layout/layoutCss";
 import MenuItem from "./MenuItem";
+import { Variant } from "styles/styleTypes";
+
 interface IMenu {
   padding?: IPadding;
+  margin?: IMargin;
+  column?: boolean;
 }
-const Menu: React.FC<IMenu> = ({ padding }): JSX.Element => {
+const Menu: React.FC<IMenu> = ({ padding, margin, column }): JSX.Element => {
   return (
-    <MenuCss>
+    <MenuCss
+      variant={Variant.DISABLED}
+      padding={padding}
+      margin={margin}
+      column={column}
+    >
       <MenuItem text="Нүүр" href="/" />
       <MenuItem text="Лист" href="/list" />
       <MenuItem text="Грид" href="/grid" />
+      <MenuItem text="Typography" href="/typography" />
       <MenuItem text="Форм" href="/form" />
       <MenuItem text="Table" href="/table" />
       <MenuItem text="Hamburger" href="/hamburger" />
       <MenuItem text="Modal" href="/modal" />
       <MenuItem text="Товч" href="/button" />
       <MenuItem text="reduxExample" href="/reduxExample" />
+      <MenuItem text="Header" href="/header" />
+      <MenuItem text="Слайдер" href="/slider" />
+      <MenuItem text="Цэс/Menu/" href="/menu" />
     </MenuCss>
   );
 };

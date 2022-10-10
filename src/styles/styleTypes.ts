@@ -20,3 +20,18 @@ export enum Size {
 }
 
 /*** interfaces ***/
+export interface ISize {
+  xs?: boolean;
+  sm?: boolean;
+  md?: boolean;
+  lg?: boolean;
+  xl?: boolean;
+  xxl?: boolean;
+  xxxl?: boolean;
+}
+
+export interface IText {
+  text: string;
+  italic?: boolean;
+  variant?: Variant;
+}

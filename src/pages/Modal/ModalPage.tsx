@@ -3,7 +3,7 @@ import { useGlobalModalContext } from "components/ui/modal/context";
 import { MODAL_TYPES } from "components/ui/modal/context";
 import Button from "components/ui/button/Button";
 import { Variant } from "styles/styleTypes";
-import { Flex } from "styles/layoutStyle";
+import { Flex } from "styles/globalLayout";
 const ModalPage = () => {
   const { showModal } = useGlobalModalContext();
   const createModal = () => {
