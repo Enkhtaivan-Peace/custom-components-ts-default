@@ -24,7 +24,8 @@ export const Flex = styled.div<{
   borderRadius?: number;
 }>`
   display: flex;
-  flex-direction: row;
+  flex-direction: ${({ column }) => (column ? "column" : "row")};
+  flex-wrap: wrap;
   width: ${({ width }) => (width && `${width}px`) || "auto"};
   gap: ${({ gap }) => (gap ? gap : "0")}px;
   ${Padding}

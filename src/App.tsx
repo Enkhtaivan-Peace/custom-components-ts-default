@@ -6,18 +6,21 @@ import { lightTheme } from "styles/theme";
 import Layout from "components/layout/Layout";
 import { AllRoutes } from "routers/_index";
 import { AnimatePresence } from "framer-motion";
+import { GlobalModalProvider } from "components/ui/modal/context";
 function App() {
   const [theme] = useState(lightTheme);
   return (
     <ThemeProvider theme={theme}>
-      <GlobalStyle />
-      <BrowserRouter>
-        <AnimatePresence>
-          <Layout>
-            <AllRoutes />
-          </Layout>
-        </AnimatePresence>
-      </BrowserRouter>
+      <GlobalModalProvider>
+        <GlobalStyle />
+        <BrowserRouter>
+          <AnimatePresence>
+            <Layout>
+              <AllRoutes />
+            </Layout>
+          </AnimatePresence>
+        </BrowserRouter>
+      </GlobalModalProvider>
     </ThemeProvider>
   );
 }
