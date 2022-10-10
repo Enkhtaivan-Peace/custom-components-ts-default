@@ -120,7 +120,6 @@ export const Background = css<{ variant?: string }>`
 /*** Text ***/
 export const TextColor = css<{ variant?: string }>`
   color: ${(props) => {
-    console.log("props theme : ", props.theme);
     switch (props.variant) {
       case Variant.PRIMARY:
         return "palevioletred";

@@ -10,3 +10,4 @@ export { default as SliderPage } from "./Slider/SliderPage";
 export { default as GridPage } from "./Grid/GridPage";
 export { default as MenuPage } from "./Menu/MenuPage";
 export { default as TypographyPage } from "./Typography/TypographyPage";
+export { default as ImagesPage } from "./Images/ImagesPage";

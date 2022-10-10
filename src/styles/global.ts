@@ -34,7 +34,7 @@ const GlobalStyle = createGlobalStyle`
           (props.theme as IDefaultTheme).fontSize.fluid
             .sm}; // min:9px max: 14px;  
         --font-size-default:${(props) =>
-          (props.theme as IDefaultTheme).fontSize
+          (props.theme as IDefaultTheme).fontSize.fluid
             .default}; // min: 10px max:16px
         --font-size-lg:${(props) =>
           (props.theme as IDefaultTheme).fontSize.fluid

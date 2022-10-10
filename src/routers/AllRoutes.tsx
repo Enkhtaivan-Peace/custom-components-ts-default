@@ -13,6 +13,7 @@ import {
   GridPage,
   MenuPage,
   TypographyPage,
+  ImagesPage,
 } from "pages/_index";
 import Products from "components/ProductScreen/Products";
 const AllRoutes = () => {
@@ -64,6 +65,10 @@ const AllRoutes = () => {
     {
       path: "/typography",
       element: <TypographyPage />,
+    },
+    {
+      path: "/images",
+      element: <ImagesPage />,
     },
     {
       path: "/reduxExample",
