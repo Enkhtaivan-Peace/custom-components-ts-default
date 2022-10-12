@@ -1,7 +1,7 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { Action } from "@remix-run/router";
 import { IUi, IUIaction, UiType } from "./_interfaces";
 
+// тухайн талбарын утга өөрчлөгдөхөд тухайн redux store - ийнх нь утгыг update / set / хийнэ.
 function stateChange(state: IUi, data: IUIaction) {
   switch (data.type) {
     case UiType.INPUT_TEXT:
@@ -23,6 +23,15 @@ function stateChange(state: IUi, data: IUIaction) {
         }
         const k = data.value as { key: string; value: boolean };
         state.checkBox[data.key][k.key] = k.value;
+      }
+      break;
+    case UiType.VALID:
+      state.valid[data.key] = {
+        display: data.display as boolean,
+        value: data.value as boolean,
+      };
+      if (data.valid) {
+        state.validP[data.key] = data.valid;
       }
       break;
     default:

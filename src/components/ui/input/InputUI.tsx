@@ -7,7 +7,10 @@ import { IInput } from "./_interface";
 const InputUI = ({ inputname, value, placeholder }: IInput) => {
   const [inputVal, setInputVal] = useState<string | null>(null);
   const ref = useRef(null) as React.MutableRefObject<any>;
-  const { inputTextValue: updatedVal } = useInputText(inputname, inputVal);
+  const { inputTextValue: updatedVal } = useInputText(
+    inputname,
+    value ? value : inputVal
+  );
 
   console.log(`last updated input store value:`, updatedVal);
   return (

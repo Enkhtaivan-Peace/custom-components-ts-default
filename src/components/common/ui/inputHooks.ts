@@ -29,7 +29,7 @@ export const useInputText = (
       {
         type: UiType.INPUT_TEXT,
         key: id,
-        value: init ? init : inputTextValue ? inputTextValue : "",
+        value: init ? init : value ? value : "",
       },
       () => {
         dispatch(rdxTotalSetUi(getInit()));
