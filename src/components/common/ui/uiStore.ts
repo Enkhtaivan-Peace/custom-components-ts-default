@@ -1,0 +1,103 @@
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { Action } from "@remix-run/router";
+import { IUi, IUIaction, UiType } from "./_interfaces";
+
+function stateChange(state: IUi, data: IUIaction) {
+  switch (data.type) {
+    case UiType.INPUT_TEXT:
+      state.inputText[data.key] = data.value as string;
+      break;
+    case UiType.RADIO_BOX:
+      state.radioBox[data.key] = data.value as string;
+      break;
+    case UiType.SELECT_BOX:
+      state.selectBox[data.key] = data.value as string | number | undefined;
+      break;
+    case UiType.BUTTON:
+      state.button[data.key] = data.value as boolean;
+      break;
+    case UiType.CHECK_BOX:
+      {
+        if (state.checkBox[data.key] === undefined) {
+          state.checkBox[data.key] = {};
+        }
+        const k = data.value as { key: string; value: boolean };
+        state.checkBox[data.key][k.key] = k.value;
+      }
+      break;
+    default:
+      console.log("is not type check: ", data.type);
+      break;
+  }
+}
+
+function stateRemove(state: IUi, action: IUIaction) {
+  switch (action.type) {
+    case UiType.INPUT_TEXT:
+      delete state.inputText[action.key];
+      break;
+    case UiType.RADIO_BOX:
+      delete state.radioBox[action.key];
+      break;
+    case UiType.SELECT_BOX:
+      delete state.selectBox[action.key];
+      break;
+    case UiType.BUTTON:
+      delete state.button[action.key];
+      break;
+    case UiType.CHECK_BOX:
+      delete state.checkBox[action.key][action.value as string];
+      if (Object.keys(state.checkBox[action.key]).length === 0) {
+        delete state.checkBox[action.key];
+      }
+      break;
+  }
+}
+
+const uiSlice = createSlice({
+  name: "ui",
+  initialState: {
+    inputText: {},
+    radioBox: {},
+    selectBox: {},
+    checkBox: {},
+    button: {},
+  } as IUi,
+  reducers: {
+    rdxInitUi(state: IUi) {
+      state.inputText = {};
+      state.radioBox = {};
+      state.selectBox = {};
+      state.checkBox = {};
+      state.button = {};
+      state.valid = {};
+      state.validP = {};
+    },
+    rdxSetUi(state: IUi, action: PayloadAction<IUIaction>) {
+      console.log("setui: ", action);
+      stateChange(state, action.payload);
+    },
+    rdxTotalSetUi(state: IUi, action: PayloadAction<IUIaction[]>) {
+      action.payload.forEach((item) => {
+        stateChange(state, item);
+      });
+    },
+    rdxRemoveUi(state: IUi, action: PayloadAction<IUIaction>) {
+      stateRemove(state, action.payload);
+    },
+    rdxRemoveTotalUi(state: IUi, action: PayloadAction<IUIaction[]>) {
+      action.payload.forEach((item) => {
+        stateRemove(state, item);
+      });
+    },
+  },
+});
+
+export const {
+  rdxInitUi,
+  rdxSetUi,
+  rdxTotalSetUi,
+  rdxRemoveUi,
+  rdxRemoveTotalUi,
+} = uiSlice.actions;
+export default uiSlice.reducer;

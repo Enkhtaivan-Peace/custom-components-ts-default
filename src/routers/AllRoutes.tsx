@@ -14,6 +14,7 @@ import {
   MenuPage,
   TypographyPage,
   ImagesPage,
+  SidebarPage,
 } from "pages/_index";
 import Products from "components/ProductScreen/Products";
 const AllRoutes = () => {
@@ -69,6 +70,10 @@ const AllRoutes = () => {
     {
       path: "/images",
       element: <ImagesPage />,
+    },
+    {
+      path: "/sidebar",
+      element: <SidebarPage />,
     },
     {
       path: "/reduxExample",

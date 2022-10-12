@@ -1,12 +1,16 @@
-import Hamburger from "components/ui/hamburger/Hamburger";
 import React from "react";
+import Ham from "components/ui/hamburger/Hamburger";
+import Hamburger from "components/ui/hamburger/Hamburger";
+import Sidebar from "components/ui/sidebar/Sidebar";
 
 const HamburgerPage = () => {
+  const [open, setopen] = React.useState<boolean>(false);
   return (
     <div>
-      <Hamburger bg="#edf59a" />
+      <Hamburger onClick={() => setopen((prev) => !prev)} />
+      <Sidebar open={open} />
     </div>
   );
 };
 
-export default HamburgerPage;
+export default React.memo(HamburgerPage);

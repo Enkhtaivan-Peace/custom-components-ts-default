@@ -1,5 +1,10 @@
-import React from 'react'
+import React from "react";
+import { useGlobalContext } from "context/GlobalContext";
 
-const HomePage = () => <div>HomePage</div>
+const HomePage = () => {
+  const { isSidebarOpen } = useGlobalContext();
 
-export default HomePage
+  return <div>HomePage</div>;
+};
+
+export default React.memo(HomePage);

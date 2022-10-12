@@ -31,6 +31,7 @@ const Menu: React.FC<IMenu> = ({ padding, margin, column }): JSX.Element => {
       <MenuItem text="Слайдер" href="/slider" />
       <MenuItem text="Цэс/Menu/" href="/menu" />
       <MenuItem text="Зураг" href="/images" />
+      <MenuItem text="Sidebar" href="/sidebar" />
     </MenuCss>
   );
 };
