@@ -1,4 +1,4 @@
-import { useInputText } from "components/common/ui/inputHooks";
+import { useInputText } from "common/ui/inputHooks";
 import React, { useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import Input from "./Input";

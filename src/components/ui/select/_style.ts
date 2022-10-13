@@ -1,8 +1,8 @@
 import styled from "styled-components";
 
-export const SelectWrap = styled.div`
+export const SelectWrap = styled.div<{ multiple?: boolean }>`
   position: relative;
-  width: 150px;
+  width: auto;
   border: 1px solid #d3d4d5;
   display: flex;
   align-items: center;
@@ -24,7 +24,7 @@ export const Caret = styled.div<{
 export const Value = styled.span`
   flex-grow: 1;
   display: flex;
-  gap: 2.5em;
+  gap: 1rem;
   flex-wrap: wrap;
 `;
 
@@ -55,9 +55,9 @@ export const Option = styled.li`
 export const OptionBadge = styled.button`
   display: flex;
   align-items: center;
+  padding: 5px 10px;
   border: 0.05em solid #777;
   border-radius: 0.25em;
-  gap: 0.25em;
   cursor: pointer;
   background: none;
   outline: none;

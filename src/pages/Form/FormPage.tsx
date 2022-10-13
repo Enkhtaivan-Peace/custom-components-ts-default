@@ -3,6 +3,7 @@ import Input from "components/ui/input/Input";
 import InputUI from "components/ui/input/InputUI";
 import { useSelector } from "react-redux";
 import { SelectUi } from "components/ui/select/SelectUi";
+import { Flex } from "styles/globalLayout";
 const FormPage = () => {
   const inputText = useSelector((state: any) => state.ui.inputText);
   console.log("inputText: ", inputText);
@@ -12,12 +13,13 @@ const FormPage = () => {
     { label: "selectLabel3", value: 2 },
   ];
   return (
-    <div>
+    <Flex column gap={20}>
       <InputUI inputname="input_1" placeholder="no value" />
-      <InputUI inputname="name" placeholder="placeholder" value="bbb" />
+      <InputUI inputname="name" placeholder="placeholder" value="aaa" />
       <InputUI inputname="email" placeholder="placeholder" value="bbb" />
       <SelectUi options={options} />
-    </div>
+      <SelectUi options={options} multiple />
+    </Flex>
   );
 };
 

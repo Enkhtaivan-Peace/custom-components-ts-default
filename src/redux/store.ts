@@ -1,5 +1,5 @@
 import { configureStore, ThunkAction, Action } from "@reduxjs/toolkit";
-import uiStore from "components/common/ui/uiStore";
+import uiStore from "common/ui/uiStore";
 import counterReducer from "./counter/counterSlice";
 import productReducer from "./product/productSlice";
 export const store = configureStore({
