@@ -1,15 +1,9 @@
 import styled, { css } from "styled-components";
-
-export const TextSize = css<{
-  xs?: boolean;
-  sm?: boolean;
-  md?: boolean;
-  lg?: boolean;
-  xl?: boolean;
-  xxl?: boolean;
-  xxxl?: boolean;
+import { ISize } from "styles/styleTypes";
+interface ITextSize extends ISize {
   fontSize?: number;
-}>`
+}
+export const TextSize = css<ITextSize>`
   font-size: ${({ fontSize, xs, sm, md, lg, xl, xxl, xxxl }) => {
     if (xs) {
       return "var(--font-size-xs)";

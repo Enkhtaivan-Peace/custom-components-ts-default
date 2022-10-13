@@ -15,29 +15,26 @@ const TypographyPage = () => {
     <div>
       <div>Гарчиг:</div>
       <Flex column>
-        <Title
-          xs
-          text="Энэ бол xs italic гарчиг"
-          variant={Variant.PRIMARY}
-          italic
-        />
-        <Title xs text="Энэ бол xs гарчиг" variant={Variant.SECONDARY} />
-        <Title sm text="Энэ бол small гарчиг" variant={Variant.SUCCESS} />
-        <Title text="Энэ бол md гарчиг" variant={Variant.INFO} />
-        <Title lg text="Энэ бол lg гарчиг" variant={Variant.DANGER} />
-        <Title xl text="Энэ бол xl гарчиг" variant={Variant.WARNING} />
-        <Title xxl text="Энэ бол xxl гарчиг" />
-        <Title xxxl text="Энэ бол xxxl гарчиг" />
+        <Title text="Энэ бол xs italic гарчиг" primary italic xs />
+        <Title text="Энэ бол xs гарчиг" secondary xs />
+        <Title text="Энэ бол small гарчиг" success sm />
+        <Title text="Энэ бол md гарчиг" info />
+        <Title text="Энэ бол lg гарчиг" warning lg />
+        <Title text="Энэ бол xl гарчиг" danger xl />
+        <Title text="Энэ бол xxl гарчиг" light xxl />
+        <Title text="Энэ бол xxxl гарчиг" dark xxxl />
       </Flex>
 
-      <Flex gap={20}>
+      <Flex gap={20} column>
         <div>Label: </div>
-        <Label text="энэ бол лэбел" variant={Variant.PRIMARY} />
-        <Label text="энэ бол лэбел" variant={Variant.SECONDARY} />
-        <Label text="энэ бол лэбел" variant={Variant.SUCCESS} />
-        <Label text="энэ бол лэбел" variant={Variant.INFO} />
-        <Label text="энэ бол лэбел" variant={Variant.WARNING} />
-        <Label text="энэ бол лэбел" variant={Variant.DANGER} />
+        <Label text="энэ бол лэбел" primary xs />
+        <Label text="энэ бол лэбел" secondary sm />
+        <Label text="энэ бол лэбел" success md />
+        <Label text="энэ бол лэбел" info lg />
+        <Label text="энэ бол лэбел" warning xl />
+        <Label text="энэ бол лэбел" danger xxl />
+        <Label text="энэ бол лэбел" light xxxl />
+        <Label text="энэ бол лэбел" dark />
         <Label text="default энэ бол лэбел" />
       </Flex>
       <Flex gap={20}>
@@ -45,28 +42,37 @@ const TypographyPage = () => {
         <div>TinyText:</div>
         <TinyText
           italic
-          variant={Variant.SUCCESS}
+          success
           text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
         />
         <TinyText
-          variant={Variant.INFO}
+          info
           text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
         />
         <div>SmallText:</div>
-        <SmallText text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum." />
+        <SmallText
+          danger
+          text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        />
         <div>MediumText:</div>
-        <MediumText text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum." />
+        <MediumText
+          warning
+          text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        />
         <div>LargeText:</div>
-        <LargeText text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum." />
+        <LargeText
+          secondary
+          text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        />
         <div>Custom fontSize text / no-responsive-fluid /:</div>
         <Text
-          text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
           fontSize={20}
+          text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
         />
         <Text
-          color="green"
-          text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+          color="cyan"
           fontSize={30}
+          text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
         />
       </Flex>
     </div>

@@ -1,4 +1,6 @@
-export interface IButton {
+import { IVariant } from "styles/styleTypes";
+
+export interface IButton extends IVariant {
   isSubmit?: boolean;
   text?: string;
   variant?: string;

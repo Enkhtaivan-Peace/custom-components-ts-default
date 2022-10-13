@@ -1,6 +1,9 @@
 import styled from "styled-components";
-
-export const HamCss = styled.button<{ open: boolean }>`
+import { IVariant } from "styles/styleTypes";
+interface IHamCss extends IVariant {
+  open: boolean;
+}
+export const HamCss = styled.button<IHamCss>`
   position: relative;
   display: flex;
   flex-direction: column;
@@ -22,7 +25,26 @@ export const HamCss = styled.button<{ open: boolean }>`
     border-radius: 10px;
     transform-origin: 1px;
     transition: all 0.3s linear;
-    background: ${({ open }) => (open ? "#0D0C1D" : "#EFFFFA")};
+    background: ${(props) =>
+      props.open
+        ? "#0D0C1D"
+        : props.primary
+        ? "var(--color-primary)"
+        : props.secondary
+        ? "var(--color-secondary)"
+        : props.success
+        ? "var(--color-success)"
+        : props.info
+        ? "var(--color-info)"
+        : props.warning
+        ? "var(--color-warning)"
+        : props.danger
+        ? "var(--color-danger)"
+        : props.light
+        ? "var(--color-light)"
+        : props.dark
+        ? "var(--color-dark)"
+        : "#8c8c8c"};
 
     :first-child {
       transform: ${({ open }) => (open ? "rotate(45deg)" : "rotate(0)")};

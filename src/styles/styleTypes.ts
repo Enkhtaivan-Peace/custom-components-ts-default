@@ -35,3 +35,15 @@ export interface IText {
   italic?: boolean;
   variant?: Variant;
 }
+
+export interface IVariant {
+  primary?: boolean;
+  secondary?: boolean;
+  success?: boolean;
+  info?: boolean;
+  warning?: boolean;
+  danger?: boolean;
+  light?: boolean;
+  dark?: boolean;
+  disabled?: boolean;
+}

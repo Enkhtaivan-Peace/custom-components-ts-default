@@ -48,6 +48,40 @@ const GlobalStyle = createGlobalStyle`
         --font-size-xxxl:${(props) =>
           (props.theme as IDefaultTheme).fontSize.fluid
             .xxxl}; // min: 18px max:24px
+
+        // colors
+        --color-primary: ${(props) =>
+          (props.theme as IDefaultTheme).color.primary}; 
+        --color-secondary: ${(props) =>
+          (props.theme as IDefaultTheme).color.secondary}; 
+        --color-success: ${(props) =>
+          (props.theme as IDefaultTheme).color.success};
+        --color-info: ${(props) => (props.theme as IDefaultTheme).color.info};
+        --color-warning: ${(props) =>
+          (props.theme as IDefaultTheme).color.warning};  
+        --color-danger: ${(props) =>
+          (props.theme as IDefaultTheme).color.danger};
+        --color-light: ${(props) => (props.theme as IDefaultTheme).color.light};
+        --color-dark: ${(props) => (props.theme as IDefaultTheme).color.dark};
+        
+        //hoverColors
+         --color-hover-primary: ${(props) =>
+           (props.theme as IDefaultTheme).hoverColor.primary}; 
+        --color-hover-secondary: ${(props) =>
+          (props.theme as IDefaultTheme).hoverColor.secondary}; 
+        --color-hover-success: ${(props) =>
+          (props.theme as IDefaultTheme).hoverColor.success};
+        --color-hover-info: ${(props) =>
+          (props.theme as IDefaultTheme).hoverColor.info};
+        --color-hover-warning: ${(props) =>
+          (props.theme as IDefaultTheme).hoverColor.warning};  
+        --color-hover-danger: ${(props) =>
+          (props.theme as IDefaultTheme).hoverColor.danger};
+        --color-hover-light: ${(props) =>
+          (props.theme as IDefaultTheme).hoverColor.light};
+        --color-hover-dark: ${(props) =>
+          (props.theme as IDefaultTheme).hoverColor.dark};
+
         //spacing
         --space-sm: ${(props) =>
           (props.theme as IDefaultTheme).spacing.spaceSm}; //min: 5px max:10px;

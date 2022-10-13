@@ -1,40 +1,30 @@
 import styled, { css } from "styled-components";
 import { TextColor } from "styles/styledFunctions";
-import { Variant } from "styles/styleTypes";
+import { ISize, IVariant, Variant } from "styles/styleTypes";
+import { UITextColor } from "../_uiStyle";
 import { TextSize } from "./_styleds";
-export const TitleCss = styled.h4<{
-  xs?: boolean;
-  sm?: boolean;
-  md?: boolean;
-  lg?: boolean;
-  xl?: boolean;
-  xxl?: boolean;
-  xxxl?: boolean;
-  italic?: boolean;
-  variant?: Variant;
-}>`
-  ${TextSize}
-  ${TextColor}
-  font-style: ${({ italic }) => (italic ? "italic" : "initial")};
-`;
 
-export const TextCss = styled.p<{
+interface IText extends ISize, IVariant {
+  variant?: Variant;
+  italic?: boolean;
   fontSize?: number;
-  xs?: boolean;
-  sm?: boolean;
-  md?: boolean;
-  lg?: boolean;
-  xl?: boolean;
-  xxl?: boolean;
-  xxxl?: boolean;
-  italic?: boolean;
-  variant?: Variant;
-}>`
+}
+export const TitleCss = styled.h4<IText>`
   ${TextSize}
-  ${TextColor}
+  ${UITextColor}
+  /* ${TextColor} */
   font-style: ${({ italic }) => (italic ? "italic" : "initial")};
 `;
 
-export const LabelCss = styled.label`
-  ${TextColor}
+export const TextCss = styled.p<IText>`
+  ${TextSize}
+  /* ${TextColor} */
+  ${UITextColor}
+  font-style: ${({ italic }) => (italic ? "italic" : "initial")};
+`;
+
+export const LabelCss = styled.label<IText>`
+  /* ${TextColor} */
+  ${UITextColor}
+  ${TextSize}
 `;

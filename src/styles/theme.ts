@@ -31,22 +31,58 @@ const fonts = {
   },
 };
 
+const color = {
+  primary: "#0d6efd",
+  secondary: "#6c757d",
+  success: "#198754",
+  info: "#0dcaf0",
+  warning: "#ffc107",
+  danger: "#dc3545",
+  light: "#f8f9fa",
+  dark: "#212529",
+};
+
+const hoverColor = {
+  primary: "#9ac2fe",
+  secondary: "#9299a0",
+  success: "#28d785",
+  info: "#55dbf6",
+  warning: " #ffd966",
+  danger: "#e87d88",
+  light: "#a5b3c0",
+  dark: "#66737f",
+};
+
 const spacing = {
   spaceSm: "clamp(0.3125rem, 0.125rem + 0.625vw, 0.625rem)", // min: 5px max:10px;
   spaceMd: "clamp(0.625rem, 0.25rem + 1.25vw, 1.25rem)", // min-10px max-20px
   spaceOval: "clamp(1.875rem, 1.125rem + 2.5vw, 3.125rem)", // min30px max50px
 };
 
+interface IVariantColor {
+  primary: string;
+  secondary: string;
+  success: string;
+  info: string;
+  warning: string;
+  danger: string;
+  light: string;
+  dark: string;
+}
 export interface IDefaultTheme {
   fontFamily: any;
   fontSize: any;
   spacing: any;
+  color: IVariantColor;
+  hoverColor: IVariantColor;
 }
 
 const defaultTheme = {
   fontFamily: fonts.family,
   fontSize: fonts.size,
   spacing,
+  color,
+  hoverColor,
 };
 export const lightTheme = {
   ...defaultTheme,

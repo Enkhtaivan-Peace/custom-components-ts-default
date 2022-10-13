@@ -1,0 +1,94 @@
+import styled, { css } from "styled-components";
+import { IVariant } from "styles/styleTypes";
+
+export const UITextColor = css<IVariant>`
+  color: ${(props) =>
+    props.primary
+      ? "var(--color-primary)"
+      : props.secondary
+      ? "var(--color-secondary)"
+      : props.success
+      ? "var(--color-success)"
+      : props.info
+      ? "var(--color-info)"
+      : props.warning
+      ? "var(--color-warning)"
+      : props.danger
+      ? "var(--color-danger)"
+      : props.light
+      ? "var(--color-light)"
+      : props.dark
+      ? "var(--color-dark)"
+      : props.disabled
+      ? "grey"
+      : "initial"};
+`;
+
+export const UIBackgroundColor = css<IVariant>`
+  background-color: ${(props) =>
+    props.primary
+      ? "var(--color-primary)"
+      : props.secondary
+      ? "var(--color-secondary)"
+      : props.success
+      ? "var(--color-success)"
+      : props.info
+      ? "var(--color-info)"
+      : props.warning
+      ? "var(--color-warning)"
+      : props.danger
+      ? "var(--color-danger)"
+      : props.light
+      ? "var(--color-light)"
+      : props.dark
+      ? "var(--color-dark)"
+      : props.disabled
+      ? "grey"
+      : "initial"};
+`;
+
+export const UIBorderColor = css<IVariant>`
+  border-color: ${(props) =>
+    props.primary
+      ? "var(--color-primary)"
+      : props.secondary
+      ? "var(--color-secondary)"
+      : props.success
+      ? "var(--color-success)"
+      : props.info
+      ? "var(--color-info)"
+      : props.warning
+      ? "var(--color-warning)"
+      : props.danger
+      ? "var(--color-danger)"
+      : props.light
+      ? "var(--color-light)"
+      : props.dark
+      ? "var(--color-dark)"
+      : props.disabled
+      ? "grey"
+      : "initial"};
+`;
+
+export const ButtonHoverColor = css<IVariant>`
+  background-color: ${(props) =>
+    props.primary
+      ? "var(--color-hover-primary)"
+      : props.secondary
+      ? "var(--color-hover-secondary)"
+      : props.success
+      ? "var(--color-hover-success)"
+      : props.info
+      ? "var(--color-hover-info)"
+      : props.warning
+      ? "var(--color-hover-warning)"
+      : props.danger
+      ? "var(--color-hover-danger)"
+      : props.light
+      ? "var(--color-hover-light)"
+      : props.dark
+      ? "var(--color-hover-dark)"
+      : props.disabled
+      ? "grey"
+      : "initial"};
+`;

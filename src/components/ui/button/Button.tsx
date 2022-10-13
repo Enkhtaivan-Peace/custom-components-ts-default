@@ -8,7 +8,22 @@ import {
 import { IButton, IIconButton } from "./_interface";
 import { Variant } from "styles/styleTypes";
 
-const Button = ({ isSubmit, text, variant, outline, onClick }: IButton) => {
+const Button = ({
+  isSubmit,
+  text,
+  variant,
+  outline,
+  onClick,
+  primary,
+  secondary,
+  success,
+  info,
+  warning,
+  danger,
+  light,
+  dark,
+  disabled,
+}: IButton) => {
   if (outline)
     return (
       <OutlineBtnCss
@@ -16,6 +31,14 @@ const Button = ({ isSubmit, text, variant, outline, onClick }: IButton) => {
         variant={variant}
         onClick={onClick}
         disabled={variant === Variant.DISABLED ? true : false}
+        primary={primary}
+        secondary={secondary}
+        success={success}
+        info={info}
+        warning={warning}
+        danger={danger}
+        light={light}
+        dark={dark}
       >
         {text}
       </OutlineBtnCss>
@@ -26,6 +49,14 @@ const Button = ({ isSubmit, text, variant, outline, onClick }: IButton) => {
       type={isSubmit ? "submit" : "button"}
       onClick={onClick}
       variant={variant}
+      primary={primary}
+      secondary={secondary}
+      success={success}
+      info={info}
+      warning={warning}
+      danger={danger}
+      light={light}
+      dark={dark}
     >
       {text}
     </BgBtnCss>

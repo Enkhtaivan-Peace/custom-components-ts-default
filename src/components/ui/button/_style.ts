@@ -8,9 +8,15 @@ import {
   BorderColor,
   BorderType,
 } from "styles/styledFunctions";
-import { Variant } from "styles/styleTypes";
+import { Variant, IVariant } from "styles/styleTypes";
+import {
+  UIBackgroundColor,
+  UIBorderColor,
+  UITextColor,
+  ButtonHoverColor,
+} from "../_uiStyle";
 
-export const ButtonCss = styled.button`
+export const ButtonCss = styled.button<IVariant>`
   position: relative;
   max-width: 600px;
   padding: var(--space-sm) var(--space-md);
@@ -47,14 +53,18 @@ export const BtnTextColor = css<{
 export const BgBtnCss = styled(ButtonCss)<{
   variant?: string;
 }>`
-  ${BgColor}
-  ${BtnTextColor}
+  /* ${BgColor}
+   */
+  /* ${BtnTextColor} */
+  /* ${UITextColor} */
+  color: #fff;
+  ${UIBackgroundColor}
   ${FontSize}
   border: none;
   cursor: ${({ variant }) => variant === "disabled" && "no-drop"};
   transition: background var(--transition) ease;
   &:hover {
-    ${BgBtnHoverColor}
+    ${ButtonHoverColor}
   }
 `;
 
@@ -111,10 +121,13 @@ export const OutlineBtnCss = styled(ButtonCss)<{
   border?: BorderType;
   borderFull?: boolean;
 }>`
-  ${TextColor}
-  ${Border}
-  ${BorderColor}
   ${FontSize}
+  ${Border}
+  ${UITextColor}
+  ${UIBackgroundColor}
+  ${UIBorderColor}
+  /* ${BorderColor}
+  ${TextColor} */
   cursor: ${({ variant }) => variant === "disabled" && "no-drop"};
   background: transparent;
   &:focus {

@@ -6,33 +6,35 @@ import { FiPlus } from "react-icons/fi";
 const ButtonPage = () => {
   return (
     <>
-      <Flex gap={10}>
+      <Flex gap={10} margin={{ mt: 20 }}>
         <div>Outlined Buttons:</div>
-        <Button text="primary" variant={Variant.PRIMARY} outline />
-        <Button text="secondary" variant={Variant.SECONDARY} outline />
-        <Button text="success" variant={Variant.SUCCESS} outline />
-        <Button text="info" variant={Variant.INFO} outline />
-        <Button text="warning" variant={Variant.WARNING} outline />
-        <Button text="danger" variant={Variant.DANGER} outline />
+        <Button text="primary" primary outline />
+        <Button text="secondary" secondary outline />
+        <Button text="success" success outline />
+        <Button text="info" info outline />
+        <Button text="warning" warning outline />
+        <Button text="danger" danger outline />
         <Button text="disabled" variant={Variant.DISABLED} outline />
-        <Button text="default" outline />
+        <Button text="light" light outline />
+        <Button text="dark" dark outline />
       </Flex>
-      <Flex gap={10}>
+      <Flex gap={10} margin={{ mt: 20 }}>
         <div>Backgrounded Buttons:</div>
-        <Button text="primary" variant={Variant.PRIMARY} />
-        <Button text="secondary" variant={Variant.SECONDARY} />
-        <Button text="success" variant={Variant.SUCCESS} />
-        <Button text="info" variant={Variant.INFO} />
-        <Button text="warning" variant={Variant.WARNING} />
-        <Button text="danger" variant={Variant.DANGER} />
-        <Button text="disabled" variant={Variant.DISABLED} />
-        <Button text="default" />
+        <Button text="primary" primary />
+        <Button text="secondary" secondary />
+        <Button text="success" success />
+        <Button text="info" info />
+        <Button text="warning" warning />
+        <Button text="danger" danger />
+        <Button text="light" light />
+        <Button text="disabled" disabled variant={Variant.DISABLED} />
+        <Button text="default" dark />
       </Flex>
-      <Flex>
+      <Flex gap={20} margin={{ mt: 20 }}>
         <div>Elegant button: </div>
         <ElegantBtn text="elegant button" />
       </Flex>
-      <Flex>
+      <Flex margin={{ mt: 20 }}>
         <div>Icon button: </div>
         <IconBtn icon={<FiPlus />} />
       </Flex>
