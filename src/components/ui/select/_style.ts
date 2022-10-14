@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { FontSize } from "styles/styledFunctions";
 
 export const SelectWrap = styled.div<{ multiple?: boolean }>`
   position: relative;
@@ -55,12 +56,14 @@ export const Option = styled.li`
 export const OptionBadge = styled.button`
   display: flex;
   align-items: center;
-  padding: 5px 10px;
+  padding: 5px;
+  gap: 10px;
   border: 0.05em solid #777;
   border-radius: 0.25em;
   cursor: pointer;
   background: none;
   outline: none;
+  ${FontSize}
 `;
 export const OptionText = styled.span<{ isChosen: boolean }>`
   color: ${({ isChosen }) => (isChosen ? "var(--font-contrast)" : "initial")};

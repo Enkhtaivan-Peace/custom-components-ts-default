@@ -1,17 +1,52 @@
 import React, { forwardRef } from "react";
 import { InputStyled } from "./_style";
 import { IInput } from "./_interface";
-const Input = (
-  { inputname, placeholder, value, onChange }: IInput,
-  ref: React.ForwardedRef<any>
-): JSX.Element => {
+const Input = (props: IInput, ref: React.ForwardedRef<any>): JSX.Element => {
+  const {
+    onChange,
+    inputname,
+    defaultValue,
+    placeholder,
+    primary,
+    secondary,
+    success,
+    info,
+    warning,
+    danger,
+    light,
+    dark,
+    disabled,
+    xs,
+    sm,
+    md,
+    lg,
+    xl,
+    xxl,
+    xxxl,
+  } = props;
   return (
     <InputStyled
       ref={ref}
       inputname={inputname}
       placeholder={placeholder}
-      value={value}
+      defaultValue={defaultValue}
       onChange={onChange}
+      xs={xs}
+      sm={sm}
+      md={md}
+      lg={lg}
+      xl={xl}
+      xxl={xxl}
+      xxxl={xxxl}
+      primary={primary}
+      secondary={secondary}
+      success={success}
+      info={info}
+      warning={warning}
+      danger={danger}
+      light={light}
+      dark={dark}
+      disabled={disabled}
     />
   );
 };

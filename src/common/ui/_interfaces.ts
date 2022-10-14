@@ -17,7 +17,7 @@ export type IUiActionValue =
   | Array<string>
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   | Array<any>
-  | { key: string; value: boolean };
+  | { key: string; value: boolean | { label: string; value: number | string } };
 export interface IUIaction {
   type: UiType;
   key: string;

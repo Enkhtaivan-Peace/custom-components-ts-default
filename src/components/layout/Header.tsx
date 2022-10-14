@@ -3,14 +3,27 @@ import { IPadding } from "styles/styledFunctions";
 import { HeaderCss, layoutPadding } from "./layoutCss";
 import { useWindowSize } from "usehooks-ts";
 import Hamburger from "components/ui/hamburger/Hamburger";
-import { Variant } from "styles/styleTypes";
-interface IHeader {
+import { IVariant, Variant } from "styles/styleTypes";
+interface IHeader extends IVariant {
   height?: number;
   padding?: IPadding;
   variant?: Variant;
   shadow?: boolean;
 }
-const Header: React.FC<IHeader> = ({ shadow, height, padding, variant }) => {
+const Header: React.FC<IHeader> = ({
+  shadow,
+  height,
+  padding,
+  variant,
+  primary,
+  secondary,
+  success,
+  info,
+  warning,
+  danger,
+  light,
+  dark,
+}) => {
   const windowSize = useWindowSize();
   return (
     <HeaderCss
@@ -18,6 +31,14 @@ const Header: React.FC<IHeader> = ({ shadow, height, padding, variant }) => {
       height={height}
       padding={padding ? padding : layoutPadding}
       shadow={shadow}
+      primary={primary}
+      secondary={secondary}
+      success={success}
+      info={info}
+      warning={warning}
+      danger={danger}
+      light={light}
+      dark={dark}
     >
       {windowSize.width < 900 && <Hamburger />}
       Header Item

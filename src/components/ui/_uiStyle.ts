@@ -92,3 +92,7 @@ export const ButtonHoverColor = css<IVariant>`
       ? "grey"
       : "initial"};
 `;
+
+export const UIBorderRadius = css`
+  border-radius: 0.25em;
+`;

@@ -9,6 +9,7 @@ import { useChangeValue, useValid } from "./useValid";
 import { ICommonsStore } from "../store/commonStore";
 export const useSelectBox = (
   id: string,
+  value?: any,
   valid?: IValid<string | number | undefined>,
   init?: string | number,
   callBack?: (value?: string | number, keyName?: string) => void
@@ -18,6 +19,7 @@ export const useSelectBox = (
   }));
   const dispatch = useDispatch();
   useEffect(() => {
+    console.log("id:", id);
     addInit(
       {
         type: UiType.SELECT_BOX,
@@ -41,27 +43,33 @@ export const useSelectBox = (
       });
     };
   }, []);
-  const { changeValue } = useValid(
-    id,
-    valid,
-    (value?: string | number, keyName?: string) => {
-      dispatch(rdxSetUi({ type: UiType.SELECT_BOX, key: id, value: value }));
-      if (callBack) {
-        callBack(value, keyName);
-      }
-    },
-    init !== undefined
-      ? init
-      : selectValue !== undefined
-      ? selectValue
-      : undefined
-  );
-  return { selectValue, changeValue };
+
+  useEffect(() => {
+    dispatch(
+      rdxSetUi({ type: UiType.SELECT_BOX, key: id, value: value ? value : "" })
+    );
+  });
+  // const { changeValue } = useValid(
+  //   id,
+  //   valid,
+  //   (value?: string | number, keyName?: string) => {
+  //     dispatch(rdxSetUi({ type: UiType.SELECT_BOX, key: id, value: value }));
+  //     if (callBack) {
+  //       callBack(value, keyName);
+  //     }
+  //   },
+  //   init !== undefined
+  //     ? init
+  //     : selectValue !== undefined
+  //     ? selectValue
+  //     : undefined
+  // );
+  return { selectValue };
 };
 
 /**
- * 예외적으로 값을 바꿨을 때 Valid 값이 명확하게 정의되는 경우 사용
- * SelectBox or UiSelectBox 에 연결시켜 외부에서 값을 변동하는 부분이 있을경우 사용
+ * Used when the Valid value is clearly defined when the value is changed exceptionally
+ * Connect to SelectBox or UiSelectBox and use it when there is a part that changes the value from the outside
  * @param id
  */
 export const useSetSelectBox = (id: string) => {

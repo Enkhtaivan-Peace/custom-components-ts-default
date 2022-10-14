@@ -1,6 +1,8 @@
-export interface IInput {
+import { ISize, IVariant } from "styles/styleTypes";
+
+export interface IInput extends IVariant, ISize {
   placeholder?: string;
-  value?: string;
+  defaultValue?: string | number;
   inputname: string;
   onChange?: (e: any) => void;
 }

@@ -29,21 +29,21 @@ const ModalPage = () => {
       <Button
         key={"open modal"}
         text="open create modal"
-        variant={Variant.PRIMARY}
+        primary
         outline
         onClick={createModal}
       />
       <Button
         key={"update modal"}
         text="open update modal"
-        variant={Variant.SUCCESS}
+        secondary
         outline
         onClick={updateModal}
       />
       <Button
         key={"delete modal"}
         text="open delete modal"
-        variant={Variant.INFO}
+        info
         outline
         onClick={deleteModal}
       />

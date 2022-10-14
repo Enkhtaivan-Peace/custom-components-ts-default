@@ -10,15 +10,17 @@ import {
   IPadding,
   IMargin,
 } from "styles/styledFunctions";
-import { Variant } from "styles/styleTypes";
-export const HeaderCss = styled.header<{
+import { IVariant, Variant } from "styles/styleTypes";
+import { UIBackgroundColor } from "components/ui/_uiStyle";
+interface IHeader extends IVariant {
   height?: number;
   bgColor?: string;
   padding?: IPadding;
   margin?: IMargin;
   variant?: Variant;
   shadow?: boolean;
-}>`
+}
+export const HeaderCss = styled.header<IHeader>`
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -27,7 +29,7 @@ export const HeaderCss = styled.header<{
   ${Margin}
   ${Border}
   ${BorderColor}
-  ${Background}
+  ${UIBackgroundColor}
   box-shadow: ${({ shadow }) =>
     shadow ? "0 2px 4px 0 rgb(0 0 0 / 15%)" : "none"};
 `;

@@ -73,18 +73,20 @@ const SelectMulti: FC<MultipleSelectProps> = ({
     >
       {/*  default chosen select value  */}
       <Value>
-        {values!.map((v: SelectOption) => (
-          <OptionBadge
-            key={v.value}
-            onClick={(e) => {
-              e.stopPropagation();
-              selectOption(v);
-            }}
-          >
-            {v.label}
-            <span>&times;</span>
-          </OptionBadge>
-        ))}
+        {values!.length > 0
+          ? values!.map((v: SelectOption) => (
+              <OptionBadge
+                key={v.value}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  selectOption(v);
+                }}
+              >
+                {v.label}
+                <span>&times;</span>
+              </OptionBadge>
+            ))
+          : "ямарч утга сонгоогүй байна"}
       </Value>
       <Caret isOpen={isOpen} />
 

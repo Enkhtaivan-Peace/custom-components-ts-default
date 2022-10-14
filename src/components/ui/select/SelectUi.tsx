@@ -4,22 +4,32 @@ import Select from "./Select";
 import SelectMulti from "./SelectMulti";
 import { SelectOption } from "./_interface";
 interface ISelect {
+  inputName: string;
   options: SelectOption[];
   multiple?: boolean;
-  inputName?: string;
   setValue?: (inputName: any, selectedVal: any) => void;
-  defaultMonth?: number;
+  value?: SelectOption;
+  values?: any;
 }
 export const SelectUi: FC<ISelect> = ({
   options,
   multiple,
   inputName,
   setValue,
-  defaultMonth,
+  value,
+  values,
 }) => {
-  const [select, setSelect] = useState<SelectOption | undefined>(options[0]);
-  const [selectMulti, setSelectMulti] = useState<SelectOption[]>([options[0]]);
-  // const { selectValue, changeValue } = useSelectBox(inputName!);
+  const [select, setSelect] = useState<SelectOption | undefined>();
+  const [selectMulti, setSelectMulti] = useState<SelectOption[]>([]);
+  const { selectValue } = useSelectBox(
+    inputName,
+    multiple ? selectMulti : select
+  );
+
+  useEffect(() => {
+    setSelect(value ? value : options[0]);
+    setSelectMulti(values ? values : [options[0]]);
+  }, []);
 
   if (multiple) {
     return (

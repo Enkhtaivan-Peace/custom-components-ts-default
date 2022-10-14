@@ -1,19 +1,20 @@
-import Header from "components/layout/Header";
 import React from "react";
-import { Variant } from "styles/styleTypes";
+import Header from "components/layout/Header";
 import { Flex } from "styles/globalLayout";
-import Menu from "components/ui/menu/Menu";
 const HeaderPage = () => {
   return (
     <Flex column gap={10}>
-      <Header variant={Variant.PRIMARY} />
-      <Header variant={Variant.SECONDARY} />
-      <Header variant={Variant.SUCCESS} />
-      <Header variant={Variant.INFO} />
-      <Header variant={Variant.DANGER} />
-      <Header variant={Variant.WARNING} height={60} shadow />
+      <Header primary />
+      <Header secondary />
+      <Header success />
+      <Header info />
+      <Header warning />
+      <Header danger shadow />
+      <Header light height={100} shadow />
+      <Header dark height={60} shadow />
+      <Header disabled height={60} shadow />
     </Flex>
   );
 };
 
-export default HeaderPage;
+export default React.memo(HeaderPage);

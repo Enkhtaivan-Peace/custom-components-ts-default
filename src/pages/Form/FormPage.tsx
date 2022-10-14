@@ -4,21 +4,93 @@ import InputUI from "components/ui/input/InputUI";
 import { useSelector } from "react-redux";
 import { SelectUi } from "components/ui/select/SelectUi";
 import { Flex } from "styles/globalLayout";
+import { useSelectBoxValue } from "common/ui/selectBoxHooks";
+import { Title } from "components/ui/typography/typography";
 const FormPage = () => {
   const inputText = useSelector((state: any) => state.ui.inputText);
   console.log("inputText: ", inputText);
+  // const { selectValue } = useSelectBoxValue("singleSelect");
+  const { selectValue } = useSelectBoxValue("multiSelect");
+  console.log("selected value or values: ", selectValue);
   const options = [
     { label: "selectLabel1", value: 0 },
     { label: "selectLabel2", value: 1 },
     { label: "selectLabel3", value: 2 },
+    { label: "selectLabel4", value: 3 },
+    { label: "selectLabel5", value: 4 },
+    { label: "selectLabel6", value: 5 },
+    { label: "selectLabel7", value: 6 },
+    { label: "selectLabel8", value: 7 },
+    { label: "selectLabel9", value: 8 },
+    { label: "selectLabel10", value: 9 },
+    { label: "selectLabel11", value: 10 },
   ];
   return (
     <Flex column gap={20}>
-      <InputUI inputname="input_1" placeholder="no value" />
-      <InputUI inputname="name" placeholder="placeholder" value="aaa" />
-      <InputUI inputname="email" placeholder="placeholder" value="bbb" />
-      <SelectUi options={options} />
-      <SelectUi options={options} multiple />
+      <Title text="Inputs: " primary />
+      <InputUI inputname="default" placeholder="default" />
+      <InputUI inputname="input_1" placeholder="primary" primary />
+      <InputUI
+        inputname="input_2"
+        placeholder="placeholder"
+        defaultValue="secondary"
+        secondary
+      />
+      <InputUI
+        inputname="input_3"
+        placeholder="placeholder"
+        defaultValue="success"
+        success
+      />
+      <InputUI
+        inputname="input_4"
+        placeholder="placeholder"
+        defaultValue="info"
+        info
+      />
+      <InputUI
+        inputname="input_5"
+        placeholder="placeholder"
+        defaultValue="warning"
+        warning
+      />
+      <InputUI
+        inputname="input_6"
+        placeholder="placeholder"
+        defaultValue="danger"
+        danger
+      />
+      <InputUI
+        inputname="input_7"
+        placeholder="placeholder"
+        defaultValue="light"
+        light
+      />
+      <InputUI
+        inputname="input_7"
+        placeholder="placeholder"
+        defaultValue="dark"
+        dark
+      />
+
+      <Title text="Single SelectBox: " primary />
+
+      <SelectUi options={options} inputName="noValue_select" />
+      <SelectUi options={options} inputName="singleSelect" value={options[3]} />
+
+      <Title text="Multiple SelectBox: " primary />
+
+      <SelectUi
+        options={options}
+        multiple
+        inputName="multiSelect-no-default-val"
+      />
+      <SelectUi
+        options={options}
+        multiple
+        inputName="multiSelect"
+        values={[options[4], options[5]]}
+      />
     </Flex>
   );
 };
