@@ -3,7 +3,8 @@ import { useSelectBox } from "common/ui/selectBoxHooks";
 import Select from "./Select";
 import SelectMulti from "./SelectMulti";
 import { SelectOption } from "./_interface";
-interface ISelect {
+import { ISize, IVariant } from "styles/styleTypes";
+interface ISelect extends IVariant, ISize {
   inputName: string;
   options: SelectOption[];
   multiple?: boolean;
@@ -11,14 +12,31 @@ interface ISelect {
   value?: SelectOption;
   values?: any;
 }
-export const SelectUi: FC<ISelect> = ({
-  options,
-  multiple,
-  inputName,
-  setValue,
-  value,
-  values,
-}) => {
+export const SelectUi: FC<ISelect> = (props) => {
+  const {
+    options,
+    multiple,
+    inputName,
+    setValue,
+    value,
+    values,
+    xs,
+    sm,
+    md,
+    lg,
+    xl,
+    xxl,
+    xxxl,
+    primary,
+    secondary,
+    success,
+    info,
+    warning,
+    danger,
+    light,
+    dark,
+    disabled,
+  } = props;
   const [select, setSelect] = useState<SelectOption | undefined>();
   const [selectMulti, setSelectMulti] = useState<SelectOption[]>([]);
   const { selectValue } = useSelectBox(
@@ -38,6 +56,22 @@ export const SelectUi: FC<ISelect> = ({
         options={options}
         values={selectMulti}
         onChange={(o) => setSelectMulti(o as any)}
+        xs={xs}
+        sm={sm}
+        md={md}
+        lg={lg}
+        xl={xl}
+        xxl={xxl}
+        xxxl={xxxl}
+        primary={primary}
+        secondary={secondary}
+        success={success}
+        info={info}
+        warning={warning}
+        danger={danger}
+        light={light}
+        dark={dark}
+        disabled={disabled}
       />
     );
   }
@@ -49,6 +83,22 @@ export const SelectUi: FC<ISelect> = ({
         setSelect(o)
       }
       value={select}
+      xs={xs}
+      sm={sm}
+      md={md}
+      lg={lg}
+      xl={xl}
+      xxl={xxl}
+      xxxl={xxxl}
+      primary={primary}
+      secondary={secondary}
+      success={success}
+      info={info}
+      warning={warning}
+      danger={danger}
+      light={light}
+      dark={dark}
+      disabled={disabled}
     />
   );
 };

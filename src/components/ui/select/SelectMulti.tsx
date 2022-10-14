@@ -10,12 +10,29 @@ import {
   CheckedIcon,
 } from "./_style";
 import { MultipleSelectProps, SelectOption } from "./_interface";
-const SelectMulti: FC<MultipleSelectProps> = ({
-  values,
-  options,
-  onChange,
-  inputName,
-}): JSX.Element => {
+const SelectMulti: FC<MultipleSelectProps> = (props): JSX.Element => {
+  const {
+    values,
+    options,
+    onChange,
+    inputName,
+    primary,
+    secondary,
+    success,
+    info,
+    warning,
+    danger,
+    light,
+    dark,
+    disabled,
+    xs,
+    sm,
+    md,
+    lg,
+    xl,
+    xxl,
+    xxxl,
+  } = props;
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [highlightedIndex, setHighlightedIndex] = useState<number>(0);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -70,6 +87,22 @@ const SelectMulti: FC<MultipleSelectProps> = ({
       onClick={() => setIsOpen((prev) => !prev)}
       tabIndex={0}
       multiple
+      xs={xs}
+      sm={sm}
+      md={md}
+      lg={lg}
+      xl={xl}
+      xxl={xxl}
+      xxxl={xxxl}
+      primary={primary}
+      secondary={secondary}
+      success={success}
+      info={info}
+      warning={warning}
+      danger={danger}
+      light={light}
+      dark={dark}
+      disabled={disabled}
     >
       {/*  default chosen select value  */}
       <Value>

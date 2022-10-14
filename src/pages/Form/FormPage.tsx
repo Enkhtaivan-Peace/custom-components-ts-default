@@ -72,11 +72,49 @@ const FormPage = () => {
         defaultValue="dark"
         dark
       />
+      <Title text="Input Sizes: " primary />
+      <InputUI
+        inputname="input_8"
+        placeholder="placeholder"
+        defaultValue="Md size Input"
+        dark
+        md
+      />
+      <InputUI
+        inputname="input_9"
+        placeholder="placeholder"
+        defaultValue="Lg size Input"
+        info
+        lg
+      />
 
       <Title text="Single SelectBox: " primary />
 
-      <SelectUi options={options} inputName="noValue_select" />
-      <SelectUi options={options} inputName="singleSelect" value={options[3]} />
+      <SelectUi options={options} inputName="no-val" xs />
+      <SelectUi options={options} inputName="primary" primary sm />
+      <SelectUi
+        options={options}
+        inputName="primary"
+        value={options[3]}
+        secondary
+        md
+      />
+      <SelectUi
+        options={options}
+        inputName="success"
+        value={options[3]}
+        success
+        lg
+      />
+      <SelectUi options={options} inputName="noValue_select" info />
+      <SelectUi
+        options={options}
+        inputName="danger"
+        value={options[3]}
+        danger
+      />
+      <SelectUi options={options} inputName="noValue_select" warning />
+      <SelectUi options={options} inputName="dark" value={options[3]} dark />
 
       <Title text="Multiple SelectBox: " primary />
 
@@ -84,6 +122,7 @@ const FormPage = () => {
         options={options}
         multiple
         inputName="multiSelect-no-default-val"
+        primary
       />
       <SelectUi
         options={options}

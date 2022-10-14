@@ -83,10 +83,23 @@ const GlobalStyle = createGlobalStyle`
           (props.theme as IDefaultTheme).hoverColor.dark};
 
         //spacing
+        --space-xs: ${(props) =>
+          (props.theme as IDefaultTheme).spacing.spaceXs}; // min 2px max: 4px
         --space-sm: ${(props) =>
-          (props.theme as IDefaultTheme).spacing.spaceSm}; //min: 5px max:10px;
+          (props.theme as IDefaultTheme).spacing.spaceSm}; //min: 5px max:10px
         --space-md: ${(props) =>
           (props.theme as IDefaultTheme).spacing.spaceMd}; // min-10px max-20px
+         --space-lg: ${(props) =>
+           (props.theme as IDefaultTheme).spacing.spaceLg}; // min-15px max-30px
+        --space-xl: ${(props) =>
+          (props.theme as IDefaultTheme).spacing
+            .spaceXl}; // min-20px max-40px  
+         --space-xxl: ${(props) =>
+           (props.theme as IDefaultTheme).spacing
+             .spaceXXL}; // min-25px max-50px
+        --space-xxxl: ${(props) =>
+          (props.theme as IDefaultTheme).spacing
+            .spaceXXXL}; // min-30px max-60px          
         --space-oval: ${(props) =>
           (props.theme as IDefaultTheme).spacing.spaceOval}; // min30px max50px
         //transition

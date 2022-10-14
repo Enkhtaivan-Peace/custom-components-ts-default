@@ -1,6 +1,6 @@
 import styled, { css } from "styled-components";
 import { IVariant } from "styles/styleTypes";
-
+import { ISize } from "styles/styleTypes";
 export const UITextColor = css<IVariant>`
   color: ${(props) =>
     props.primary
@@ -95,4 +95,23 @@ export const ButtonHoverColor = css<IVariant>`
 
 export const UIBorderRadius = css`
   border-radius: 0.25em;
+`;
+
+export const UIInputPadding = css<ISize>`
+  padding: ${(props) =>
+    props.xs
+      ? "var(--space-xs)"
+      : props.sm
+      ? "var(--space-sm)"
+      : props.md
+      ? "var(--space-md)"
+      : props.lg
+      ? "var(--space-lg)"
+      : props.xl
+      ? "var(--space-xl)"
+      : props.xxl
+      ? "var(--space-xxl)"
+      : props.xxxl
+      ? "var(--space-xxxl)"
+      : "var(--space-sm)"};
 `;

@@ -1,15 +1,26 @@
 import styled from "styled-components";
 import { FontSize } from "styles/styledFunctions";
-
-export const SelectWrap = styled.div<{ multiple?: boolean }>`
-  position: relative;
-  width: auto;
-  border: 1px solid #d3d4d5;
+import { ISize, IVariant } from "styles/styleTypes";
+import {
+  UIBackgroundColor,
+  UIBorderColor,
+  UIBorderRadius,
+  UIInputPadding,
+} from "../_uiStyle";
+interface ISelectWrap extends IVariant, ISize {
+  multiple?: boolean;
+}
+export const SelectWrap = styled.div<ISelectWrap>`
   display: flex;
   align-items: center;
   gap: 0.5em;
-  padding: 0.5em;
-  border-radius: 0.25em;
+  position: relative;
+  width: auto;
+  border: 1px solid;
+  ${UIBorderColor}
+  ${UIBorderRadius}
+  ${UIBackgroundColor}
+  ${UIInputPadding}
   outline: none;
   cursor: pointer;
 `;
@@ -61,7 +72,7 @@ export const OptionBadge = styled.button`
   border: 0.05em solid #777;
   border-radius: 0.25em;
   cursor: pointer;
-  background: none;
+  background: #fff;
   outline: none;
   ${FontSize}
 `;

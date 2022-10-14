@@ -11,12 +11,29 @@ import {
 } from "./_style";
 import { SelectOption, SingleSelectProps } from "./_interface";
 
-const Select: FC<SingleSelectProps> = ({
-  value,
-  options,
-  onChange,
-  inputName,
-}): JSX.Element => {
+const Select: FC<SingleSelectProps> = (props): JSX.Element => {
+  const {
+    value,
+    options,
+    onChange,
+    inputName,
+    primary,
+    secondary,
+    success,
+    info,
+    warning,
+    danger,
+    light,
+    dark,
+    disabled,
+    xs,
+    sm,
+    md,
+    lg,
+    xl,
+    xxl,
+    xxxl,
+  } = props;
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [highlightedIndex, setHighlightedIndex] = useState<number>(0);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -66,6 +83,22 @@ const Select: FC<SingleSelectProps> = ({
       onBlur={() => setIsOpen(false)}
       onClick={() => setIsOpen((prev) => !prev)}
       tabIndex={0}
+      xs={xs}
+      sm={sm}
+      md={md}
+      lg={lg}
+      xl={xl}
+      xxl={xxl}
+      xxxl={xxxl}
+      primary={primary}
+      secondary={secondary}
+      success={success}
+      info={info}
+      warning={warning}
+      danger={danger}
+      light={light}
+      dark={dark}
+      disabled={disabled}
     >
       {/*  default chosen select value  */}
       <Value>{value?.label}</Value>

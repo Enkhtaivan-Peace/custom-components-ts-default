@@ -54,11 +54,15 @@ const hoverColor = {
 };
 
 const spacing = {
-  spaceSm: "clamp(0.3125rem, 0.125rem + 0.625vw, 0.625rem)", // min: 5px max:10px;
+  spaceXs: "clamp(0.125rem, 0.05rem + 0.25vw, 0.25rem)", // min: 2px max:4px
+  spaceSm: "clamp(0.3125rem, 0.125rem + 0.625vw, 0.625rem)", // min: 5px max:10px
   spaceMd: "clamp(0.625rem, 0.25rem + 1.25vw, 1.25rem)", // min-10px max-20px
+  spaceLg: "clamp(0.9375rem, 0.375rem + 1.875vw, 1.875rem)", // min-15px max-30px
+  spaceXl: "clamp(1.25rem, 0.5rem + 2.5vw, 2.5rem)", // min-20px max-40px
+  spaceXXL: "clamp(1.5625rem, 0.625rem + 3.125vw, 3.125rem)", // min-25px max-50px
+  spaceXXXL: "clamp(1.875rem, 0.75rem + 3.75vw, 3.75rem)", // min-30px max-60px
   spaceOval: "clamp(1.875rem, 1.125rem + 2.5vw, 3.125rem)", // min30px max50px
 };
-
 interface IVariantColor {
   primary: string;
   secondary: string;
