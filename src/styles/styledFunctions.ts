@@ -187,8 +187,9 @@ export const BgBtnHoverColor = css<{ variant?: string }>`
   }};
 `;
 
-export const BoxShadow = css`
-  box-shadow: 0 4px 4px 0 rgb(0 0 0 / 25%);
+export const BoxShadow = css<{ shadow?: boolean }>`
+  box-shadow: ${({ shadow }) =>
+    shadow ? "0 4px 4px 0 rgb(0 0 0 / 25%)" : "none"};
 `;
 
 export const FontSize = css`

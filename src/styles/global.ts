@@ -65,8 +65,8 @@ const GlobalStyle = createGlobalStyle`
         --color-dark: ${(props) => (props.theme as IDefaultTheme).color.dark};
         
         //hoverColors
-         --color-hover-primary: ${(props) =>
-           (props.theme as IDefaultTheme).hoverColor.primary}; 
+        --color-hover-primary: ${(props) =>
+          (props.theme as IDefaultTheme).hoverColor.primary}; 
         --color-hover-secondary: ${(props) =>
           (props.theme as IDefaultTheme).hoverColor.secondary}; 
         --color-hover-success: ${(props) =>

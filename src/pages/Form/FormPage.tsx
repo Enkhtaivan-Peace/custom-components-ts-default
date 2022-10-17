@@ -3,12 +3,13 @@ import Input from "components/ui/input/Input";
 import InputUI from "components/ui/input/InputUI";
 import { useSelector } from "react-redux";
 import { SelectUi } from "components/ui/select/SelectUi";
-import { Flex } from "styles/globalLayout";
+import { Flex, Grid } from "styles/globalLayout";
 import { useSelectBoxValue } from "common/ui/selectBoxHooks";
 import { Title } from "components/ui/typography/typography";
 import Checkbox from "components/ui/checkbox/Checkbox";
 import CheckboxUi from "components/ui/checkbox/CheckboxUi";
 import { useCheckboxValue } from "common/ui/checkboxHooks";
+import Box from "components/ui/box/Box";
 const FormPage = () => {
   const inputText = useSelector((state: any) => state.ui.inputText);
   console.log("inputText: ", inputText);
@@ -137,10 +138,23 @@ const FormPage = () => {
       />
 
       <Title text="Checkbox: " primary />
-      <CheckboxUi label="check_1" inputname="check_1" />
-      <CheckboxUi label="check_2" inputname="check_2" checked={true} />
-      <CheckboxUi label="check_3" inputname="check_3" checked={true} disabled />
-      <CheckboxUi label="checkboxUI" inputname="checkboxui" checked={true} />
+      <Grid gap={10}>
+        <Box>
+          <CheckboxUi label="check_1" inputname="check_1" />
+          <CheckboxUi label="check_2" inputname="check_2" checked={true} />
+          <CheckboxUi
+            label="check_3"
+            inputname="check_3"
+            checked={true}
+            disabled
+          />
+          <CheckboxUi
+            label="checkboxUI"
+            inputname="checkboxui"
+            checked={true}
+          />
+        </Box>
+      </Grid>
     </Flex>
   );
 };

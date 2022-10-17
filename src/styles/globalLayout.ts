@@ -77,10 +77,17 @@ export const Flex = styled.div<{
   }
 `;
 
-export const Grid = styled.div<{ gap?: number }>`
+interface IGrid {
+  gap?: number;
+  margin?: IMargin;
+  padding?: IPadding;
+}
+export const Grid = styled.div<IGrid>`
   display: grid;
   gap: ${({ gap }) => (gap ? gap : "0")}px;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  ${Padding}
+  ${Margin}
 `;
 
 export const Container = styled.div`
