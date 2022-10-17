@@ -137,22 +137,51 @@ const FormPage = () => {
         values={[options[4], options[5]]}
       />
 
-      <Title text="Checkbox: " primary />
       <Grid gap={10}>
         <Box>
+          <Title text="ICON Checkbox: " success />
           <CheckboxUi label="check_1" inputname="check_1" />
-          <CheckboxUi label="check_2" inputname="check_2" checked={true} />
           <CheckboxUi
-            label="check_3"
-            inputname="check_3"
+            label="check_2"
+            inputname="check_2"
             checked={true}
             disabled
           />
+          <CheckboxUi label="check_3" inputname="check_3" checked={true} />
+        </Box>
+        <Box>
+          <Title text="Filled Checkbox: " success />
+          <CheckboxUi fill label="fillCheckbox" inputname="fillCheckbox" />
           <CheckboxUi
-            label="checkboxUI"
-            inputname="checkboxui"
+            fill
+            label="fillCheckbox_disabled"
+            inputname="fillCheckbox_disabled"
+            disabled
+          />
+          <CheckboxUi
+            fill
+            label="fillCheckbox_default"
+            inputname="fillCheckbox_default"
             checked={true}
           />
+        </Box>
+        <Box>
+          <Title text="SwitchBox: " success />
+          <Flex column gap={10}>
+            <CheckboxUi label="switch_1" inputname="switch_1" switchbox />
+            <CheckboxUi
+              label="switch_2"
+              inputname="switch_2"
+              switchbox
+              disabled
+            />
+            <CheckboxUi
+              label="switch_3"
+              inputname="switch_3"
+              switchbox
+              checked={true}
+            />
+          </Flex>
         </Box>
       </Grid>
     </Flex>

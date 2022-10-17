@@ -3,5 +3,7 @@ export interface ICHeckbox {
   checked?: boolean;
   disabled?: boolean;
   inputname: string;
+  fill?: boolean;
+  switchbox?: boolean;
   onChange?: (e?: any) => void;
 }

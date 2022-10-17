@@ -1,7 +1,15 @@
 import React from "react";
 import styled from "styled-components";
-import { BoxShadow } from "styles/styledFunctions";
-const BoxCss = styled.div<{ bg?: string; shadow?: boolean }>`
+import { BoxShadow, IMargin, IPadding } from "styles/styledFunctions";
+
+interface IBox {
+  bg?: string;
+  shadow?: boolean;
+  padding?: IPadding;
+  margin?: IMargin;
+}
+
+const BoxCss = styled.div<IBox>`
   height: fit-content;
   ${BoxShadow}
   background-color: ${({ bg }) => (bg ? bg : "transparent")};

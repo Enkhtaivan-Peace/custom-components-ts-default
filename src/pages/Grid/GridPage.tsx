@@ -5,9 +5,16 @@ const GridPage = () => {
   return (
     <>
       <Grid gap={10}>
-        <Box bg="yellow">1</Box>
-        <Box bg="yellow">2</Box>
-        <Box bg="yellow">3</Box>
+        <Box shadow>default box with shadow</Box>
+        <Box bg="yellow" shadow>
+          1
+        </Box>
+        <Box bg="yellow" shadow>
+          2
+        </Box>
+        <Box bg="yellow" shadow>
+          3
+        </Box>
         <Box bg="yellow">4</Box>
         <Box bg="yellow">5</Box>
         <Box bg="yellow">6</Box>
