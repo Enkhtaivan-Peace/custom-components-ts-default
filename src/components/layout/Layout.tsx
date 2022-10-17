@@ -21,7 +21,7 @@ const Layout: React.FC<ILayout> = ({ children }) => {
   const windowSize = useWindowSize();
   return (
     <AppWrapper>
-      <Header variant={Variant.DISABLED} />
+      <Header shadow />
       <PanelWrapper>
         <Sidebar variant={Variant.DISABLED} margin={{ mt: 10, mb: 10 }} />
         <Content variant={Variant.DISABLED}>{children}</Content>

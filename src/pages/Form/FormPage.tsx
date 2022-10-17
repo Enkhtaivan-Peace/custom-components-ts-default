@@ -6,12 +6,17 @@ import { SelectUi } from "components/ui/select/SelectUi";
 import { Flex } from "styles/globalLayout";
 import { useSelectBoxValue } from "common/ui/selectBoxHooks";
 import { Title } from "components/ui/typography/typography";
+import Checkbox from "components/ui/checkbox/Checkbox";
+import CheckboxUi from "components/ui/checkbox/CheckboxUi";
+import { useCheckboxValue } from "common/ui/checkboxHooks";
 const FormPage = () => {
   const inputText = useSelector((state: any) => state.ui.inputText);
   console.log("inputText: ", inputText);
   // const { selectValue } = useSelectBoxValue("singleSelect");
   const { selectValue } = useSelectBoxValue("multiSelect");
   console.log("selected value or values: ", selectValue);
+  const { checkboxValue } = useCheckboxValue("checkboxui", "checkboxui");
+  console.log(`checkboxValue: `, checkboxValue);
   const options = [
     { label: "selectLabel1", value: 0 },
     { label: "selectLabel2", value: 1 },
@@ -130,6 +135,12 @@ const FormPage = () => {
         inputName="multiSelect"
         values={[options[4], options[5]]}
       />
+
+      <Title text="Checkbox: " primary />
+      <CheckboxUi label="check_1" inputname="check_1" />
+      <CheckboxUi label="check_2" inputname="check_2" checked={true} />
+      <CheckboxUi label="check_3" inputname="check_3" checked={true} disabled />
+      <CheckboxUi label="checkboxUI" inputname="checkboxui" checked={true} />
     </Flex>
   );
 };

@@ -17,7 +17,10 @@ export type IUiActionValue =
   | Array<string>
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   | Array<any>
-  | { key: string; value: boolean | { label: string; value: number | string } };
+  | {
+      key: string;
+      value: string | boolean | { label: string; value: number | string };
+    };
 export interface IUIaction {
   type: UiType;
   key: string;
@@ -53,7 +56,8 @@ export interface IUi {
   validP: { [key: string]: IValid<any> };
   inputText: { [key: string]: string | undefined };
   radioBox: { [key: string]: string | number | undefined };
-  checkBox: { [key: string]: { [key: string]: boolean } };
+  // checkBox: { [key: string]: { [key: string]: string | boolean } };
+  checkBox: { [key: string]: string | boolean | undefined };
   selectBox: { [key: string]: number | string | undefined };
   button: { [key: string]: boolean };
 }

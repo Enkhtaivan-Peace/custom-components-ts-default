@@ -9,6 +9,7 @@ const LinkItem = styled(NavLink)<{
   color?: string;
 }>`
   color: ${({ color }) => (color ? color : "initial")};
+  text-transform: capitalize;
   padding: 10px;
 `;
 

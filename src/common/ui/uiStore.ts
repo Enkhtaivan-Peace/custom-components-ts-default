@@ -1,4 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { stat } from "fs";
 import { IUi, IUIaction, UiType } from "./_interfaces";
 
 // тухайн талбарын утга өөрчлөгдөхөд тухайн redux store - ийнх нь утгыг update / set / хийнэ.
@@ -18,11 +19,12 @@ function stateChange(state: IUi, data: IUIaction) {
       break;
     case UiType.CHECK_BOX:
       {
-        if (state.checkBox[data.key] === undefined) {
-          state.checkBox[data.key] = {};
+        if (!state.checkBox[data.key]) {
+          state.checkBox[data.key] = undefined;
         }
-        const k = data.value as { key: string; value: boolean };
-        state.checkBox[data.key][k.key] = k.value;
+        const k = data.value as { key: string; value: boolean | string };
+        // state.checkBox[data.key][k.key] = k.value;
+        state.checkBox[data.key] = data.value as boolean | string;
       }
       break;
     case UiType.VALID:
@@ -55,8 +57,8 @@ function stateRemove(state: IUi, action: IUIaction) {
       delete state.button[action.key];
       break;
     case UiType.CHECK_BOX:
-      delete state.checkBox[action.key][action.value as string];
-      if (Object.keys(state.checkBox[action.key]).length === 0) {
+      delete state.checkBox[action.key];
+      if (!state.checkBox[action.key]) {
         delete state.checkBox[action.key];
       }
       break;
@@ -83,7 +85,7 @@ const uiSlice = createSlice({
       state.validP = {};
     },
     rdxSetUi(state: IUi, action: PayloadAction<IUIaction>) {
-      console.log("setui: ", action);
+      console.log("setui: ", action.payload);
       stateChange(state, action.payload);
     },
     rdxTotalSetUi(state: IUi, action: PayloadAction<IUIaction[]>) {
