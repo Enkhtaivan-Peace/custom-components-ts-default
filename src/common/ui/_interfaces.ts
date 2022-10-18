@@ -5,6 +5,7 @@ export enum UiType {
   CHECK_BOX = 6,
   CHECK_BOX_GROUP = 8,
   BUTTON = 7,
+  TEXTAREA = 9,
   GRID_CHECKBOX = 10,
   CODE_BOOK = 20,
   VALID = 99,
@@ -60,4 +61,5 @@ export interface IUi {
   checkBox: { [key: string]: string | boolean | undefined };
   selectBox: { [key: string]: number | string | undefined };
   button: { [key: string]: boolean };
+  textarea: { [key: string]: string | undefined };
 }

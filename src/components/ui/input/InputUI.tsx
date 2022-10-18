@@ -28,7 +28,7 @@ const InputUI = (props: IInput) => {
   const [inputVal, setInputVal] = useState<string | number | null>(
     defaultValue ? defaultValue : null
   );
-  const ref = useRef(null) as React.MutableRefObject<any>;
+  const ref = useRef() as React.MutableRefObject<HTMLInputElement>;
   const { inputTextValue: updatedVal } = useInputText(inputname, inputVal);
   return (
     <Input

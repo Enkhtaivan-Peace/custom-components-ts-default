@@ -7,13 +7,13 @@ const GridPage = () => {
       <Grid gap={10}>
         <Box shadow>default box with shadow</Box>
         <Box bg="yellow" shadow>
-          1
+          1 with shadow
         </Box>
         <Box bg="yellow" shadow>
-          2
+          2 with shadow
         </Box>
         <Box bg="yellow" shadow>
-          3
+          3 with shadow
         </Box>
         <Box bg="yellow">4</Box>
         <Box bg="yellow">5</Box>

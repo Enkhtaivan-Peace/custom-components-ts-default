@@ -17,6 +17,9 @@ function stateChange(state: IUi, data: IUIaction) {
     case UiType.BUTTON:
       state.button[data.key] = data.value as boolean;
       break;
+    case UiType.TEXTAREA:
+      state.textarea[data.key] = data.value as string;
+      break;
     case UiType.CHECK_BOX:
       {
         if (!state.checkBox[data.key]) {
@@ -62,6 +65,9 @@ function stateRemove(state: IUi, action: IUIaction) {
         delete state.checkBox[action.key];
       }
       break;
+    case UiType.TEXTAREA:
+      delete state.textarea[action.key];
+      break;
   }
 }
 
@@ -73,6 +79,7 @@ const uiSlice = createSlice({
     selectBox: {},
     checkBox: {},
     button: {},
+    textarea: {},
   } as IUi,
   reducers: {
     rdxInitUi(state: IUi) {
@@ -83,6 +90,7 @@ const uiSlice = createSlice({
       state.button = {};
       state.valid = {};
       state.validP = {};
+      state.textarea = {};
     },
     rdxSetUi(state: IUi, action: PayloadAction<IUIaction>) {
       console.log("setui: ", action.payload);

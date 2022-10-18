@@ -10,6 +10,8 @@ import Checkbox from "components/ui/checkbox/Checkbox";
 import CheckboxUi from "components/ui/checkbox/CheckboxUi";
 import { useCheckboxValue } from "common/ui/checkboxHooks";
 import Box from "components/ui/box/Box";
+import Textarea from "components/ui/textarea/Textarea";
+import TextareaUi from "components/ui/textarea/TextareaUi";
 const FormPage = () => {
   const inputText = useSelector((state: any) => state.ui.inputText);
   console.log("inputText: ", inputText);
@@ -182,6 +184,32 @@ const FormPage = () => {
               checked={true}
             />
           </Flex>
+        </Box>
+      </Grid>
+
+      <Grid gap={10}>
+        <Box>
+          <Title text="Textarea: " success />
+          <TextareaUi id={undefined} name="default_textarea" />
+        </Box>
+        <Box>
+          <Title text="Textarea disabled: " success />
+          <TextareaUi
+            id={undefined}
+            name="default_textarea"
+            value="this is textarea text value"
+            disabled
+          />
+        </Box>
+        <Box>
+          <Title text="Textarea with default value:" success />
+          <TextareaUi
+            id={undefined}
+            name="default_textarea"
+            value="this is textarea text value"
+            rows={40}
+            info
+          />
         </Box>
       </Grid>
     </Flex>
