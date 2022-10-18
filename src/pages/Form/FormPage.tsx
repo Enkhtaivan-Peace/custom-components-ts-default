@@ -13,6 +13,8 @@ import Box from "components/ui/box/Box";
 import Textarea from "components/ui/textarea/Textarea";
 import TextareaUi from "components/ui/textarea/TextareaUi";
 import RadioButtonUi from "components/ui/radioButton/RadioButtonUi";
+import RadioUiV2 from "components/ui/radioButton/RadioUiV2";
+import RadioList from "components/ui/radioButton/RadioList";
 const FormPage = () => {
   const inputText = useSelector((state: any) => state.ui.inputText);
   console.log("inputText: ", inputText);
@@ -33,6 +35,13 @@ const FormPage = () => {
     { label: "selectLabel9", value: 8 },
     { label: "selectLabel10", value: 9 },
     { label: "selectLabel11", value: 10 },
+  ];
+
+  const radioOptions = [
+    { label: "radio_1", value: 1 },
+    { label: "radio_2", value: 2 },
+    { label: "radio_3", value: 3 },
+    { label: "radio_4", value: 4 },
   ];
   return (
     <Flex column gap={20}>
@@ -185,27 +194,30 @@ const FormPage = () => {
 
       <Grid gap={10}>
         <Box>
-          <Title text="Radio button: " success />
+          <Title text="Radio buttons : " success />
           <Flex column gap={5}>
-            <RadioButtonUi label="choose_1" inputname="radio_1" />
-            <RadioButtonUi label="choose_2" inputname="radio_1" />
-            <RadioButtonUi label="choose_3" inputname="radio_1" />
+            <RadioList radioOptions={radioOptions} inputname="radio_example" />
           </Flex>
         </Box>
         <Box>
-          <Title text="Radio button disabled: " success />
+          <Title text="Radio buttons disabled: " success />
           <Flex column gap={5}>
-            <RadioButtonUi label="choose_1" inputname="radio_2" />
-            <RadioButtonUi label="choose_2" inputname="radio_2" />
-            <RadioButtonUi label="choose_3" inputname="radio_2" />
+            <RadioList
+              radioOptions={radioOptions}
+              inputname="radio_example_disabled"
+              defaultValue={2}
+              disabled
+            />
           </Flex>
         </Box>
         <Box>
-          <Title text="Radio button default value: " success />
+          <Title text="Radio buttons with default value: " success />
           <Flex column gap={5}>
-            <RadioButtonUi label="choose_1" inputname="radio_3" />
-            <RadioButtonUi label="choose_2" inputname="radio_3" checked />
-            <RadioButtonUi label="choose_3" inputname="radio_3" />
+            <RadioList
+              radioOptions={radioOptions}
+              inputname="radio_example_default_val"
+              defaultValue={2}
+            />
           </Flex>
         </Box>
       </Grid>

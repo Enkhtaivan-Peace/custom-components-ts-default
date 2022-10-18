@@ -16,10 +16,11 @@ import { IUIaction, IValid, UiType } from "./_interfaces";
 
 export const useRadioBox = (
   id: string, //name
-  value: string | number | null,
+  value: string | number | undefined | null,
   valid?: IValid<boolean | undefined>, //value
   change?: (value?: boolean) => void
 ) => {
+  console.log("vaal", value);
   const { radioValue, validP } = useSelectorEq((state: ICommonsStore) => ({
     radioValue: state.ui.radioBox[id],
     validP: state.ui.validP,
