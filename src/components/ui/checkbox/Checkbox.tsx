@@ -3,7 +3,7 @@ import { CheckStyle, CheckWrap, RealCheck } from "./_style";
 import { ICHeckbox } from "./_interface";
 import { BsCheck2 } from "react-icons/bs";
 const Checkbox = (props: ICHeckbox) => {
-  const { label, checked, disabled, inputname, onChange, fill } = props;
+  const { label, checked, disabled, inputname, onChange } = props;
   console.log(checked, disabled);
   return (
     <CheckWrap>

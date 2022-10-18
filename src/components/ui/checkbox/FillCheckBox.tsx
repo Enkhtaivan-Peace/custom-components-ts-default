@@ -19,7 +19,7 @@ const FillCheckBox = (props: ICHeckbox) => {
           checked={checked}
           onChange={() => (disabled ? () => console.log("") : onChange!())}
           disabled={disabled ? true : false}
-          fill
+          filled
         />
       </FillCheck>
       {label && (

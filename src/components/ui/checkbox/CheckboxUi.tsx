@@ -10,17 +10,13 @@ const CheckboxUi = (props: ICHeckbox) => {
     inputname,
     label,
     disabled,
-    fill,
+    filled,
     switchbox,
   } = props;
   const [isChecked, setIsChecked] = React.useState<boolean>(
     defaultvalue ? true : false
   );
-  const { checkValue } = useCheckBox(
-    inputname,
-    inputname,
-    isChecked ? true : false
-  );
+  const { checkValue } = useCheckBox(inputname, inputname, isChecked);
 
   if (switchbox) {
     return (
@@ -34,7 +30,7 @@ const CheckboxUi = (props: ICHeckbox) => {
     );
   }
 
-  if (fill) {
+  if (filled) {
     return (
       <FillCheckBox
         label={label}

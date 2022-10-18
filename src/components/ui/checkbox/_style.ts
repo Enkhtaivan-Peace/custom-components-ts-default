@@ -2,7 +2,7 @@ import styled, { css } from "styled-components";
 import { ICHeckbox } from "./_interface";
 interface ICheckCss {
   disabled?: boolean;
-  fill?: boolean;
+  filled?: boolean;
   checked?: boolean;
 }
 
@@ -38,7 +38,7 @@ export const CheckStyle = styled.input<ICheckCss>`
   ${Cursor}
   transition: var(--transition);
   &:checked {
-    background: ${({ disabled, fill }) => (disabled ? "grey" : "#007a7e")};
+    background: ${({ disabled }) => (disabled ? "grey" : "#007a7e")};
   }
 `;
 

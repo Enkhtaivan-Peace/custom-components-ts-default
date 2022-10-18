@@ -9,7 +9,7 @@ function stateChange(state: IUi, data: IUIaction) {
       state.inputText[data.key] = data.value as string;
       break;
     case UiType.RADIO_BOX:
-      state.radioBox[data.key] = data.value as string;
+      state.radioBox[data.key] = data.value as string | number;
       break;
     case UiType.SELECT_BOX:
       state.selectBox[data.key] = data.value as string | number | undefined;

@@ -12,6 +12,7 @@ import { useCheckboxValue } from "common/ui/checkboxHooks";
 import Box from "components/ui/box/Box";
 import Textarea from "components/ui/textarea/Textarea";
 import TextareaUi from "components/ui/textarea/TextareaUi";
+import RadioButtonUi from "components/ui/radioButton/RadioButtonUi";
 const FormPage = () => {
   const inputText = useSelector((state: any) => state.ui.inputText);
   console.log("inputText: ", inputText);
@@ -143,28 +144,23 @@ const FormPage = () => {
         <Box>
           <Title text="ICON Checkbox: " success />
           <CheckboxUi label="check_1" inputname="check_1" />
-          <CheckboxUi
-            label="check_2"
-            inputname="check_2"
-            checked={true}
-            disabled
-          />
-          <CheckboxUi label="check_3" inputname="check_3" checked={true} />
+          <CheckboxUi label="check_2" inputname="check_2" checked disabled />
+          <CheckboxUi label="check_3" inputname="check_3" checked />
         </Box>
         <Box>
           <Title text="Filled Checkbox: " success />
-          <CheckboxUi fill label="fillCheckbox" inputname="fillCheckbox" />
+          <CheckboxUi filled label="fillCheckbox" inputname="fillCheckbox" />
           <CheckboxUi
-            fill
+            filled
             label="fillCheckbox_disabled"
             inputname="fillCheckbox_disabled"
             disabled
           />
           <CheckboxUi
-            fill
+            filled
             label="fillCheckbox_default"
             inputname="fillCheckbox_default"
-            checked={true}
+            checked
           />
         </Box>
         <Box>
@@ -183,6 +179,33 @@ const FormPage = () => {
               switchbox
               checked={true}
             />
+          </Flex>
+        </Box>
+      </Grid>
+
+      <Grid gap={10}>
+        <Box>
+          <Title text="Radio button: " success />
+          <Flex column gap={5}>
+            <RadioButtonUi label="choose_1" inputname="radio_1" />
+            <RadioButtonUi label="choose_2" inputname="radio_1" />
+            <RadioButtonUi label="choose_3" inputname="radio_1" />
+          </Flex>
+        </Box>
+        <Box>
+          <Title text="Radio button disabled: " success />
+          <Flex column gap={5}>
+            <RadioButtonUi label="choose_1" inputname="radio_2" />
+            <RadioButtonUi label="choose_2" inputname="radio_2" />
+            <RadioButtonUi label="choose_3" inputname="radio_2" />
+          </Flex>
+        </Box>
+        <Box>
+          <Title text="Radio button default value: " success />
+          <Flex column gap={5}>
+            <RadioButtonUi label="choose_1" inputname="radio_3" />
+            <RadioButtonUi label="choose_2" inputname="radio_3" checked />
+            <RadioButtonUi label="choose_3" inputname="radio_3" />
           </Flex>
         </Box>
       </Grid>
