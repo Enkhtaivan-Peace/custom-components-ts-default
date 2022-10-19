@@ -244,14 +244,17 @@ const FormPage = () => {
       <Grid gap={10} margin={{ mt: 40 }}>
         <Box>
           <Title text="Radio buttons  rows: " success />
-          <RadioList radioOptions={radioOptions} inputName="row_radio_list" />
+          <RadioList radioOptions={radioOptions} inputname="row_radio_list" />
         </Box>
       </Grid>
       <Grid gap={10} margin={{ mt: 40 }}>
         <Box>
           <Title text="Radio buttons  with fieldset: " success />
           <Fieldset title="fieldset title" success>
-            <RadioList radioOptions={radioOptions} inputName="row_radio_list" />
+            <RadioList
+              radioOptions={radioOptions}
+              inputname="row_radio_list_fieldset"
+            />
           </Fieldset>
         </Box>
       </Grid>
