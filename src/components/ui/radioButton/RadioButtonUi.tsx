@@ -1,6 +1,5 @@
 import { useRadioBox } from "common/ui/radioboxHooks";
 import React, { useState, useRef, useCallback, useEffect } from "react";
-import RadioBtnV2 from "./RadioBtnV2";
 import RadioButton from "./RadioButton";
 import { IRadioBtn } from "./_interface";
 

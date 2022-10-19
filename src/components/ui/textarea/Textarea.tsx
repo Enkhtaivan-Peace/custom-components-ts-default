@@ -11,7 +11,7 @@ const Textarea = (props: ITextarea, ref: React.ForwardedRef<any>) => {
       id={id!}
       name={name}
       onChange={onChange}
-      rows={rows}
+      rows={rows ? rows : 15}
       disabled={disabled ? true : false}
       primary={props.primary}
       secondary={props.secondary}

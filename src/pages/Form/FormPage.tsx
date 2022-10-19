@@ -15,6 +15,7 @@ import TextareaUi from "components/ui/textarea/TextareaUi";
 import RadioButtonUi from "components/ui/radioButton/RadioButtonUi";
 import RadioUiV2 from "components/ui/radioButton/RadioUiV2";
 import RadioList from "components/ui/radioButton/RadioList";
+import Fieldset from "components/ui/fieldset/Fieldset";
 const FormPage = () => {
   const inputText = useSelector((state: any) => state.ui.inputText);
   console.log("inputText: ", inputText);
@@ -44,112 +45,125 @@ const FormPage = () => {
     { label: "radio_4", value: 4 },
   ];
   return (
-    <Flex column gap={20}>
-      <Title text="Inputs: " primary />
-      <InputUI inputname="default" placeholder="default" />
-      <InputUI inputname="input_1" placeholder="primary" primary />
-      <InputUI
-        inputname="input_2"
-        placeholder="placeholder"
-        defaultValue="secondary"
-        secondary
-      />
-      <InputUI
-        inputname="input_3"
-        placeholder="placeholder"
-        defaultValue="success"
-        success
-      />
-      <InputUI
-        inputname="input_4"
-        placeholder="placeholder"
-        defaultValue="info"
-        info
-      />
-      <InputUI
-        inputname="input_5"
-        placeholder="placeholder"
-        defaultValue="warning"
-        warning
-      />
-      <InputUI
-        inputname="input_6"
-        placeholder="placeholder"
-        defaultValue="danger"
-        danger
-      />
-      <InputUI
-        inputname="input_7"
-        placeholder="placeholder"
-        defaultValue="light"
-        light
-      />
-      <InputUI
-        inputname="input_7"
-        placeholder="placeholder"
-        defaultValue="dark"
-        dark
-      />
-      <Title text="Input Sizes: " primary />
-      <InputUI
-        inputname="input_8"
-        placeholder="placeholder"
-        defaultValue="Md size Input"
-        dark
-        md
-      />
-      <InputUI
-        inputname="input_9"
-        placeholder="placeholder"
-        defaultValue="Lg size Input"
-        info
-        lg
-      />
-
-      <Title text="Single SelectBox: " primary />
-
-      <SelectUi options={options} inputName="no-val" xs />
-      <SelectUi options={options} inputName="primary" primary sm />
-      <SelectUi
-        options={options}
-        inputName="primary"
-        value={options[3]}
-        secondary
-        md
-      />
-      <SelectUi
-        options={options}
-        inputName="success"
-        value={options[3]}
-        success
-        lg
-      />
-      <SelectUi options={options} inputName="noValue_select" info />
-      <SelectUi
-        options={options}
-        inputName="danger"
-        value={options[3]}
-        danger
-      />
-      <SelectUi options={options} inputName="noValue_select" warning />
-      <SelectUi options={options} inputName="dark" value={options[3]} dark />
-
-      <Title text="Multiple SelectBox: " primary />
-
-      <SelectUi
-        options={options}
-        multiple
-        inputName="multiSelect-no-default-val"
-        primary
-      />
-      <SelectUi
-        options={options}
-        multiple
-        inputName="multiSelect"
-        values={[options[4], options[5]]}
-      />
+    <>
+      {/*  Flex - ийн дотор Grid хийх хэрэггүй.   */}
+      <Grid gap={10}>
+        <Flex column gap={10}>
+          <Title text="Inputs: " primary />
+          <InputUI inputname="default" placeholder="default" />
+          <InputUI inputname="input_1" placeholder="primary" primary />
+          <InputUI
+            inputname="input_2"
+            placeholder="placeholder"
+            defaultValue="secondary"
+            secondary
+          />
+          <InputUI
+            inputname="input_3"
+            placeholder="placeholder"
+            defaultValue="success"
+            success
+          />
+          <InputUI
+            inputname="input_4"
+            placeholder="placeholder"
+            defaultValue="info"
+            info
+          />
+          <InputUI
+            inputname="input_5"
+            placeholder="placeholder"
+            defaultValue="warning"
+            warning
+          />
+          <InputUI
+            inputname="input_6"
+            placeholder="placeholder"
+            defaultValue="danger"
+            danger
+          />
+          <InputUI
+            inputname="input_7"
+            placeholder="placeholder"
+            defaultValue="light"
+            light
+          />
+          <InputUI
+            inputname="input_7"
+            placeholder="placeholder"
+            defaultValue="dark"
+            dark
+          />
+          <Title text="Input Sizes: " primary />
+          <InputUI
+            inputname="input_8"
+            placeholder="placeholder"
+            defaultValue="Md size Input"
+            dark
+            md
+          />
+          <InputUI
+            inputname="input_9"
+            placeholder="placeholder"
+            defaultValue="Lg size Input"
+            info
+            lg
+          />
+        </Flex>
+      </Grid>
 
       <Grid gap={10}>
+        <Flex column gap={10} margin={{ mt: 40 }}>
+          <Title text="Single SelectBox: " primary />
+
+          <SelectUi options={options} inputName="no-val" xs />
+          <SelectUi options={options} inputName="primary" primary sm />
+          <SelectUi
+            options={options}
+            inputName="primary"
+            value={options[3]}
+            secondary
+            md
+          />
+          <SelectUi
+            options={options}
+            inputName="success"
+            value={options[3]}
+            success
+            lg
+          />
+          <SelectUi options={options} inputName="noValue_select" info />
+          <SelectUi
+            options={options}
+            inputName="danger"
+            value={options[3]}
+            danger
+          />
+          <SelectUi options={options} inputName="noValue_select" warning />
+          <SelectUi
+            options={options}
+            inputName="dark"
+            value={options[3]}
+            dark
+          />
+
+          <Title text="Multiple SelectBox: " primary />
+
+          <SelectUi
+            options={options}
+            multiple
+            inputName="multiSelect-no-default-val"
+            primary
+          />
+          <SelectUi
+            options={options}
+            multiple
+            inputName="multiSelect"
+            values={[options[4], options[5]]}
+          />
+        </Flex>
+      </Grid>
+      <Grid gap={10} margin={{ mt: 40 }}>
         <Box>
           <Title text="ICON Checkbox: " success />
           <CheckboxUi label="check_1" inputname="check_1" />
@@ -192,11 +206,15 @@ const FormPage = () => {
         </Box>
       </Grid>
 
-      <Grid gap={10}>
+      <Grid gap={10} margin={{ mt: 40 }}>
         <Box>
           <Title text="Radio buttons : " success />
           <Flex column gap={5}>
-            <RadioList radioOptions={radioOptions} inputname="radio_example" />
+            <RadioList
+              radioOptions={radioOptions}
+              inputname="radio_example"
+              column
+            />
           </Flex>
         </Box>
         <Box>
@@ -207,6 +225,7 @@ const FormPage = () => {
               inputname="radio_example_disabled"
               defaultValue={2}
               disabled
+              column
             />
           </Flex>
         </Box>
@@ -217,12 +236,27 @@ const FormPage = () => {
               radioOptions={radioOptions}
               inputname="radio_example_default_val"
               defaultValue={2}
+              column
             />
           </Flex>
         </Box>
       </Grid>
+      <Grid gap={10} margin={{ mt: 40 }}>
+        <Box>
+          <Title text="Radio buttons  rows: " success />
+          <RadioList radioOptions={radioOptions} inputName="row_radio_list" />
+        </Box>
+      </Grid>
+      <Grid gap={10} margin={{ mt: 40 }}>
+        <Box>
+          <Title text="Radio buttons  with fieldset: " success />
+          <Fieldset title="fieldset title" success>
+            <RadioList radioOptions={radioOptions} inputName="row_radio_list" />
+          </Fieldset>
+        </Box>
+      </Grid>
 
-      <Grid gap={10}>
+      <Grid gap={10} margin={{ mt: 40 }}>
         <Box>
           <Title text="Textarea: " success />
           <TextareaUi id={undefined} name="default_textarea" />
@@ -247,7 +281,7 @@ const FormPage = () => {
           />
         </Box>
       </Grid>
-    </Flex>
+    </>
   );
 };
 

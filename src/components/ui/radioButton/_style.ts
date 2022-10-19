@@ -9,30 +9,13 @@ export const RadioLabel = styled.label`
 `;
 export const RadioStyled = styled.input<IRadioCss>``;
 
-/*** CRadio styles ***/
-
-export const CRadioWrap = styled.div`
-  display: flex;
-  gap: 10px;
-  align-items: center;
-`;
-
-export const CRadio = styled.div`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 2px;
-  border: 2px solid #007a7e;
-  cursor: pointer;
-`;
-
-export const CRadioStyled = styled.input<IRadioCss>``;
-
-export const CRadioLabel = styled.label``;
-
 /*** shine radio box ***/
+export const RList = styled.div<{ column?: boolean }>`
+  display: flex;
+  flex-direction: ${({ column }) => (column ? "column" : "row")};
+  gap: ${({ column }) => (column ? "0" : "10px")};
+`;
+
 export const RadioWrapper = styled.div<{}>`
   display: flex;
   gap: 10px;
