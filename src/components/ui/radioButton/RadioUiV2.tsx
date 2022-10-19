@@ -9,7 +9,7 @@ const RadioUiV2 = (props: any) => {
   const { activeId, item, id, disabled } = props;
   let isActive = activeId === id;
   console.log("activeId: ", isActive);
-  const {} = useRadioBox(props.inputname, activeId ? activeId : id); // энэ утгыг зөв тохируулвал болчихно доо
+  const {} = useRadioBox(props.inputname, activeId ? activeId : "0"); // энэ утгыг зөв тохируулвал болчихно доо
 
   return (
     <RadioWrapper onClick={disabled ? () => {} : props.onClick}>

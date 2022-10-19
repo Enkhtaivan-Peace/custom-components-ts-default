@@ -33,7 +33,7 @@ export const useRadioBox = (
       {
         type: UiType.RADIO_BOX,
         key: id,
-        value: value ? value : "",
+        value: value ? +value : "",
       },
       () => {
         dispatch(rdxTotalSetUi(getInit()));
@@ -50,7 +50,7 @@ export const useRadioBox = (
 
   useEffect(() => {
     dispatch(
-      rdxSetUi({ type: UiType.RADIO_BOX, key: id, value: value ? value : "" })
+      rdxSetUi({ type: UiType.RADIO_BOX, key: id, value: value ? +value : "" })
     );
   }, [value]);
 
