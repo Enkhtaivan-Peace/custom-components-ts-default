@@ -9,6 +9,7 @@ import {
   HeaderPage,
   SliderPage,
   FormPage,
+  FormElementsPage,
   TablePage,
   GridPage,
   MenuPage,
@@ -16,8 +17,10 @@ import {
   ImagesPage,
   SidebarPage,
   TabsPage,
+  RichTextEditorPage,
+  InfiniteScrollPage,
 } from "pages/_index";
-import Products from "components/ProductScreen/Products";
+import Products from "components/_ProductScreen/Products";
 const AllRoutes = () => {
   const routes = [
     {
@@ -31,6 +34,10 @@ const AllRoutes = () => {
     {
       path: "/form",
       element: <FormPage />,
+    },
+    {
+      path: "/formElements",
+      element: <FormElementsPage />,
     },
     {
       path: "/table",
@@ -79,6 +86,14 @@ const AllRoutes = () => {
     {
       path: "/tabs",
       element: <TabsPage />,
+    },
+    {
+      path: "/editor",
+      element: <RichTextEditorPage />,
+    },
+    {
+      path: "/infiniteScroll",
+      element: <InfiniteScrollPage />,
     },
     {
       path: "/reduxExample",

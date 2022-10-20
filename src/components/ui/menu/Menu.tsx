@@ -21,9 +21,11 @@ const Menu: React.FC<IMenu> = ({ padding, margin, column }): JSX.Element => {
       <MenuItem text="Лист" href="/list" />
       <MenuItem text="Грид" href="/grid" />
       <MenuItem text="Typography" href="/typography" />
-      <MenuItem text="Форм" href="/form" />
+      <MenuItem text="Form" href="/form" />
+      <MenuItem text="Form Elements" href="/formElements" />
       <MenuItem text="Table" href="/table" />
       <MenuItem text="Tabs" href="/tabs" />
+      <MenuItem text="TextEditor" href="/editor" />
       <MenuItem text="Hamburger" href="/hamburger" />
       <MenuItem text="Modal" href="/modal" />
       <MenuItem text="Button" href="/button" />
@@ -33,6 +35,7 @@ const Menu: React.FC<IMenu> = ({ padding, margin, column }): JSX.Element => {
       <MenuItem text="Цэс/Menu/" href="/menu" />
       <MenuItem text="Зураг" href="/images" />
       <MenuItem text="Sidebar" href="/sidebar" />
+      <MenuItem text="Infinite scroll" href="/infiniteScroll" />
     </MenuCss>
   );
 };

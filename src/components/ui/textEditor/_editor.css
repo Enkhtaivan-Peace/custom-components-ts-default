@@ -1,0 +1,11 @@
+.editor_wrapper {
+}
+.editor_toolbar {
+  background: teal;
+  border-radius: 3px;
+}
+.editor {
+  border: 1px solid teal;
+  border-radius: 3px;
+  padding: 10px;
+}
