@@ -5,8 +5,9 @@ import { BoxShadow, IMargin, IPadding } from "styles/styledFunctions";
 interface IBox {
   bg?: string;
   shadow?: boolean;
-  padding?: IPadding;
-  margin?: IMargin;
+  // padding?: IPadding;
+  // margin?: IMargin;
+  children?: React.ReactNode;
 }
 
 const BoxCss = styled.div<IBox>`
@@ -14,11 +15,6 @@ const BoxCss = styled.div<IBox>`
   ${BoxShadow}
   background-color: ${({ bg }) => (bg ? bg : "transparent")};
 `;
-interface IBox {
-  bg?: string;
-  children?: React.ReactNode;
-  shadow?: boolean;
-}
 const Box = ({ bg, children, shadow }: IBox) => {
   return (
     <BoxCss bg={bg} shadow={shadow}>
