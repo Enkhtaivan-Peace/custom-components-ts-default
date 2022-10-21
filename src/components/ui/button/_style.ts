@@ -8,7 +8,7 @@ import {
   BorderColor,
   BorderType,
 } from "styles/styledFunctions";
-import { Variant, IVariant } from "styles/styleTypes";
+import { Variant, IVariant, ISize } from "styles/styleTypes";
 import {
   UIBackgroundColor,
   UIBorderColor,
@@ -16,7 +16,8 @@ import {
   ButtonHoverColor,
 } from "../_uiStyle";
 
-export const ButtonCss = styled.button<IVariant>`
+interface IButtoncss extends IVariant, ISize {}
+export const ButtonCss = styled.button<IButtoncss>`
   position: relative;
   max-width: 600px;
   padding: var(--space-sm) var(--space-md);

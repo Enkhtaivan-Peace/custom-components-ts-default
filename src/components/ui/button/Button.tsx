@@ -23,6 +23,13 @@ const Button = ({
   light,
   dark,
   disabled,
+  xs,
+  sm,
+  md,
+  lg,
+  xl,
+  xxl,
+  xxxl,
 }: IButton) => {
   if (outline)
     return (
@@ -39,6 +46,13 @@ const Button = ({
         danger={danger}
         light={light}
         dark={dark}
+        xs={xs}
+        sm={sm}
+        md={md}
+        lg={lg}
+        xl={xl}
+        xxl={xxl}
+        xxxl={xxxl}
       >
         {text}
       </OutlineBtnCss>
@@ -57,6 +71,13 @@ const Button = ({
       danger={danger}
       light={light}
       dark={dark}
+      xs={xs}
+      sm={sm}
+      md={md}
+      lg={lg}
+      xl={xl}
+      xxl={xxl}
+      xxxl={xxxl}
     >
       {text}
     </BgBtnCss>

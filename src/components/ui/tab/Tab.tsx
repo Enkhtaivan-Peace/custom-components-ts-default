@@ -1,0 +1,26 @@
+import React, { useState, useEffect } from "react";
+import TabHeader from "./TabHeader";
+import TabPanels from "./TabPanels";
+import { ITab } from "./_interface";
+import { TabStyled } from "./_style";
+const Tab = (props: ITab) => {
+  const { headerType } = props;
+  const [activeIndex, setActiveIndex] = useState<number>(1);
+
+  const handleClick = (index: number) => {
+    setActiveIndex(index);
+  };
+
+  return (
+    <TabStyled role="tablist" aria-label="bordered tab">
+      <TabHeader
+        onClick={handleClick}
+        activeIndex={activeIndex}
+        headerType={headerType}
+      />
+      <TabPanels activeIndex={activeIndex} headerType={headerType!} />
+    </TabStyled>
+  );
+};
+
+export default Tab;
