@@ -1,4 +1,4 @@
-export { default as OrderedListPage } from "./OrderedList/OrderedListPage";
+export { default as ListPage } from "./List/ListPage";
 export { default as HomePage } from "./Home/HomePage";
 export { default as HamburgerPage } from "./Hamburger/HamburgerPage";
 export { default as TablePage } from "./Table/TablePage";

@@ -1,7 +1,7 @@
 import React from "react";
 import { useRoutes } from "react-router-dom";
 import {
-  OrderedListPage,
+  ListPage,
   HomePage,
   HamburgerPage,
   ModalPage,
@@ -46,7 +46,7 @@ const AllRoutes = () => {
     },
     {
       path: "/list",
-      element: <OrderedListPage />,
+      element: <ListPage />,
     },
     {
       path: "/modal",
