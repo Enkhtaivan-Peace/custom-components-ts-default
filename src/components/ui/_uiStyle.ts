@@ -115,3 +115,22 @@ export const UIInputPadding = css<ISize>`
       ? "var(--space-xxxl)"
       : "var(--space-sm)"};
 `;
+
+export const UIButtonPadding = css<ISize>`
+  padding: ${(props) =>
+    props.xs
+      ? "var(--space-xs)"
+      : props.sm
+      ? "var(--space-sm)"
+      : props.md
+      ? "var(--space-sm) var(--space-md)"
+      : props.lg
+      ? "var(--space-lg)"
+      : props.xl
+      ? "var(--space-xl)"
+      : props.xxl
+      ? "var(--space-xxl)"
+      : props.xxxl
+      ? "var(--space-xxxl)"
+      : "var(--space-sm) var(--space-md)"};
+`;

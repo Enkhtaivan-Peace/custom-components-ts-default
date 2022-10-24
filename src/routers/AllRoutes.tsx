@@ -19,6 +19,7 @@ import {
   TabsPage,
   RichTextEditorPage,
   InfiniteScrollPage,
+  FramerPage,
 } from "pages/_index";
 import Products from "components/_ProductScreen/Products";
 const AllRoutes = () => {
@@ -94,6 +95,10 @@ const AllRoutes = () => {
     {
       path: "/infiniteScroll",
       element: <InfiniteScrollPage />,
+    },
+    {
+      path: "/framer",
+      element: <FramerPage />,
     },
     {
       path: "/reduxExample",

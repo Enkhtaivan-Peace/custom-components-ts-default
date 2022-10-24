@@ -1,7 +1,21 @@
+import { AnimatePresence } from "framer-motion";
 import React from "react";
-import { LargeText, MediumText, Title } from "../typography/typography";
+import { LargeText, MediumText, Title } from "../../typography/typography";
 import { ITabPanels } from "./_interface";
 import { TabPanelsStyled, Panel } from "./_style";
+const PanelVariants = {
+  hidden: {
+    opacity: 0,
+  },
+  visible: {
+    opacity: 1,
+    transition: {
+      duration: 2,
+      ease: "easeInOut",
+    },
+  },
+};
+
 const TabPanels = (props: ITabPanels) => {
   const { activeIndex, headerType } = props;
   return (

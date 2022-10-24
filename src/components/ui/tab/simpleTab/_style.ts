@@ -1,5 +1,5 @@
 import styled from "styled-components";
-
+import { motion } from "framer-motion";
 export const TabStyled = styled.div`
   /* background: slategrey; */
 `;
@@ -26,13 +26,15 @@ export const TabPanelsStyled = styled.div<{
   div:nth-child(${({ activeIndex }) => activeIndex}) {
     display: block;
     opacity: 1;
+    transform: translateX(0);
   }
 `;
 
-export const Panel = styled.div<{ activeIndex?: number }>`
+export const Panel = styled(motion.div)<{ activeIndex?: number }>`
   display: none;
   width: 100%;
   opacity: 0;
-  /* background: salmon; */
+  transform: translateX(-110%);
+  /* background: seagreen; */
   transition: var(--transition);
 `;

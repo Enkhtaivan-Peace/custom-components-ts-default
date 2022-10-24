@@ -11,12 +11,19 @@ const TabBorderedHeaderStyled = styled.div<{ activeIndex: number }>`
       background: seashell;
       border-bottom: none;
     }
-    :nth-child(1) {
+    :first-child() {
       border-right: none;
     }
-    :nth-child(2) {
+    :nth-child(even) {
+      border-left: none;
       border-right: none;
     }
+    :last-child() {
+      border-left: none;
+    }
+    /* :nth-child(2) {
+      border-right: none;
+    } */
   }
 `;
 const TabLink = styled.a`
