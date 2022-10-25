@@ -20,8 +20,8 @@ const ButtonPage = () => {
       </Flex>
       <Flex gap={10} margin={{ mt: 20 }}>
         <div>Backgrounded Buttons:</div>
-        <Button text="primary" primary />
-        <Button text="secondary" secondary />
+        <Button text="primary" primary xs />
+        <Button text="secondary" secondary sm />
         <Button text="success" success />
         <Button text="info" info />
         <Button text="warning" warning />

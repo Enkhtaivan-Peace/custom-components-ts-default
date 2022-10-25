@@ -1,6 +1,7 @@
 export interface ITab {
   tabTitles?: Array<string>;
   headerType?: "button" | "bordered";
+  animatedPanel?: boolean;
 }
 
 export interface ITabButtons {
@@ -12,6 +13,7 @@ export interface ITabButtons {
 export interface ITabPanels {
   activeIndex: number;
   headerType: string;
+  animatedPanel?: boolean;
 }
 
 export interface ITabButtonHeader {

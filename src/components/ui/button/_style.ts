@@ -14,13 +14,13 @@ import {
   UIBorderColor,
   UITextColor,
   ButtonHoverColor,
+  UIButtonPadding,
 } from "../_uiStyle";
 
 interface IButtoncss extends IVariant, ISize {}
 export const ButtonCss = styled.button<IButtoncss>`
   position: relative;
   max-width: 600px;
-  padding: var(--space-sm) var(--space-md);
   border: 2px solid;
   border-radius: 3px;
   cursor: pointer;
@@ -60,6 +60,7 @@ export const BgBtnCss = styled(ButtonCss)<{
   /* ${UITextColor} */
   color: #fff;
   ${UIBackgroundColor}
+  ${UIButtonPadding}
   ${FontSize}
   border: none;
   cursor: ${({ variant }) => variant === "disabled" && "no-drop"};
@@ -127,6 +128,7 @@ export const OutlineBtnCss = styled(ButtonCss)<{
   ${UITextColor}
   ${UIBackgroundColor}
   ${UIBorderColor}
+  ${UIButtonPadding}
   /* ${BorderColor}
   ${TextColor} */
   cursor: ${({ variant }) => variant === "disabled" && "no-drop"};

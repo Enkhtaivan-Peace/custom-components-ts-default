@@ -1,7 +1,13 @@
 import React, { useRef, useState, useEffect } from "react";
 import { useMeasure } from "./_hooks/useMeasure";
 import { IFramerTab } from "./_interface";
-import { FramerTabStyled, TabList, TabItem, Slider } from "./_style";
+import {
+  FramerTabStyled,
+  TabList,
+  TabItem,
+  Slider,
+  PanelContent,
+} from "./_style";
 
 const tabs = ["Calendar", "Browser", "Store", "Friends", "Followers"];
 
@@ -52,6 +58,9 @@ const FramerTab = (props: IFramerTab) => {
           />
         )}
       </TabList>
+      {/* <PanelContent>tab 1</PanelContent>
+      <PanelContent>tab 2</PanelContent>
+      <PanelContent>tab 3</PanelContent> */}
     </FramerTabStyled>
   );
 };

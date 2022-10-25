@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { BoxShadow } from "styles/styledFunctions";
 
 export const FramerTabStyled = styled.div`
+  position: relative;
   overflow-y: hidden;
   ${BoxShadow}
 `;
@@ -50,4 +51,13 @@ export const Slider = styled(motion.div)`
   bottom: 0;
   position: absolute;
   background: #08e;
+`;
+
+export const PanelContent = styled.div<{ activeIndex?: number }>`
+  display: inline-block;
+  width: 100%;
+  padding: 20px;
+  /* opacity: 0; */
+  transform: translateX(0);
+  transition: var(--transition);
 `;

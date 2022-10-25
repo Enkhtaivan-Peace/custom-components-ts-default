@@ -5,6 +5,7 @@ const Img = ({ src, width, ratio, alt }: IImg) => {
   const id = useId();
   return (
     <ImageCss
+      loading="lazy"
       src={src}
       width={width}
       ratio={ratio}
