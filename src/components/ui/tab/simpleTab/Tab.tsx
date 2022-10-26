@@ -4,7 +4,7 @@ import TabPanels from "./TabPanels";
 import { ITab } from "./_interface";
 import { TabStyled } from "./_style";
 const Tab = (props: ITab) => {
-  const { headerType, animatedPanel } = props;
+  const { headerType, animatedPanel, animatedHeader } = props;
   const [activeIndex, setActiveIndex] = useState<number>(1);
 
   const handleClick = (index: number) => {
@@ -17,6 +17,7 @@ const Tab = (props: ITab) => {
         onClick={handleClick}
         activeIndex={activeIndex}
         headerType={headerType}
+        animatedHeader={animatedHeader}
       />
       <TabPanels
         activeIndex={activeIndex}

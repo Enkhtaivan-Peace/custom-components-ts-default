@@ -5,7 +5,7 @@ import TabDefaultHeader from "./tabHeaders/TabDefaultHeader";
 import { ITabButtons } from "./_interface";
 import { TabHeaderStyled } from "./_style";
 const TabHeader = (props: ITabButtons) => {
-  const { activeIndex, onClick, headerType } = props;
+  const { activeIndex, onClick, headerType, animatedHeader } = props;
 
   function renderTabHeader(headerType: string) {
     switch (headerType) {
@@ -16,7 +16,13 @@ const TabHeader = (props: ITabButtons) => {
           <TabBorderedHeader activeIndex={activeIndex} onClick={onClick} />
         );
       default:
-        return <TabDefaultHeader activeIndex={activeIndex} onClick={onClick} />;
+        return (
+          <TabDefaultHeader
+            activeIndex={activeIndex}
+            animatedHeader={animatedHeader}
+            onClick={onClick}
+          />
+        );
     }
   }
 

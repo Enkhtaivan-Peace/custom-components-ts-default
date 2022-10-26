@@ -113,6 +113,7 @@ const GlobalStyle = createGlobalStyle`
     body{
        font-family: var(--font-regular);
        font-size: var(--font-size-default);
+      
     }
     a{
         text-decoration: none;

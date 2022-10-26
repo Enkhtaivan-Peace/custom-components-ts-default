@@ -22,12 +22,12 @@ const TabsPage = () => {
           <Tab headerType="bordered" />
         </Box>
       </Grid>
-      {/* <Grid margin={{ mb: 20 }}> */}
-      <Box>
-        <Title text="Animated  Panels tab: " secondary />
-        <Tab animatedPanel />
-      </Box>
-      {/* </Grid> */}
+      <Grid margin={{ mb: 20 }}>
+        <Box>
+          <Title text="Animated  Panels tab: " secondary />
+          <Tab animatedPanel animatedHeader />
+        </Box>
+      </Grid>
       {/* <Grid>
         <Box>
           <Title text="Animated  tab" secondary />

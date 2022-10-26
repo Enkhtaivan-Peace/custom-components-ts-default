@@ -17,3 +17,4 @@ export { default as TabsPage } from "./Tabs/TabsPage";
 export { default as InfiniteScrollPage } from "./InfiniteScroll/InfiniteScrollPage";
 export { default as RichTextEditorPage } from "./RichTextEditor/RichTextEditorPage";
 export { default as FramerPage } from "./Framer/FramerPage";
+export { default as MegaMenuPage } from "./Megamenu/MegaMenuPage";
