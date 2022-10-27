@@ -4,10 +4,15 @@ import sublinks from "./_data";
 const MegaMenuContext = createContext<Partial<IMegaMenuContext>>({});
 
 const MegaMenuProvider: FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [activeIndex, setActiveIndex] = useState<number>(1);
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   const [isSubmenuOpen, setIsSubmenuOpen] = useState<boolean>(false);
   const [page, setPage] = useState<IPage | any>({ page: "", links: [] });
   const [location, setLocation] = useState<any>({});
+
+  const updateActiveIndex = (value: number) => {
+    setActiveIndex(value);
+  };
 
   const openSidebar = () => {
     setIsSidebarOpen(true);
@@ -15,12 +20,11 @@ const MegaMenuProvider: FC<{ children: React.ReactNode }> = ({ children }) => {
   const closeSidebar = () => {
     setIsSidebarOpen(false);
   };
-  //   const openSubmenu = (text: string, coordinates: any) => {
-  //     const page = sublinks.find((link) => link.page === text);
-  //     setPage(page as IPage);
-  //     setLocation(coordinates);
-  //     setIsSubmenuOpen(true);
-  //   };
+  const setClientRect = (text: string, coordinates: any) => {
+    const page = sublinks.find((link) => link.page === text);
+    setPage(page as IPage);
+    setLocation(coordinates);
+  };
   const openSubmenu = () => {
     setIsSubmenuOpen(true);
   };
@@ -42,6 +46,9 @@ const MegaMenuProvider: FC<{ children: React.ReactNode }> = ({ children }) => {
         openSubmenu,
         closeSubmenu,
         toggleSubmenu,
+        setClientRect,
+        activeIndex,
+        updateActiveIndex,
       }}
     >
       {children}

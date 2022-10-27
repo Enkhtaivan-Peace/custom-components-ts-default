@@ -1,17 +1,10 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import MegaMenuItem from "./MegaMenuItem";
 import { useMegaMenuContext } from "./_context";
 import { IMegaMenu } from "./_interface";
 import { MegaMenuStyled } from "./_style";
 const MegaMenu = (props: IMegaMenu) => {
-  const { closeSubmenu, toggleSubmenu, openSubmenu } = useMegaMenuContext();
-
-  const handleSubmenu = (e: any) => {
-    if (!e.target.classList.contains("link-btn")) {
-      closeSubmenu!();
-    }
-  };
-
+  const { openSubmenu, activeIndex } = useMegaMenuContext();
   useEffect(() => {
     const megaMenu = document.getElementById("megaMenu");
     megaMenu?.addEventListener("mouseenter", openSubmenu!);
@@ -19,13 +12,16 @@ const MegaMenu = (props: IMegaMenu) => {
       megaMenu?.removeEventListener("mouseenter", openSubmenu!);
     };
   }, []);
+  useEffect(() => {
+    console.log(activeIndex);
+  });
   return (
-    <MegaMenuStyled id="megaMenu">
+    <MegaMenuStyled id="megaMenu" activeIndex={activeIndex as number}>
       <ul>
-        <MegaMenuItem text={"home"} />
-        <MegaMenuItem text={"profile"} />
-        <MegaMenuItem text={"products"} />
-        <MegaMenuItem text={"contact"} />
+        <MegaMenuItem id="menu1" text={"home"} />
+        <MegaMenuItem id="menu2" text={"profile"} />
+        <MegaMenuItem id="menu3" text={"products"} />
+        <MegaMenuItem id="menu4" text={"contact"} />
       </ul>
     </MegaMenuStyled>
   );

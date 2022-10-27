@@ -1,5 +1,6 @@
 export interface IMegaMenu {}
 export interface IMegaMenuItem {
+  id: string;
   text: string;
 }
 
@@ -12,9 +13,11 @@ export interface IMegaMenuContext {
   isSubmenuOpen: boolean;
   page: any;
   location: any;
+  activeIndex: number;
+  updateActiveIndex: (value: number) => void;
   openSidebar: () => void;
   closeSidebar: () => void;
-  //   openSubmenu: (text: string, coordinates: any) => void;
+  setClientRect: (text: string, coordinates: any) => void;
   openSubmenu: () => void;
   closeSubmenu: () => void;
   toggleSubmenu: () => void;

@@ -1,21 +1,19 @@
 import styled, { css } from "styled-components";
 import { Link } from "react-router-dom";
-export const MegaMenuStyled = styled.nav`
+export const MegaMenuStyled = styled.nav<{ activeIndex: number }>`
   padding: 10px;
   background: silver;
   ul {
     display: flex;
     justify-content: space-around;
   }
-`;
-export const MegaMenuItemStyled = styled.li`
-  a {
-    color: chocolate;
-    :hover {
-      color: sienna;
+  ul li:nth-child(${({ activeIndex }) => activeIndex}) {
+    button {
+      color: green;
     }
   }
 `;
+export const MegaMenuItemStyled = styled.li<{}>``;
 
 export const MegaLink = styled(Link)`
   color: chocolate;
