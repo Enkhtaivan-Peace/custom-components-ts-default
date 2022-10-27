@@ -3,10 +3,11 @@ import { ITextarea } from "./_interfaces";
 import { TextareaStyled } from "./_style";
 
 const Textarea = (props: ITextarea, ref: React.ForwardedRef<any>) => {
-  const { id, name, value, onChange, rows, disabled } = props;
+  const { id, name, value, onChange, rows, disabled, placeholder } = props;
   return (
     <TextareaStyled
       ref={ref}
+      placeholder={placeholder}
       defaultValue={value ? value : ""}
       id={id!}
       name={name}

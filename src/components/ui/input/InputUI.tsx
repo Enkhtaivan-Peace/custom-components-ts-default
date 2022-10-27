@@ -8,6 +8,7 @@ const InputUI = (props: IInput) => {
     inputname,
     defaultValue,
     placeholder,
+    onChange,
     primary,
     secondary,
     success,
@@ -30,13 +31,18 @@ const InputUI = (props: IInput) => {
   );
   const ref = useRef() as React.MutableRefObject<HTMLInputElement>;
   const { inputTextValue: updatedVal } = useInputText(inputname, inputVal);
+
+  const handleChange = (e: React.ChangeEvent<any>) => {
+    onChange && onChange!(e.target.value);
+    setInputVal(e.target.value);
+  };
   return (
     <Input
       ref={ref}
       defaultValue={defaultValue}
       inputname={inputname}
       placeholder={placeholder}
-      onChange={(e: React.ChangeEvent<any>) => setInputVal(e.target.value)}
+      onChange={handleChange}
       xs={xs}
       sm={sm}
       md={md}

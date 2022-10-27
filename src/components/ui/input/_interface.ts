@@ -4,5 +4,5 @@ export interface IInput extends IVariant, ISize {
   placeholder?: string;
   defaultValue?: string | number;
   inputname: string;
-  onChange?: (e: any) => void;
+  onChange?: (e?: any) => void;
 }

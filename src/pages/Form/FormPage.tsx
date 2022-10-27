@@ -1,9 +1,11 @@
 import { useForm } from "components/parts/form/useForm";
+import Box from "components/ui/box/Box";
 import { Title } from "components/ui/typography/typography";
 import React, { FC, useState } from "react";
 import { Flex } from "styles/globalLayout";
-import FormInput from "./FormInput";
+import MultiStepForm from "components/ui/multiStepForm/MultiStepForm";
 import "./_forminput.css";
+import MultiStepFormUi from "components/ui/multiStepForm/MultiStepFormUi";
 interface IUserForm {
   username: string | number | readonly string[] | undefined;
   email: string | number | readonly string[] | undefined;
@@ -135,75 +137,84 @@ const FormPage: FC = () => {
     console.log(`values state: `, values);
   };
   return (
-    <form onSubmit={handleSubmit} className="form">
-      {Object.keys(errors).length === 0 && isSubmit ? (
-        <div>success validation</div>
-      ) : (
-        <Flex gap={100}>
-          <div>
-            <Title sm text="form values state:" />
-            <pre>{JSON.stringify(values, undefined, 2)}</pre>
-          </div>
-          <div>
-            <Title sm text="errors state:" />
-            <pre>{JSON.stringify(errors, undefined, 2)}</pre>
-          </div>
-        </Flex>
-      )}
+    <>
+      <form onSubmit={handleSubmit} className="form">
+        {Object.keys(errors).length === 0 && isSubmit ? (
+          <div>success validation</div>
+        ) : (
+          <Flex gap={100}>
+            <div>
+              <Title sm text="form values state:" />
+              <pre>{JSON.stringify(values, undefined, 2)}</pre>
+            </div>
+            <div>
+              <Title sm text="errors state:" />
+              <pre>{JSON.stringify(errors, undefined, 2)}</pre>
+            </div>
+          </Flex>
+        )}
 
-      <h1>Register</h1>
-      <div className="forminput">
-        <input
-          id="username"
-          name="username"
-          placeholder="username"
-          defaultValue={values.username}
-          onChange={handleChange}
-        />
-        <p>{errors.username}</p>
-      </div>
-      <div className="forminput">
-        <input
-          id="email"
-          name="email"
-          placeholder="email"
-          defaultValue={values.email}
-          onChange={handleChange}
-        />
-        <p>{errors.email}</p>
-      </div>
-      <div className="forminput">
-        <input
-          id="birthday"
-          name="birthday"
-          placeholder="birthday"
-          defaultValue={values.birthday}
-          onChange={handleChange}
-        />
-        <p>{errors.birthday}</p>
-      </div>
-      <div className="forminput">
-        <input
-          id="password"
-          name="password"
-          placeholder="password"
-          defaultValue={values.password}
-          onChange={handleChange}
-        />
-        <p>{errors.password}</p>
-      </div>
-      <div className="forminput">
-        <input
-          id="confirmPassword"
-          name="confirmPassword"
-          placeholder="confirmPassword"
-          defaultValue={values.confirmPassword}
-          onChange={handleChange}
-        />
-        <p>{errors.confirmPassword}</p>
-      </div>
-      <button>Submit</button>
-    </form>
+        <h1>Register</h1>
+        <div className="forminput">
+          <input
+            id="username"
+            name="username"
+            placeholder="username"
+            defaultValue={values.username}
+            onChange={handleChange}
+          />
+          <p>{errors.username}</p>
+        </div>
+        <div className="forminput">
+          <input
+            id="email"
+            name="email"
+            placeholder="email"
+            defaultValue={values.email}
+            onChange={handleChange}
+          />
+          <p>{errors.email}</p>
+        </div>
+        <div className="forminput">
+          <input
+            id="birthday"
+            name="birthday"
+            placeholder="birthday"
+            defaultValue={values.birthday}
+            onChange={handleChange}
+          />
+          <p>{errors.birthday}</p>
+        </div>
+        <div className="forminput">
+          <input
+            id="password"
+            name="password"
+            placeholder="password"
+            defaultValue={values.password}
+            onChange={handleChange}
+          />
+          <p>{errors.password}</p>
+        </div>
+        <div className="forminput">
+          <input
+            id="confirmPassword"
+            name="confirmPassword"
+            placeholder="confirmPassword"
+            defaultValue={values.confirmPassword}
+            onChange={handleChange}
+          />
+          <p>{errors.confirmPassword}</p>
+        </div>
+        <button>Submit</button>
+      </form>
+
+      <Flex column margin={{ mt: 100 }}>
+        <Title text="multi step form: " secondary />
+        <Box shadow>
+          <MultiStepFormUi />
+        </Box>
+      </Flex>
+    </>
   );
 };
 

@@ -22,7 +22,7 @@ function App() {
             <Layout>
               <AllRoutes />
             </Layout>
-            <Sidebarmenu open={isSidebarOpen} />
+            <Sidebarmenu key={"sidebarmenu"} open={isSidebarOpen} />
           </AnimatePresence>
         </BrowserRouter>
       </GlobalModalProvider>

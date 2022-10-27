@@ -4,20 +4,18 @@ import Textarea from "./Textarea";
 import { ITextarea } from "./_interfaces";
 
 const TextareaUi = (props: ITextarea) => {
-  const { name, value } = props;
+  const { name, value, onChange } = props;
   const textareaRef = useRef() as React.MutableRefObject<HTMLTextAreaElement>;
   const [textareaVal, setTextareaVal] = useState<string | null>(
     value ? value : null
   );
   const { textareaValue } = useTextarea(name, textareaVal);
 
-  return (
-    <Textarea
-      {...props}
-      ref={textareaRef}
-      onChange={(e?: React.ChangeEvent<any>) => setTextareaVal(e!.target.value)}
-    />
-  );
+  const handleChange = (e?: React.ChangeEvent<any>) => {
+    onChange && onChange(e?.target.value);
+    setTextareaVal(e!.target.value);
+  };
+  return <Textarea {...props} ref={textareaRef} onChange={handleChange} />;
 };
 
 export default TextareaUi;

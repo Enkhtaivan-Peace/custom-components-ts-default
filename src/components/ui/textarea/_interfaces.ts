@@ -4,6 +4,7 @@ import { IVariant } from "styles/styleTypes";
 export interface ITextarea extends IVariant {
   id?: number | string | undefined | any;
   name: string;
+  placeholder?:string;
   value?: string;
   disabled?: boolean;
   rows?: number;

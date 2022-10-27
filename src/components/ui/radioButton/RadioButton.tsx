@@ -14,7 +14,6 @@ const RadioButton = (
     forceUpdate();
   }, [defaultChecked]);
 
-  console.log("checked==================", defaultChecked);
   return (
     <RadioLabel>
       <RadioStyled
