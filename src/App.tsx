@@ -7,8 +7,12 @@ import Layout from "components/layout/Layout";
 import { AllRoutes } from "routers/_index";
 import { AnimatePresence } from "framer-motion";
 import { GlobalModalProvider } from "components/ui/modal/context";
+import Sidebarmenu from "components/ui/sidebarmenu/Sidebarmenu";
+import { useAppSelector } from "redux/hooks";
+import { selectGlobalStore } from "redux/global/globalSlice";
 function App() {
   const [theme] = useState(lightTheme);
+  const { isSidebarOpen } = useAppSelector(selectGlobalStore);
   return (
     <ThemeProvider theme={theme}>
       <GlobalModalProvider>
@@ -18,6 +22,7 @@ function App() {
             <Layout>
               <AllRoutes />
             </Layout>
+            <Sidebarmenu open={isSidebarOpen} />
           </AnimatePresence>
         </BrowserRouter>
       </GlobalModalProvider>

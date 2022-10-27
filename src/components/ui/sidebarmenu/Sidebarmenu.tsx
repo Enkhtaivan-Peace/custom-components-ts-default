@@ -4,7 +4,6 @@ import { SidebarMenuCss } from "./_styles";
 const Sidebar = ({ open }: ISidebar) => {
   return (
     <SidebarMenuCss open={open}>
-      {" "}
       <a href="/">
         <span role="img" aria-label="about us">
           💁🏻‍♂️

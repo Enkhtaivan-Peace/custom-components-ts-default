@@ -11,12 +11,17 @@ const Hamburger: React.FC<IHam> = ({
   light,
   dark,
   disabled,
+  onClick,
 }) => {
   const [open, setOpen] = useState<boolean>(false);
+  const handleClick = () => {
+    setOpen((prev) => !prev);
+    onClick!();
+  };
   return (
     <HamCss
       open={open}
-      onClick={() => setOpen((prev) => !prev)}
+      onClick={handleClick}
       primary={primary}
       secondary={secondary}
       success={success}

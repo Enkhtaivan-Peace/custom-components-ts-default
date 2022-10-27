@@ -4,6 +4,8 @@ import { HeaderCss, layoutPadding } from "./layoutCss";
 import { useWindowSize } from "usehooks-ts";
 import Hamburger from "components/ui/hamburger/Hamburger";
 import { IVariant, Variant } from "styles/styleTypes";
+import { useAppDispatch, useAppSelector } from "redux/hooks";
+import { selectGlobalStore, toggleSidebar } from "redux/global/globalSlice";
 interface IHeader extends IVariant {
   height?: number;
   padding?: IPadding;
@@ -25,6 +27,11 @@ const Header: React.FC<IHeader> = ({
   dark,
 }) => {
   const windowSize = useWindowSize();
+  const { isSidebarOpen } = useAppSelector(selectGlobalStore);
+  const dispatch = useAppDispatch();
+  const handleClick = () => {
+    dispatch(toggleSidebar({}));
+  };
   return (
     <HeaderCss
       variant={variant}
@@ -40,7 +47,7 @@ const Header: React.FC<IHeader> = ({
       light={light}
       dark={dark}
     >
-      {windowSize.width < 900 && <Hamburger />}
+      {windowSize.width < 900 && <Hamburger onClick={handleClick} />}
       Header Item
     </HeaderCss>
   );

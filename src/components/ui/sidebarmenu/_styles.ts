@@ -12,7 +12,7 @@ export const SidebarMenuCss = styled.nav<{ open: boolean }>`
   position: absolute;
   top: 0;
   left: 0;
-  transition: 0.3 ease-in-out;
+  transition: var(--transition) ease-in-out;
   @media (max-width: 576px) {
     width: 100%;
     a {

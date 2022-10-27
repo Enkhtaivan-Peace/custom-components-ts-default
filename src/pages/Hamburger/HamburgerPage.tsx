@@ -1,7 +1,7 @@
 import React from "react";
 import Ham from "components/ui/hamburger/Hamburger";
 import Hamburger from "components/ui/hamburger/Hamburger";
-import Sidebar from "components/ui/sidebar/Sidebar";
+import Sidebar from "components/ui/sidebarmenu/Sidebarmenu";
 import { Flex } from "styles/globalLayout";
 
 const HamburgerPage = () => {
