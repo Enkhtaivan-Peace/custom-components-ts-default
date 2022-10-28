@@ -9,7 +9,7 @@ const LocationInfo = () => {
     useMultiStepFormCtx();
   return (
     <div className="card">
-      <Flex column gap={20} padding={{ pl: 20, pr: 20, pb: 20 }}>
+      <Flex column gap={20}>
         <Title text="Location Info:" secondary />
         <InputUI
           inputname="address"

@@ -4,6 +4,8 @@ export const ProgressBar = styled.div`
   height: 15px;
   background-color: white;
   margin-bottom: 50px;
+  overflow: hidden;
+  border-radius: var(--border-radius);
 `;
 export const Progress = styled.div<{ page: number }>`
   width: ${({ page }) => {
@@ -19,8 +21,10 @@ export const Progress = styled.div<{ page: number }>`
     }
   }};
   height: 15px;
-  background: chocolate;
+  background: var(--color-primary);
   transition: var(--transition);
 `;
 
 export const FormContainer = styled.div<{}>``;
+
+export const MultiStepWrapper = styled.div``;

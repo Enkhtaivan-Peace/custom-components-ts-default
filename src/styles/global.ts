@@ -104,7 +104,10 @@ const GlobalStyle = createGlobalStyle`
           (props.theme as IDefaultTheme).spacing.spaceOval}; // min30px max50px
         //transition
         --transition: .3s;  
-    }
+
+        /*** border ***/
+          --border-radius: 3px;
+      }
     *{
         margin:0;
         padding: 0;

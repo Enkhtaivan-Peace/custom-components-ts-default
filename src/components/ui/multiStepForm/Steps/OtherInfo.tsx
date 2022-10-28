@@ -9,7 +9,7 @@ const OtherInfo = () => {
   const { handlePrevious, setFormDataValues } = useMultiStepFormCtx();
   return (
     <div className="card">
-      <Flex column gap={20} padding={{ pl: 20, pr: 20, pb: 20 }}>
+      <Flex column gap={20}>
         <Title text="Other Info: " secondary />
         <InputUI
           inputname="highestQualification"
