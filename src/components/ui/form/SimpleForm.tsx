@@ -5,6 +5,7 @@ import InputUI from "../input/InputUI";
 import Button from "../button/Button";
 import { InputPadding } from "styles/spacing";
 import Box from "../box/Box";
+import FileInputRow from "../input/FileInputRow/FileInputRow";
 
 interface IUserForm {
   username: string | number | undefined;
@@ -152,6 +153,7 @@ const SimpleForm = () => {
           isError={errors.confirmPassword ? true : false}
         />
         <SmallText text={errors.confirmPassword} danger />
+        <FileInputRow id="file_field" />
         <Flex flexEnd>
           <Button isSubmit text="Submit" success />
         </Flex>

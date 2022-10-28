@@ -2,6 +2,7 @@ import { ISize, IVariant } from "styles/styleTypes";
 
 export interface IInput extends IVariant, ISize {
   id?: string;
+  ref?: React.ForwardedRef<any>;
   placeholder?: string;
   defaultValue?: string | number;
   inputname: string;

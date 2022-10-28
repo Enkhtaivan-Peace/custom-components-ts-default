@@ -27,8 +27,10 @@ const Input = (props: IInput, ref: React.ForwardedRef<any>): JSX.Element => {
     xxl,
     xxxl,
   } = props;
+
   return (
     <InputStyled
+      aria-label={placeholder ? placeholder : "aria-label-text"}
       id={id}
       type={type}
       ref={ref}

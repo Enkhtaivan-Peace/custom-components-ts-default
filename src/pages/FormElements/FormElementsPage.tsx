@@ -13,6 +13,7 @@ import TextareaUi from "components/ui/textarea/TextareaUi";
 import RadioList from "components/ui/radioButton/RadioList";
 import SearchInputUI from "components/ui/input/SearchInputUI";
 import Fieldset from "components/ui/fieldset/Fieldset";
+import FileInput from "components/ui/input/FileInputUI";
 const FormElementsPage = () => {
   const inputText = useSelector((state: any) => state.ui.inputText);
   console.log("inputText: ", inputText);
@@ -113,23 +114,23 @@ const FormElementsPage = () => {
         <Flex column margin={{ mt: 20 }} gap={20}>
           <Title text="search input:" primary />
           <SearchInputUI
-            id="search"
-            inputname="search_field"
+            id="search_primary"
+            inputname="search_primary"
             onClick={() => console.log("click ...")}
             primary
             placeholder="primary search xs"
             xs
           />
           <SearchInputUI
-            id="search"
-            inputname="search_field"
+            id="search_secondary"
+            inputname="search_secondary"
             onClick={() => console.log("click ...")}
             secondary
             placeholder="secondary search"
           />
           <SearchInputUI
-            id="search"
-            inputname="search_field"
+            id="search_default"
+            inputname="search_default"
             onClick={() => console.log("click ...")}
             placeholder="default search"
           />
@@ -140,6 +141,16 @@ const FormElementsPage = () => {
             placeholder="no-border search"
             noBorder
           />
+        </Flex>
+      </Grid>
+
+      <Grid>
+        <Flex column gap={20} margin={{ mt: 50 }}>
+          <Title text="FileInput:" primary />
+          <FileInput inputname="fileInput_1" id="fileInput_1" primary />
+          <FileInput inputname="fileInput_2" id="fileInput_2" secondary />
+          <FileInput inputname="fileInput_3" id="fileInput_3" warning />
+          <FileInput inputname="fileInput_4" id="fileInput_4" noBorder />
         </Flex>
       </Grid>
 
