@@ -47,9 +47,14 @@ export const UIBackgroundColor = css<IVariant>`
       : "initial"};
 `;
 
-export const UIBorderColor = css<IVariant>`
+interface IUIBorderColor extends IVariant {
+  isError?: boolean;
+}
+export const UIBorderColor = css<IUIBorderColor>`
   border-color: ${(props) =>
-    props.primary
+    props.isError
+      ? "var(--color-danger)"
+      : props.primary
       ? "var(--color-primary)"
       : props.secondary
       ? "var(--color-secondary)"

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { SmallText, Title } from "components/ui/typography/typography";
 import { Flex } from "styles/globalLayout";
 import InputUI from "../input/InputUI";
@@ -40,7 +40,7 @@ const SimpleForm = () => {
   //   setFormDataValue({ ...values, [key]: value });
   // };
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (Object.keys(errors).length === 0 && isSubmit) {
       console.log("end===>", formData);
     }
@@ -114,6 +114,7 @@ const SimpleForm = () => {
           defaultValue={formData.username}
           onChange={(val: any) => setFormDataValue({ username: val })}
           primary
+          isError={errors.username ? true : false}
         />
         <SmallText text={errors.username} danger />
         <InputUI
@@ -122,6 +123,7 @@ const SimpleForm = () => {
           defaultValue={formData.email}
           onChange={(val: any) => setFormDataValue({ email: val })}
           primary
+          isError={errors.email ? true : false}
         />
         <SmallText text={errors.email} danger />
         <InputUI
@@ -129,6 +131,7 @@ const SimpleForm = () => {
           placeholder="birthday"
           onChange={(val: any) => setFormDataValue({ birthday: val })}
           primary
+          isError={errors.birthday ? true : false}
         />
         <SmallText text={errors.birthday} danger />
 
@@ -137,6 +140,7 @@ const SimpleForm = () => {
           placeholder="password"
           onChange={(val: any) => setFormDataValue({ password: val })}
           primary
+          isError={errors.password ? true : false}
         />
         <SmallText text={errors.password} danger />
 
@@ -145,9 +149,9 @@ const SimpleForm = () => {
           placeholder="confirmPassword"
           onChange={(val: any) => setFormDataValue({ confirmPassword: val })}
           primary
+          isError={errors.confirmPassword ? true : false}
         />
         <SmallText text={errors.confirmPassword} danger />
-
         <Flex flexEnd>
           <Button isSubmit text="Submit" success />
         </Flex>
@@ -156,4 +160,4 @@ const SimpleForm = () => {
   );
 };
 
-export default SimpleForm;
+export default React.memo(SimpleForm);

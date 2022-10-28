@@ -6,6 +6,7 @@ import { IInput } from "./_interface";
 const InputUI = (props: IInput) => {
   const {
     inputname,
+    isError,
     defaultValue,
     placeholder,
     onChange,
@@ -41,6 +42,7 @@ const InputUI = (props: IInput) => {
       ref={ref}
       defaultValue={defaultValue}
       inputname={inputname}
+      isError={isError}
       placeholder={placeholder}
       onChange={handleChange}
       xs={xs}

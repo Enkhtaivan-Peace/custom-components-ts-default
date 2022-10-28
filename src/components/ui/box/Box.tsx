@@ -12,7 +12,8 @@ interface IBox {
 
 const BoxCss = styled.div<IBox>`
   height: fit-content;
-  ${BoxShadow}
+  /* ${BoxShadow} */
+  box-shadow: 0px 0px 7px 3px rgba(0, 0, 0, 0.1);
   background-color: ${({ bg }) => (bg ? bg : "transparent")};
 `;
 const Box = ({ bg, children, shadow }: IBox) => {

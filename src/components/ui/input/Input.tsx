@@ -5,6 +5,7 @@ const Input = (props: IInput, ref: React.ForwardedRef<any>): JSX.Element => {
   const {
     onChange,
     inputname,
+    isError,
     defaultValue,
     placeholder,
     primary,
@@ -28,6 +29,7 @@ const Input = (props: IInput, ref: React.ForwardedRef<any>): JSX.Element => {
     <InputStyled
       ref={ref}
       inputname={inputname}
+      isError={isError}
       placeholder={placeholder}
       defaultValue={defaultValue}
       onChange={onChange}

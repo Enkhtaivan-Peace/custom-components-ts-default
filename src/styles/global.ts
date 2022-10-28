@@ -113,10 +113,22 @@ const GlobalStyle = createGlobalStyle`
         padding: 0;
         box-sizing: border-box;
     }
+    ::-webkit-scrollbar{
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track{
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color:rgba(0, 0, 0, 0.2);
+      border:none;
+      border-radius: 10px;
+    }
     body{
        font-family: var(--font-regular);
        font-size: var(--font-size-default);
-      
+       overflow:hidden;
     }
     a{
         text-decoration: none;
@@ -126,9 +138,6 @@ const GlobalStyle = createGlobalStyle`
     }
     .active{
         background-color: #baa05f;
-    }
-    input, select{
-        
     }
 `;
 export default GlobalStyle;

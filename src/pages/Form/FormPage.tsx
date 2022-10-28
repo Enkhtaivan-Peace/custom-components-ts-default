@@ -9,7 +9,7 @@ import SimpleForm from "components/ui/form/SimpleForm";
 const FormPage: FC = () => {
   return (
     <>
-      <Flex column>
+      <Flex column gap={20}>
         <Title text="multi step form: " secondary />
         <Box shadow>
           <SimpleForm />
