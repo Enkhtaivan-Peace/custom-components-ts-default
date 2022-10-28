@@ -6,7 +6,7 @@ import { Flex } from "styles/globalLayout";
 import { useMultiStepFormCtx } from "../_context";
 
 const OtherInfo = () => {
-  const { handlePrevious, setFormDataValues } = useMultiStepFormCtx();
+  const { handlePrevious, setFormDataValues, formData } = useMultiStepFormCtx();
   return (
     <div className="card">
       <Flex column gap={20}>
@@ -18,14 +18,22 @@ const OtherInfo = () => {
           onChange={(val: any) =>
             setFormDataValues!({ highestQualification: val })
           }
+          defaultValue={formData.highestQualification}
         />
         <InputUI
           inputname="occupation"
           placeholder="Occupation"
           secondary
           onChange={(val: any) => setFormDataValues!({ occupation: val })}
+          defaultValue={formData.occupation}
         />
-        <TextareaUi name="about" secondary placeholder="about" />
+        <TextareaUi
+          name="about"
+          secondary
+          placeholder="about"
+          onChange={(val: any) => setFormDataValues!({ about: val })}
+          defaultValue={formData.about}
+        />
         <Flex gap={10} flexEnd>
           <Button text="Previous" secondary onClick={handlePrevious} />
           <Button

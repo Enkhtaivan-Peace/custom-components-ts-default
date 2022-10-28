@@ -4,10 +4,10 @@ import Textarea from "./Textarea";
 import { ITextarea } from "./_interfaces";
 
 const TextareaUi = (props: ITextarea) => {
-  const { name, value, onChange } = props;
+  const { name, defaultValue, onChange } = props;
   const textareaRef = useRef() as React.MutableRefObject<HTMLTextAreaElement>;
   const [textareaVal, setTextareaVal] = useState<string | null>(
-    value ? value : null
+    defaultValue ? defaultValue : null
   );
   const { textareaValue } = useTextarea(name, textareaVal);
 
@@ -15,7 +15,14 @@ const TextareaUi = (props: ITextarea) => {
     onChange && onChange(e?.target.value);
     setTextareaVal(e!.target.value);
   };
-  return <Textarea {...props} ref={textareaRef} onChange={handleChange} />;
+  return (
+    <Textarea
+      {...props}
+      ref={textareaRef}
+      onChange={handleChange}
+      defaultValue={defaultValue}
+    />
+  );
 };
 
 export default TextareaUi;

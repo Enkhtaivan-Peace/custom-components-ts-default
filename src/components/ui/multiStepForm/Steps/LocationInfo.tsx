@@ -5,7 +5,7 @@ import { Flex } from "styles/globalLayout";
 import { useMultiStepFormCtx } from "../_context";
 
 const LocationInfo = () => {
-  const { handlePrevious, handleNext, setFormDataValues } =
+  const { handlePrevious, handleNext, setFormDataValues, formData } =
     useMultiStepFormCtx();
   return (
     <div className="card">
@@ -16,18 +16,21 @@ const LocationInfo = () => {
           placeholder="Address"
           secondary
           onChange={(val: any) => setFormDataValues!({ address: val })}
+          defaultValue={formData.address}
         />
         <InputUI
           inputname="nationality"
           placeholder="Nationality"
           secondary
           onChange={(val: any) => setFormDataValues!({ nationality: val })}
+          defaultValue={formData.nationality}
         />
         <InputUI
           inputname="zipcode"
           placeholder="Zipcode"
           secondary
           onChange={(val: any) => setFormDataValues!({ zipcode: val })}
+          defaultValue={formData.zipcode}
         />
         <Flex gap={10} flexEnd>
           <Button text="Previous" secondary onClick={handlePrevious} />

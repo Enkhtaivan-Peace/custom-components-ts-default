@@ -6,7 +6,6 @@ import { useMultiStepFormCtx } from "../_context";
 
 const SignUp = () => {
   const { handleNext, setFormDataValues, formData } = useMultiStepFormCtx();
-
   console.log(formData);
   return (
     <div className="card">
@@ -17,18 +16,21 @@ const SignUp = () => {
           placeholder="Full Name"
           primary
           onChange={(val: any) => setFormDataValues!({ fullname: val })}
+          defaultValue={formData.fullname}
         />
         <InputUI
           inputname="username"
           placeholder="User Name"
           primary
           onChange={(val: any) => setFormDataValues!({ username: val })}
+          defaultValue={formData.username}
         />
         <InputUI
           inputname="password"
           placeholder="Password"
           primary
           onChange={(val: any) => setFormDataValues!({ password: val })}
+          defaultValue={formData.password}
         />
         <Flex flexEnd>
           <Button text="Next" primary onClick={handleNext} />
