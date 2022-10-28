@@ -6,7 +6,6 @@ export interface ITextarea extends IVariant {
   name: string;
   placeholder?: string;
   defaultValue?: string;
-  value?: string;
   disabled?: boolean;
   rows?: number;
   onChange?: (e?: React.ChangeEvent) => void;

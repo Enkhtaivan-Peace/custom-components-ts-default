@@ -47,6 +47,12 @@ export const UIBackgroundColor = css<IVariant>`
       : "initial"};
 `;
 
+interface IUIBorder extends IVariant {
+  noBorder?: boolean;
+}
+export const UIBorder = css<IUIBorder>`
+  border: ${(props) => (props.noBorder ? "none" : "1px solid")};
+`;
 interface IUIBorderColor extends IVariant {
   isError?: boolean;
 }

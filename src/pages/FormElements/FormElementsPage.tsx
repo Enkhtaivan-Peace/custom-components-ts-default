@@ -6,15 +6,12 @@ import { SelectUi } from "components/ui/select/SelectUi";
 import { Flex, Grid } from "styles/globalLayout";
 import { useSelectBoxValue } from "common/ui/selectBoxHooks";
 import { Title } from "components/ui/typography/typography";
-import Checkbox from "components/ui/checkbox/Checkbox";
-import CheckboxUi from "components/ui/checkbox/CheckboxUi";
 import { useCheckboxValue } from "common/ui/checkboxHooks";
 import Box from "components/ui/box/Box";
-import Textarea from "components/ui/textarea/Textarea";
+import CheckboxUi from "components/ui/checkbox/CheckboxUi";
 import TextareaUi from "components/ui/textarea/TextareaUi";
-import RadioButtonUi from "components/ui/radioButton/RadioButtonUi";
-import RadioUiV2 from "components/ui/radioButton/RadioUiV2";
 import RadioList from "components/ui/radioButton/RadioList";
+import SearchInputUI from "components/ui/input/SearchInputUI";
 import Fieldset from "components/ui/fieldset/Fieldset";
 const FormElementsPage = () => {
   const inputText = useSelector((state: any) => state.ui.inputText);
@@ -108,6 +105,40 @@ const FormElementsPage = () => {
             defaultValue="Lg size Input"
             info
             lg
+          />
+        </Flex>
+      </Grid>
+
+      <Grid gap={10}>
+        <Flex column margin={{ mt: 20 }} gap={20}>
+          <Title text="search input:" primary />
+          <SearchInputUI
+            id="search"
+            inputname="search_field"
+            onClick={() => console.log("click ...")}
+            primary
+            placeholder="primary search xs"
+            xs
+          />
+          <SearchInputUI
+            id="search"
+            inputname="search_field"
+            onClick={() => console.log("click ...")}
+            secondary
+            placeholder="secondary search"
+          />
+          <SearchInputUI
+            id="search"
+            inputname="search_field"
+            onClick={() => console.log("click ...")}
+            placeholder="default search"
+          />
+          <SearchInputUI
+            id="search"
+            inputname="search_field"
+            onClick={() => console.log("click ...")}
+            placeholder="no-border search"
+            noBorder
           />
         </Flex>
       </Grid>
@@ -262,23 +293,23 @@ const FormElementsPage = () => {
       <Grid gap={10} margin={{ mt: 40 }}>
         <Box>
           <Title text="Textarea: " success />
-          <TextareaUi id={undefined} name="default_textarea" />
+          <TextareaUi id="textarea_1" name="textarea_1" />
         </Box>
         <Box>
           <Title text="Textarea disabled: " success />
           <TextareaUi
-            id={undefined}
-            name="default_textarea"
-            value="this is textarea text value"
+            id="disabled_textarea"
+            name="disabled_textarea"
+            defaultValue="this is textarea text value"
             disabled
           />
         </Box>
         <Box>
           <Title text="Textarea with default value:" success />
           <TextareaUi
-            id={undefined}
+            id="default_textarea"
             name="default_textarea"
-            value="this is textarea text value"
+            defaultValue="this is textarea text value"
             rows={40}
             info
           />

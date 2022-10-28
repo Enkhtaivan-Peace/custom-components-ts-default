@@ -3,6 +3,8 @@ import { InputStyled } from "./_style";
 import { IInput } from "./_interface";
 const Input = (props: IInput, ref: React.ForwardedRef<any>): JSX.Element => {
   const {
+    id,
+    type,
     onChange,
     inputname,
     isError,
@@ -27,6 +29,8 @@ const Input = (props: IInput, ref: React.ForwardedRef<any>): JSX.Element => {
   } = props;
   return (
     <InputStyled
+      id={id}
+      type={type}
       ref={ref}
       inputname={inputname}
       isError={isError}
