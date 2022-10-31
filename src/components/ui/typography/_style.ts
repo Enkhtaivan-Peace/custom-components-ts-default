@@ -1,10 +1,10 @@
 import styled, { css } from "styled-components";
 import { TextColor } from "styles/styledFunctions";
-import { ISize, IVariant, Variant } from "styles/styleTypes";
-import { UITextColor } from "../_uiStyle";
+import { ISize, IVariant, IWeight, Variant } from "styles/styleTypes";
+import { UITextColor, UITextWeight } from "../_uiStyle";
 import { TextSize } from "./_styleds";
 
-interface IText extends ISize, IVariant {
+interface IText extends ISize, IVariant, IWeight {
   variant?: Variant;
   italic?: boolean;
   fontSize?: number;
@@ -12,6 +12,7 @@ interface IText extends ISize, IVariant {
 export const TitleCss = styled.h4<IText>`
   ${TextSize}
   ${UITextColor}
+  ${UITextWeight}
   /* ${TextColor} */
   font-style: ${({ italic }) => (italic ? "italic" : "initial")};
 `;

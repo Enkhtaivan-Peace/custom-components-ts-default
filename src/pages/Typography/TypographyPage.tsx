@@ -9,10 +9,18 @@ import {
   Text,
 } from "components/ui/typography/typography";
 import { Flex } from "styles/globalLayout";
-import { Variant } from "styles/styleTypes";
 const TypographyPage = () => {
   return (
     <div>
+      <Flex column gap={10} padding={{ pb: 20 }}>
+        <MediumText text="Аливаа текстний хувьд:" danger />
+        <SmallText text="Өнгөний сонголтууд => / primary, secondary, success, info, , danger, light, dark, disabled /" />
+        <SmallText text="Хэмжээний сонголтууд: / xs, sm, md, lg, xl, xxl, xxxl /" />
+        <SmallText
+          text="FontWeight - ний сонголтууд: /  thin, thinItalic, regular, medium, fontLight, bold,
+          extraBold /"
+        />
+      </Flex>
       <div>Гарчиг:</div>
       <Flex column>
         <Title text="Энэ бол xs italic гарчиг" primary italic xs />
@@ -25,7 +33,18 @@ const TypographyPage = () => {
         <Title text="Энэ бол xxxl гарчиг" dark xxxl />
       </Flex>
 
-      <Flex gap={20} column>
+      <Flex column margin={{ mt: 100 }}>
+        <div>Font weight:</div>
+        <Title text="thin гарчиг" primary italic xs thin />
+        <Title text="thinItalic xs гарчиг" secondary xs thinItalic />
+        <Title text="regular small гарчиг" success sm regular />
+        <Title text="medium md гарчиг" info medium />
+        <Title text="fontLight lg гарчиг" warning lg fontLight />
+        <Title text="bold xl гарчиг" danger xl bold />
+        <Title text="extraBold xxl гарчиг" xxl extraBold />
+      </Flex>
+
+      <Flex gap={20} column margin={{ mt: 100 }}>
         <div>Label: </div>
         <Label text="энэ бол лэбел" primary xs />
         <Label text="энэ бол лэбел" secondary sm />
@@ -79,4 +98,4 @@ const TypographyPage = () => {
   );
 };
 
-export default TypographyPage;
+export default React.memo(TypographyPage);

@@ -119,6 +119,7 @@ const FormElementsPage = () => {
             onClick={() => console.log("click ...")}
             primary
             placeholder="primary search xs"
+            fullWidth
             xs
           />
           <SearchInputUI
@@ -126,6 +127,7 @@ const FormElementsPage = () => {
             inputname="search_secondary"
             onClick={() => console.log("click ...")}
             secondary
+            fullWidth
             placeholder="secondary search"
           />
           <SearchInputUI
@@ -133,12 +135,14 @@ const FormElementsPage = () => {
             inputname="search_default"
             onClick={() => console.log("click ...")}
             placeholder="default search"
+            fullWidth
           />
           <SearchInputUI
             id="search"
             inputname="search_field"
             onClick={() => console.log("click ...")}
             placeholder="no-border search"
+            fullWidth
             noBorder
           />
         </Flex>

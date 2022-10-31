@@ -1,59 +1,21 @@
 import React from "react";
 import { TitleCss, TextCss, LabelCss } from "./_style";
-import { ISize, IText, IVariant, Variant } from "styles/styleTypes";
+import { ISize, IText, IVariant, IWeight, Variant } from "styles/styleTypes";
 
-interface IWord extends ISize, IText, IVariant {
+interface IWord extends ISize, IText, IVariant, IWeight {
   str?: number;
   color?: string;
   fontSize?: number;
 }
 export const Title = (props: IWord) => {
-  const {
-    variant,
-    italic,
-    text,
-    xs,
-    sm,
-    md,
-    lg,
-    xl,
-    xxl,
-    xxxl,
-    str,
-    primary,
-    secondary,
-    success,
-    info,
-    warning,
-    danger,
-    light,
-    dark,
-  } = props;
+  const { text, str } = props;
   return (
-    <TitleCss
-      variant={variant}
-      italic={italic}
-      xs={xs}
-      sm={sm}
-      md={md}
-      lg={lg}
-      xl={xl}
-      xxl={xxl}
-      xxxl={xxxl}
-      primary={primary}
-      secondary={secondary}
-      success={success}
-      info={info}
-      warning={warning}
-      danger={danger}
-      light={light}
-      dark={dark}
-    >
+    <TitleCss {...props}>
       {str ? text.substring(0, str) + " ..." : text}
     </TitleCss>
   );
 };
-
+/*** no fluid Text ***/
 export const Text = (props: IWord) => {
   const { fontSize, italic, text, str } = props;
   return (
@@ -62,168 +24,43 @@ export const Text = (props: IWord) => {
     </TextCss>
   );
 };
-export const TinyText = ({
-  italic,
-  text,
-  primary,
-  secondary,
-  success,
-  info,
-  warning,
-  danger,
-  light,
-  dark,
-  str,
-}: IWord) => {
+export const TinyText = (props: IWord) => {
+  const { str, text } = props;
   return (
-    <TextCss
-      xs
-      italic={italic}
-      primary={primary}
-      secondary={secondary}
-      success={success}
-      info={info}
-      warning={warning}
-      danger={danger}
-      light={light}
-      dark={dark}
-    >
+    <TextCss {...props} xs>
       {str ? text.substring(0, str) + " ..." : text}
     </TextCss>
   );
 };
-export const SmallText = ({
-  italic,
-  text,
-  primary,
-  secondary,
-  success,
-  info,
-  warning,
-  danger,
-  light,
-  dark,
-  str,
-}: IWord) => {
+export const SmallText = (props: IWord) => {
+  const { str, text } = props;
   return (
-    <TextCss
-      italic={italic}
-      sm
-      primary={primary}
-      secondary={secondary}
-      success={success}
-      info={info}
-      warning={warning}
-      danger={danger}
-      light={light}
-      dark={dark}
-    >
+    <TextCss {...props} sm>
       {str ? text.substring(0, str) + " ..." : text}
     </TextCss>
   );
 };
-export const MediumText = ({
-  italic,
-  text,
-  primary,
-  secondary,
-  success,
-  info,
-  warning,
-  danger,
-  light,
-  dark,
-  str,
-}: IWord) => {
+export const MediumText = (props: IWord) => {
+  const { str, text } = props;
+
   return (
-    <TextCss
-      italic={italic}
-      md
-      primary={primary}
-      secondary={secondary}
-      success={success}
-      info={info}
-      warning={warning}
-      danger={danger}
-      light={light}
-      dark={dark}
-    >
+    <TextCss {...props} md>
       {str ? text.substring(0, str) + " ..." : text}
     </TextCss>
   );
 };
-export const LargeText = ({
-  italic,
-  text,
-  primary,
-  secondary,
-  success,
-  info,
-  warning,
-  danger,
-  light,
-  dark,
-  str,
-}: IWord) => {
+export const LargeText = (props: IWord) => {
+  const { str, text } = props;
+
   return (
-    <TextCss
-      lg
-      italic={italic}
-      primary={primary}
-      secondary={secondary}
-      success={success}
-      info={info}
-      warning={warning}
-      danger={danger}
-      light={light}
-      dark={dark}
-    >
+    <TextCss {...props} lg>
       {str ? text.substring(0, str) + " ..." : text}
     </TextCss>
   );
 };
 
-export const Label = ({
-  italic,
-  text,
-  primary,
-  secondary,
-  success,
-  info,
-  warning,
-  danger,
-  light,
-  dark,
-  xs,
-  sm,
-  md,
-  lg,
-  xl,
-  xxl,
-  xxxl,
-}: IWord) => {
-  return (
-    <LabelCss
-      primary={primary}
-      secondary={secondary}
-      success={success}
-      info={info}
-      warning={warning}
-      danger={danger}
-      light={light}
-      dark={dark}
-      italic={italic}
-      xs={xs}
-      sm={sm}
-      md={md}
-      lg={lg}
-      xl={xl}
-      xxl={xxl}
-      xxxl={xxxl}
-    >
-      {text}
-    </LabelCss>
-  );
+export const Label = (props: IWord) => {
+  return <LabelCss {...props}>{props.text}</LabelCss>;
 };
 
 export const ErrorMsg = ({ text, italic }: IWord) => {

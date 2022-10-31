@@ -1,6 +1,6 @@
 import styled, { css } from "styled-components";
 import { IVariant } from "styles/styleTypes";
-import { ISize } from "styles/styleTypes";
+import { ISize, IWeight } from "styles/styleTypes";
 export const UITextColor = css<IVariant>`
   color: ${(props) =>
     props.primary
@@ -22,6 +22,29 @@ export const UITextColor = css<IVariant>`
       : props.disabled
       ? "grey"
       : "initial"};
+`;
+
+export const UITextWeight = css<IWeight>`
+  font-family: ${(props) =>
+    props.thin
+      ? "var(--font-thin)"
+      : props.thinItalic
+      ? "var(--font-thin-italic)"
+      : props.regular
+      ? "var(--font-regular)"
+      : props.medium
+      ? "var(--font-medium)"
+      : props.fontLight
+      ? "var(--font-light)"
+      : props.fontExtraLight
+      ? "var(--font-extra-light)"
+      : props.bold
+      ? "var(--font-bold)"
+      : props.semiBold
+      ? "var(--font-semi-bold)"
+      : props.extraBold
+      ? "var(--font-extra-bold)"
+      : "var(--font-regular)"};
 `;
 
 export const UIBackgroundColor = css<IVariant>`

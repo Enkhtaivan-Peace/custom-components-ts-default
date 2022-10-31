@@ -11,4 +11,5 @@ export interface IInput extends IVariant, ISize {
   onChange?: (e?: any) => void;
   onClick?: (e?: any) => void;
   noBorder?: boolean;
+  fullWidth?: boolean;
 }

@@ -20,6 +20,17 @@ export enum Size {
 }
 
 /*** interfaces ***/
+export interface IWeight {
+  thin?: boolean;
+  thinItalic?: boolean;
+  regular?: boolean;
+  medium?: boolean;
+  fontLight?: boolean;
+  fontExtraLight?: boolean;
+  bold?: boolean;
+  semiBold?: boolean;
+  extraBold?: boolean;
+}
 export interface ISize {
   xs?: boolean;
   sm?: boolean;

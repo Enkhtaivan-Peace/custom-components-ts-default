@@ -17,7 +17,7 @@ const SearchWrapper = styled.div<IInput>`
   padding: 0 10px;
   position: relative;
   background: #fff;
-  width: max-content;
+  width: ${({ fullWidth }) => (fullWidth ? "100%" : "max-content")};
   ${UITextColor}
   ${UIBorder}
   ${UIBorderColor}
@@ -56,6 +56,7 @@ const SearchInputUI = (props: IInput) => {
     xxl,
     xxxl,
     noBorder,
+    fullWidth,
   } = props;
   const [inputVal, setInputVal] = useState<string | number | null>(
     defaultValue ? defaultValue : null
@@ -93,6 +94,7 @@ const SearchInputUI = (props: IInput) => {
       dark={dark}
       disabled={disabled}
       noBorder={noBorder}
+      fullWidth={fullWidth}
     >
       <Input
         id={id}
