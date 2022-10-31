@@ -17,3 +17,10 @@ export const UsersStyled = styled.div``;
 export const AddUserStyled = styled.div`
   padding: 10px;
 `;
+
+export const ActiveUsersStyled = styled.div`
+  padding: 10px;
+`;
+export const ActivePerUser = styled.div`
+  padding: 10px 0;
+`;

@@ -11,16 +11,19 @@ import SearchInputUI from "components/ui/input/SearchInputUI";
 import { useMultiplePanelCtx } from "pages/MultiplePanels/_context";
 
 const PanelHeader = () => {
-  const { updateActiveIndex } = useMultiplePanelCtx();
+  const { updatePanel1ActiveIndex } = useMultiplePanelCtx();
   return (
     <Box bg="#fff">
-      <Flex gap={20} margin={{ mb: 10 }} padding={Padding20}>
+      <Flex gap={20} margin={{ mb: 10 }} padding={Padding20} yCenter>
         <IconBtn
           icon={<AiOutlineUserAdd />}
-          onClick={() => updateActiveIndex!(1)}
+          onClick={() => updatePanel1ActiveIndex!(1)}
         />
         <IconBtn icon={<MdOutlineEdit />} />
-        <IconBtn icon={<BsListOl />} onClick={() => updateActiveIndex!(0)} />
+        <IconBtn
+          icon={<BsListOl />}
+          onClick={() => updatePanel1ActiveIndex!(0)}
+        />
         <SearchInputUI
           inputname={"panel_search"}
           id="search"

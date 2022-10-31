@@ -18,7 +18,7 @@ const AddUser = () => {
         <Title text="Шинээр ажилтан нэмэх:" md info />
       </Flex>
       <form>
-        <Flex gap={10}>
+        <Flex gap={10} column>
           <InputUI inputname={"emp_firstName"} placeholder="firstname" />
           <InputUI inputname={"emp_lastName"} placeholder="lastname" />
           <InputUI inputname={"city"} placeholder="city" />

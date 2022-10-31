@@ -5,12 +5,25 @@ const MultiplePanelsContext = createContext<Partial<IMultiplePanels>>({});
 const MultiplePanelsProvider: FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [panel1ActiveIndex, setPanel1ActiveIndex] = useState<number>(0);
+  const [panel2ActiveIndex, setPanel2ActiveIndex] = useState<number>(0);
+  const [panel3ActiveIndex, setPanel3ActiveIndex] = useState<number>(0);
+
+  const [activeUsers, setActiveUsers] = useState<any>([]);
   const [users, setUsers] = useState<Array<any>>([]);
   const [query, setQuery] = useState<string>("");
 
-  const updateActiveIndex = (value: number) => {
-    setActiveIndex(value);
+  const updatePanel1ActiveIndex = (value: number) => {
+    setPanel1ActiveIndex(value);
+  };
+  const updatePanel2ActiveIndex = (value: number) => {
+    setPanel2ActiveIndex(value);
+  };
+  const updatePanel3ActiveIndex = (value: number) => {
+    setPanel3ActiveIndex(value);
+  };
+  const updateActiveUsers = (value: any) => {
+    setActiveUsers([...activeUsers, value]);
   };
 
   const updateUsers = (users: Array<any>) => {
@@ -23,9 +36,15 @@ const MultiplePanelsProvider: FC<{ children: React.ReactNode }> = ({
   return (
     <MultiplePanelsContext.Provider
       value={{
-        activeIndex,
+        panel1ActiveIndex,
+        panel2ActiveIndex,
+        panel3ActiveIndex,
         users,
-        updateActiveIndex,
+        activeUsers,
+        updateActiveUsers,
+        updatePanel1ActiveIndex,
+        updatePanel2ActiveIndex,
+        updatePanel3ActiveIndex,
         updateUsers,
         query,
         updateQuery,
