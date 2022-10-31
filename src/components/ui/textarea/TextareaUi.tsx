@@ -20,6 +20,7 @@ const TextareaUi = (props: ITextarea) => {
       {...props}
       ref={textareaRef}
       onChange={handleChange}
+      // onChange={onChange}
       defaultValue={defaultValue}
     />
   );

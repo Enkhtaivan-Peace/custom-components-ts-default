@@ -48,6 +48,16 @@ export const SidebarCss = styled(motion.aside)<{
   ${BorderColor}
   ${Background}
   ${BoxShadow}
+  height: 100vh;
+  overflow-y: scroll;
+  ::-webkit-scrollbar {
+    opacity: 0;
+  }
+  :hover {
+    ::-webkit-scrollbar {
+      opacity: 1;
+    }
+  }
 `;
 
 export const MenuCss = styled.nav<{

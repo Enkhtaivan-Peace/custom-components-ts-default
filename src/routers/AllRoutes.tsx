@@ -20,6 +20,7 @@ import {
   RichTextEditorPage,
   InfiniteScrollPage,
   FramerPage,
+  MultiplePanelsPage,
   MegaMenuPage,
 } from "pages/_index";
 import Products from "components/_ProductScreen/Products";
@@ -100,6 +101,10 @@ const AllRoutes = () => {
     {
       path: "/infiniteScroll",
       element: <InfiniteScrollPage />,
+    },
+    {
+      path: "/multiplePanels",
+      element: <MultiplePanelsPage />,
     },
     {
       path: "/framer",

@@ -45,7 +45,6 @@ const FileInput = (props: IFileInput, ref: React.ForwardedRef<any>) => {
   return (
     <FileInputWrapper {...props}>
       <Input {...props} ref={ref} type="file" />
-      {/* <input type="file" ref={ref} onInput={props.onChange} /> */}
       <Button text="File оруулах" primary />
     </FileInputWrapper>
   );

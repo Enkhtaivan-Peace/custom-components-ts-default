@@ -125,6 +125,9 @@ const GlobalStyle = createGlobalStyle`
       border:none;
       border-radius: 10px;
     }
+    html{
+      scroll-behavior: smooth;
+    }
     body{
        font-family: var(--font-regular);
        font-size: var(--font-size-default);

@@ -1,5 +1,5 @@
-import React from "react";
-import { useWindowSize } from "usehooks-ts";
+import React, { useState, useCallback } from "react";
+import { useWindowSize, useDebounce } from "usehooks-ts";
 import Menu from "components/ui/menu/Menu";
 import { IMargin, IPadding } from "styles/styledFunctions";
 import { layoutPadding, SidebarCss } from "./layoutCss";
@@ -28,6 +28,8 @@ const Sidebar: React.FC<ISidebar> = ({ width, margin, padding, variant }) => {
       transition: { ease: "easeInOut" },
     },
   };
+
+  const showScrollbar = useCallback(() => {}, []);
   return (
     <SidebarCss
       variants={sidebarVariants}
@@ -38,6 +40,7 @@ const Sidebar: React.FC<ISidebar> = ({ width, margin, padding, variant }) => {
       margin={margin}
       padding={padding}
       variant={variant}
+      onMouseOver={showScrollbar}
     >
       <Menu column />
     </SidebarCss>

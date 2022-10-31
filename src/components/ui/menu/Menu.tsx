@@ -36,8 +36,10 @@ const Menu: React.FC<IMenu> = ({ padding, margin, column }): JSX.Element => {
       <MenuItem text="MegaMenu" href="/megaMenu" />
       <MenuItem text="Зураг" href="/images" />
       <MenuItem text="Sidebar" href="/sidebar" />
+      <MenuItem text="Multiple Panel" href="/multiplePanels" />
       <MenuItem text="Framer" href="/framer" />
-      <MenuItem text="Infinite scroll" href="/infiniteScroll" />
+      <MenuItem text="ScrollProgramming" href="/framer" />
+      <MenuItem text="ScrollProgramming" href="/framer" />
     </MenuCss>
   );
 };
