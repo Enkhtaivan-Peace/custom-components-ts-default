@@ -9,7 +9,7 @@ export interface IButton extends IVariant, ISize {
   onClick?: () => void;
 }
 
-export interface IIconButton {
+export interface IIconButton extends IButton {
   icon: any;
   color?: string;
 }

@@ -1,5 +1,5 @@
 import { useInputText } from "common/ui/inputHooks";
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, forwardRef } from "react";
 import Input from "./Input";
 import { IInput } from "./_interface";
 import { GoSearch } from "react-icons/go";
@@ -17,7 +17,7 @@ const SearchWrapper = styled.div<IInput>`
   padding: 0 10px;
   position: relative;
   background: #fff;
-  width: 100%;
+  width: max-content;
   ${UITextColor}
   ${UIBorder}
   ${UIBorderColor}
@@ -66,6 +66,13 @@ const SearchInputUI = (props: IInput) => {
     onChange && onChange!(e.target.value);
     setInputVal(e.target.value);
   };
+
+  const handleClick = () => {
+    onClick && onClick();
+    const value = ref.current.value;
+    if (value === "") return;
+    ref.current.value = "";
+  };
   return (
     <SearchWrapper
       inputname={inputname}
@@ -113,7 +120,7 @@ const SearchInputUI = (props: IInput) => {
         dark={dark}
         disabled={disabled}
       />
-      <GoSearch onClick={onClick} />
+      <GoSearch onClick={handleClick} />
     </SearchWrapper>
   );
 };

@@ -15,9 +15,7 @@ const RadioUiV2 = (props: any) => {
       <Radio isActive={isActive} disabled={disabled}>
         {isActive && <BsCheck2 />}
       </Radio>
-      <RLabel>
-        {item.label} - id={props.id} - {isActive && "active"}
-      </RLabel>
+      <RLabel>{item.label}</RLabel>
     </RadioWrapper>
   );
 };

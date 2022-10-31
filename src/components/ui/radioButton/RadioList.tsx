@@ -2,9 +2,16 @@ import React, { useState, useEffect } from "react";
 import RadioUiV2 from "./RadioUiV2";
 import { IRadioBtn } from "./_interface";
 import { RList } from "./_style";
-const RadioList = (props: any) => {
-  const { defaultValue, column } = props;
-  console.log("radiolist: ", props);
+interface IRadioList {
+  defaultValue?: number;
+  column?: boolean;
+  inputname: string;
+  radioOptions: any;
+  label?: string;
+  disabled?: boolean;
+}
+const RadioList = (props: IRadioList) => {
+  const { defaultValue, column, inputname, label, disabled } = props;
   const [activeId, setActiveId] = useState<number | number | null>(
     defaultValue ? defaultValue : null
   );
@@ -18,9 +25,9 @@ const RadioList = (props: any) => {
           id={idx}
           item={radio}
           activeId={activeId!}
-          inputname={props.inputname}
-          label={props.label}
-          disabled={props.disabled}
+          inputname={inputname}
+          label={label}
+          disabled={disabled}
           onClick={() => setActiveId(idx)}
         />
       ))}

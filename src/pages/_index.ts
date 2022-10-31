@@ -19,3 +19,4 @@ export { default as RichTextEditorPage } from "./RichTextEditor/RichTextEditorPa
 export { default as FramerPage } from "./Framer/FramerPage";
 export { default as MegaMenuPage } from "./Megamenu/MegaMenuPage";
 export { default as MultiplePanelsPage } from "./MultiplePanels/MultiplePanelsPage";
+export { default as NotFoundPage } from "./NotFoundPage";

@@ -22,6 +22,7 @@ import {
   FramerPage,
   MultiplePanelsPage,
   MegaMenuPage,
+  NotFoundPage,
 } from "pages/_index";
 import Products from "components/_ProductScreen/Products";
 const AllRoutes = () => {
@@ -113,6 +114,10 @@ const AllRoutes = () => {
     {
       path: "/reduxExample",
       element: <Products />,
+    },
+    {
+      path: "*",
+      element: <NotFoundPage />,
     },
   ];
   const mainRouters = useRoutes(routes);

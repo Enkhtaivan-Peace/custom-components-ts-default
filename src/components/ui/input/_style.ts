@@ -8,6 +8,7 @@ import {
 import { IInput } from "./_interface";
 
 export const InputStyled = styled.input<IInput>`
+  width: 100%;
   ${UITextColor}
   border: 1px solid;
   ${UIBorderColor}

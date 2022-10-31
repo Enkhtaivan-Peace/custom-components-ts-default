@@ -92,8 +92,12 @@ export const ElegantBtn = ({ isSubmit, text, onClick, disabled }: IButton) => {
   );
 };
 
-export const IconBtn = ({ icon, color }: IIconButton) => {
-  return <TransparentBtn color={color}>{icon}</TransparentBtn>;
+export const IconBtn = ({ icon, color, onClick }: IIconButton) => {
+  return (
+    <TransparentBtn color={color} onClick={onClick}>
+      {icon}
+    </TransparentBtn>
+  );
 };
 
 export default Button;
