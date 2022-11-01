@@ -21,6 +21,7 @@ export const TextCss = styled.p<IText>`
   ${TextSize}
   /* ${TextColor} */
   ${UITextColor}
+  ${UITextWeight}
   font-style: ${({ italic }) => (italic ? "italic" : "initial")};
 `;
 
@@ -28,4 +29,5 @@ export const LabelCss = styled.label<IText>`
   /* ${TextColor} */
   ${UITextColor}
   ${TextSize}
+  ${UITextWeight}
 `;

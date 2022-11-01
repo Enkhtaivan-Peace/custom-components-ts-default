@@ -1,5 +1,13 @@
 import { faker } from "@faker-js/faker";
 
+export function getDepartments() {
+  let departments: Array<string> = [];
+  for (let i = 0; i < 40; i++) {
+    const dep = faker.commerce.department();
+    departments.push(dep);
+  }
+  return departments;
+}
 export function getUsers() {
   let users: Array<any> = [];
   for (let i = 0; i < 100; i++) {

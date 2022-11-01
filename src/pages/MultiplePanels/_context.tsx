@@ -12,7 +12,9 @@ const MultiplePanelsProvider: FC<{ children: React.ReactNode }> = ({
   const [activeUsers, setActiveUsers] = useState<any>([]);
   const [users, setUsers] = useState<Array<any>>([]);
   const [query, setQuery] = useState<string>("");
+  const [departments, setDepartments] = useState<Array<string>>([]);
 
+  const [chosenItemId, setChosenItemId] = useState<number>(0);
   const updatePanel1ActiveIndex = (value: number) => {
     setPanel1ActiveIndex(value);
   };
@@ -25,22 +27,24 @@ const MultiplePanelsProvider: FC<{ children: React.ReactNode }> = ({
   const updateActiveUsers = (value: any) => {
     setActiveUsers([...activeUsers, value]);
   };
-
   const emptyActiveUsers = () => {
     setActiveUsers([]);
   };
-
   const removeActiveUser = (id: string) => {
     const newActiveUsers = activeUsers.filter(
       (activeUser: any) => activeUser.id !== id
     );
     setActiveUsers(newActiveUsers);
   };
-
   const updateUsers = (values: Array<any>) => {
     setUsers(values);
   };
-
+  const updateDepartments = (values: Array<string>) => {
+    setDepartments(values);
+  };
+  const updateChosenItemId = (value: number) => {
+    setChosenItemId(value);
+  };
   const toggleUserIsWorking = (value: any) => {
     const newUserList = users.map((user) => {
       if (user.id === value.id) {
@@ -61,8 +65,10 @@ const MultiplePanelsProvider: FC<{ children: React.ReactNode }> = ({
         panel1ActiveIndex,
         panel2ActiveIndex,
         panel3ActiveIndex,
+        departments,
         users,
         activeUsers,
+        chosenItemId,
         updateActiveUsers,
         removeActiveUser,
         emptyActiveUsers,
@@ -71,6 +77,8 @@ const MultiplePanelsProvider: FC<{ children: React.ReactNode }> = ({
         updatePanel3ActiveIndex,
         updateUsers,
         toggleUserIsWorking,
+        updateDepartments,
+        updateChosenItemId,
         query,
         updateQuery,
       }}

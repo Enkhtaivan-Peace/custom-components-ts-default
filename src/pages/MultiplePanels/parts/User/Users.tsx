@@ -19,7 +19,6 @@ const Users = () => {
   useEffect(() => {
     updateUsers!(usersjson);
   }, []);
-  console.log(users?.filter((user) => user.firstName === "Easter"));
   return (
     <UsersStyled>
       <Flex xCenter padding={{ pt: 20, pb: 20 }}>

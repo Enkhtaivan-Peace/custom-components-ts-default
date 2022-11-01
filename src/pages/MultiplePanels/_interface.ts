@@ -4,6 +4,8 @@ export interface IMultiplePanels {
   panel3ActiveIndex: number;
   activeUsers: Array<any>;
   users: Array<any>;
+  departments: Array<string>;
+  chosenItemId: number;
   updatePanel1ActiveIndex?: (value: number) => void;
   updatePanel2ActiveIndex?: (value: number) => void;
   updatePanel3ActiveIndex?: (value: number) => void;
@@ -12,6 +14,8 @@ export interface IMultiplePanels {
   emptyActiveUsers: () => void;
   updateUsers?: ([]: any) => void;
   toggleUserIsWorking: (value: any) => void;
+  updateChosenItemId: (value: number) => void;
   query: string;
   updateQuery?: (value: string) => void;
+  updateDepartments?: (values: Array<string>) => void;
 }
