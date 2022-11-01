@@ -99,15 +99,20 @@ export const ElegantBtnCss = styled(ButtonCss)<{ type?: string }>`
 
 export const TransparentBtn = styled(ButtonCss)<{
   variant?: string;
+  disabled?: boolean;
 }>`
   color: ${({ color }) => (color ? color : "initial")};
   ${FontSize}
   border: none;
   border-radius: 200px;
-  cursor: ${({ variant }) => variant === "disabled" && "no-drop"};
+  cursor: ${({ disabled }) => (disabled ? "not-allowed" : "pointer")};
   background: none;
   &:focus {
     outline: none;
+  }
+
+  svg {
+    color: ${({ disabled }) => disabled && "grey"};
   }
 `;
 

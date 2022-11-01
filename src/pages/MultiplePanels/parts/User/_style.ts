@@ -22,5 +22,5 @@ export const ActiveUsersStyled = styled.div`
   padding: 10px;
 `;
 export const ActivePerUser = styled.div`
-  padding: 10px 0;
+  padding: 15px 0;
 `;

@@ -8,7 +8,10 @@ export interface IMultiplePanels {
   updatePanel2ActiveIndex?: (value: number) => void;
   updatePanel3ActiveIndex?: (value: number) => void;
   updateActiveUsers?: (value: Array<any>) => void;
+  removeActiveUser?: (id: string) => void;
+  emptyActiveUsers: () => void;
   updateUsers?: ([]: any) => void;
+  toggleUserIsWorking: (value: any) => void;
   query: string;
   updateQuery?: (value: string) => void;
 }

@@ -26,8 +26,30 @@ const MultiplePanelsProvider: FC<{ children: React.ReactNode }> = ({
     setActiveUsers([...activeUsers, value]);
   };
 
-  const updateUsers = (users: Array<any>) => {
-    setUsers(users);
+  const emptyActiveUsers = () => {
+    setActiveUsers([]);
+  };
+
+  const removeActiveUser = (id: string) => {
+    const newActiveUsers = activeUsers.filter(
+      (activeUser: any) => activeUser.id !== id
+    );
+    setActiveUsers(newActiveUsers);
+  };
+
+  const updateUsers = (values: Array<any>) => {
+    setUsers(values);
+  };
+
+  const toggleUserIsWorking = (value: any) => {
+    const newUserList = users.map((user) => {
+      if (user.id === value.id) {
+        const updatedUser = { ...user, isWorking: !user.isWorking };
+        return updatedUser;
+      }
+      return user;
+    });
+    setUsers(newUserList);
   };
 
   const updateQuery = (value: string) => {
@@ -42,10 +64,13 @@ const MultiplePanelsProvider: FC<{ children: React.ReactNode }> = ({
         users,
         activeUsers,
         updateActiveUsers,
+        removeActiveUser,
+        emptyActiveUsers,
         updatePanel1ActiveIndex,
         updatePanel2ActiveIndex,
         updatePanel3ActiveIndex,
         updateUsers,
+        toggleUserIsWorking,
         query,
         updateQuery,
       }}

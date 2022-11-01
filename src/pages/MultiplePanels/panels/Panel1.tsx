@@ -9,13 +9,8 @@ import { PanelStyled } from "./_style";
 const components: Array<any> = [<Users />, <AddUsers />];
 
 const Panel1 = () => {
-  const { updateUsers, panel1ActiveIndex, users } = useMultiplePanelCtx();
-  useEffect(() => {
-    const fetchedUsers = getUsers();
-    // const sortedUsers = _.sortBy(fetchedUsers, "birthDate");
-    updateUsers!(fetchedUsers);
-  }, []);
-  console.log(users);
+  const { panel1ActiveIndex } = useMultiplePanelCtx();
+
   return (
     <Box bg="#fff">
       <PanelStyled>{components[panel1ActiveIndex!]}</PanelStyled>

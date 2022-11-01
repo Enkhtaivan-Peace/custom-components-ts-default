@@ -1,6 +1,6 @@
 import { IconBtn } from "components/ui/button/Button";
 import { SmallText, Title } from "components/ui/typography/typography";
-import React from "react";
+import React, { useRef, useState } from "react";
 import { Flex } from "styles/globalLayout";
 import { UserStyled } from "./_style";
 import { BiExit } from "react-icons/bi";
@@ -21,10 +21,9 @@ const User = (props: any) => {
     sex,
     isWorking,
   } = props;
-  //   console.log(props);
-  const { updateActiveUsers } = useMultiplePanelCtx();
+  const { updateActiveUsers, toggleUserIsWorking } = useMultiplePanelCtx();
+  const btnRef = useRef() as React.MutableRefObject<HTMLButtonElement>;
   const chooseUser = () => {
-    console.log("choose user function ...", id);
     const selectedUser: any = {
       activeDate,
       avatar,
@@ -37,10 +36,11 @@ const User = (props: any) => {
       id,
       lastName,
       sex,
-      isWorking: true,
     };
     updateActiveUsers!(selectedUser);
+    toggleUserIsWorking!(selectedUser);
   };
+  console.log(isWorking);
   return (
     <UserStyled>
       <Flex column between>
@@ -56,12 +56,14 @@ const User = (props: any) => {
         <SmallText str={30} text={desc} />
       </Flex>
       <IconBtn
+        ref={btnRef}
         icon={<BiExit />}
         onClick={chooseUser}
         color="var(--color-primary)"
+        disabled={isWorking}
       />
     </UserStyled>
   );
 };
 
-export default User;
+export default React.memo(User);

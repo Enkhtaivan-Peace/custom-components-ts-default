@@ -1,4 +1,4 @@
-import React from "react";
+import React, { forwardRef } from "react";
 import {
   TransparentBtn,
   OutlineBtnCss,
@@ -92,12 +92,22 @@ export const ElegantBtn = ({ isSubmit, text, onClick, disabled }: IButton) => {
   );
 };
 
-export const IconBtn = ({ icon, color, onClick }: IIconButton) => {
-  return (
-    <TransparentBtn color={color} onClick={onClick}>
-      {icon}
-    </TransparentBtn>
-  );
-};
+export const IconBtn = forwardRef(
+  (
+    { icon, color, onClick, disabled }: IIconButton,
+    ref: React.ForwardedRef<HTMLButtonElement>
+  ) => {
+    return (
+      <TransparentBtn
+        ref={ref}
+        color={color}
+        onClick={onClick}
+        disabled={disabled ? true : false}
+      >
+        {icon}
+      </TransparentBtn>
+    );
+  }
+);
 
 export default Button;

@@ -1,15 +1,22 @@
 import { Title } from "components/ui/typography/typography";
 import { useMultiplePanelCtx } from "pages/MultiplePanels/_context";
-import React from "react";
+import React, { useEffect } from "react";
 import { Flex } from "styles/globalLayout";
-import { Padding10 } from "styles/spacing";
+import { Padding20 } from "styles/spacing";
 import { ActiveUsersStyled } from "./_style";
 import ActiveUser from "./ActiveUser";
+import { getDifference } from "utils/array";
 const ActiveUsers = () => {
-  const { activeUsers } = useMultiplePanelCtx();
+  const { users, activeUsers, emptyActiveUsers, panel1ActiveIndex } =
+    useMultiplePanelCtx();
+
+  useEffect(() => {
+    /*** panel1 - ийн activeIndex - ийн өөрчлөлтөөс шалтгаалж activeUsers - өөрийгөө хоослох ёстой ***/
+    emptyActiveUsers!();
+  }, [panel1ActiveIndex]);
   return (
     <ActiveUsersStyled>
-      <Flex xCenter padding={Padding10}>
+      <Flex xCenter padding={Padding20}>
         <Title text={"Идэвхтэй ажилтанууд:"} info />
       </Flex>
       {activeUsers!.length > 0 &&
@@ -20,4 +27,4 @@ const ActiveUsers = () => {
   );
 };
 
-export default ActiveUsers;
+export default React.memo(ActiveUsers);
