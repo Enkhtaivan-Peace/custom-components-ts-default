@@ -1,10 +1,8 @@
 import React from "react";
 import Header from "./Header";
 import Sidebar from "./Sidebar";
-import { Flex } from "styles/globalLayout";
 import Content from "./Content";
 import Footer from "./Footer";
-import { useWindowSize } from "usehooks-ts";
 import styled from "styled-components";
 import { Variant } from "styles/styleTypes";
 
@@ -18,7 +16,6 @@ interface ILayout {
   children?: React.ReactNode;
 }
 const Layout: React.FC<ILayout> = ({ children }) => {
-  const windowSize = useWindowSize();
   return (
     <AppWrapper>
       <Header shadow />

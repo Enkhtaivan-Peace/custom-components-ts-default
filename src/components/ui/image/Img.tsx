@@ -3,6 +3,7 @@ import { ImageCss } from "./_style";
 import { IImg } from "./_interface";
 const Img = ({ src, width, height, ratio, alt }: IImg) => {
   const id = useId();
+  console.log(src);
   return (
     <ImageCss
       loading="lazy"
