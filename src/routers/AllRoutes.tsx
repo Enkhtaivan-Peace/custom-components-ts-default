@@ -8,6 +8,7 @@ import {
   ButtonPage,
   HeaderPage,
   SliderPage,
+  RouleteSliderPage,
   FormPage,
   FormElementsPage,
   TablePage,
@@ -20,6 +21,7 @@ import {
   RichTextEditorPage,
   InfiniteScrollPage,
   FramerPage,
+  GsapPage,
   MultiplePanelsPage,
   MegaMenuPage,
   NotFoundPage,
@@ -68,6 +70,10 @@ const AllRoutes = () => {
       element: <SliderPage />,
     },
     {
+      path: "/rouleteSlider",
+      element: <RouleteSliderPage />,
+    },
+    {
       path: "/grid",
       element: <GridPage />,
     },
@@ -106,6 +112,10 @@ const AllRoutes = () => {
     {
       path: "/multiplePanels",
       element: <MultiplePanelsPage />,
+    },
+    {
+      path: "/gsap",
+      element: <GsapPage />,
     },
     {
       path: "/framer",

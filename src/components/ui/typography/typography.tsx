@@ -3,6 +3,7 @@ import { TitleCss, TextCss, LabelCss } from "./_style";
 import { ISize, IText, IVariant, IWeight, Variant } from "styles/styleTypes";
 
 interface IWord extends ISize, IText, IVariant, IWeight {
+  id?: string;
   str?: number;
   color?: string;
   fontSize?: number;
