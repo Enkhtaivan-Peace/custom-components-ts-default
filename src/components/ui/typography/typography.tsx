@@ -1,4 +1,4 @@
-import React from "react";
+import React, { forwardRef } from "react";
 import { TitleCss, TextCss, LabelCss } from "./_style";
 import { ISize, IText, IVariant, IWeight, Variant } from "styles/styleTypes";
 
@@ -8,14 +8,16 @@ interface IWord extends ISize, IText, IVariant, IWeight {
   color?: string;
   fontSize?: number;
 }
-export const Title = (props: IWord) => {
-  const { text, str } = props;
-  return (
-    <TitleCss {...props}>
-      {str ? text.substring(0, str) + " ..." : text}
-    </TitleCss>
-  );
-};
+export const Title = forwardRef(
+  (props: IWord, ref: React.ForwardedRef<any>) => {
+    const { text, str } = props;
+    return (
+      <TitleCss ref={ref} {...props}>
+        {str ? text.substring(0, str) + " ..." : text}
+      </TitleCss>
+    );
+  }
+);
 /*** no fluid Text ***/
 export const Text = (props: IWord) => {
   const { fontSize, italic, text, str } = props;

@@ -38,7 +38,6 @@ export const CircleStyled = styled.div`
   border-radius: 50%;
   background: lightcoral;
   position: relative;
-  rotate: 180deg;
   transition: var(--transition);
   /* animation: ${rotate} 45s infinite ease; */
   div {
