@@ -21,7 +21,6 @@ interface IModal {
 }
 const MainModal = ({
   children,
-  variant,
   title,
   icon,
   onClose,

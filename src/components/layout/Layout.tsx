@@ -7,6 +7,7 @@ import styled from "styled-components";
 import { Variant } from "styles/styleTypes";
 
 const AppWrapper = styled.div`
+  position: relative;
   background: rgba(245, 245, 245, 0.8);
 `;
 const PanelWrapper = styled.div`
@@ -20,7 +21,11 @@ const Layout: React.FC<ILayout> = ({ children }) => {
     <AppWrapper>
       <Header shadow />
       <PanelWrapper>
-        <Sidebar variant={Variant.DISABLED} margin={{ mt: 10, mb: 10 }} />
+        <Sidebar
+          variant={Variant.DISABLED}
+          margin={{ mt: 10, mb: 10 }}
+          padding={{ pb: 100 }}
+        />
         <Content variant={Variant.DISABLED}>{children}</Content>
       </PanelWrapper>
       <Footer variant={Variant.DISABLED} />

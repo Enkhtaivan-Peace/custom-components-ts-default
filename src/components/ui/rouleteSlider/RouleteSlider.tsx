@@ -195,9 +195,9 @@ const RouleteSlider = (props: IRouleteSlider) => {
       },
       touchmove: (event: any) => {
         pos.dx = event.touches[0].clientX - pos.x;
-        const radius = pos.dx / 200;
+        const radius = +(pos.dx / 200);
         let rotate = getRotationAngle();
-        gsap.to(circleRoulete, { duration: 0.5, rotation: rotate + +radius });
+        gsap.to(circleRoulete, { duration: 0.5, rotation: rotate + radius });
       },
       touchend: () => {
         document.removeEventListener("touchmove", handler.touchmove);

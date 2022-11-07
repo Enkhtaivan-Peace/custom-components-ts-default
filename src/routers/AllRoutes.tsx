@@ -24,6 +24,7 @@ import {
   GsapPage,
   MultiplePanelsPage,
   MegaMenuPage,
+  ToasterPage,
   NotFoundPage,
 } from "pages/_index";
 import Products from "components/_ProductScreen/Products";
@@ -120,6 +121,10 @@ const AllRoutes = () => {
     {
       path: "/framer",
       element: <FramerPage />,
+    },
+    {
+      path: "/toaster",
+      element: <ToasterPage />,
     },
     {
       path: "/reduxExample",

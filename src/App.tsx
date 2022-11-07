@@ -10,21 +10,24 @@ import { GlobalModalProvider } from "components/ui/modal/context";
 import Sidebarmenu from "components/ui/sidebarmenu/Sidebarmenu";
 import { useAppSelector } from "redux/hooks";
 import { selectGlobalStore } from "redux/global/globalSlice";
+import { ToasterProvider } from "components/ui/toaster/_context";
 function App() {
   const [theme] = useState(lightTheme);
   const { isSidebarOpen } = useAppSelector(selectGlobalStore);
   return (
     <ThemeProvider theme={theme}>
       <GlobalModalProvider>
-        <GlobalStyle />
-        <BrowserRouter>
-          <AnimatePresence>
-            <Layout>
-              <AllRoutes />
-            </Layout>
-            <Sidebarmenu key={"sidebarmenu"} open={isSidebarOpen} />
-          </AnimatePresence>
-        </BrowserRouter>
+        <ToasterProvider>
+          <GlobalStyle />
+          <BrowserRouter>
+            <AnimatePresence>
+              <Layout>
+                <AllRoutes />
+              </Layout>
+              <Sidebarmenu key={"sidebarmenu"} open={isSidebarOpen} />
+            </AnimatePresence>
+          </BrowserRouter>
+        </ToasterProvider>
       </GlobalModalProvider>
     </ThemeProvider>
   );

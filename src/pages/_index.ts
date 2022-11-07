@@ -19,6 +19,7 @@ export { default as GsapPage } from "./Gsap/GsapPage";
 export { default as InfiniteScrollPage } from "./InfiniteScroll/InfiniteScrollPage";
 export { default as RichTextEditorPage } from "./RichTextEditor/RichTextEditorPage";
 export { default as FramerPage } from "./Framer/FramerPage";
+export { default as ToasterPage } from "./Toaster/ToasterPage";
 export { default as MegaMenuPage } from "./Megamenu/MegaMenuPage";
 export { default as MultiplePanelsPage } from "./MultiplePanels/MultiplePanelsPage";
 export { default as NotFoundPage } from "./NotFoundPage";
