@@ -1,4 +1,5 @@
 export { default as AccordionPage } from "./Accordion/AccordionPage";
+export { default as TooltipPage } from "./Tooltip/TooltipPage";
 export { default as ListPage } from "./List/ListPage";
 export { default as HomePage } from "./Home/HomePage";
 export { default as HamburgerPage } from "./Hamburger/HamburgerPage";

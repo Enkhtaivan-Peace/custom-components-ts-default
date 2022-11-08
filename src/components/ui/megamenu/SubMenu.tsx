@@ -7,7 +7,7 @@ const SubMenu = () => {
   const { isSubmenuOpen, closeSubmenu } = useMegaMenuContext();
   const [searchParams, setSearchParams] = useSearchParams();
   const handleClick = (query: string): void => {
-    setSearchParams(`page=${query}`);
+    setSearchParams(`page=&sub_menu=${query}`);
     closeSubmenu!();
   };
   useEffect(() => {
