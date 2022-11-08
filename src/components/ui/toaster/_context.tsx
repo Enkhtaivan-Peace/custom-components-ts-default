@@ -6,6 +6,13 @@ import {
   DeleteToaster,
   HiddenToaster,
 } from "./toasters";
+
+export enum TOASTER_POSITION {
+  TOP = "top",
+  BOTTOM = "bottom",
+  LEFT = "left",
+  RIGHT = "right",
+}
 export const TOASTER_TYPES = {
   CREATE_TOASTER: "CREATE_TOASTER",
   DELETE_TOASTER: "DELETE_TOASTER",
@@ -42,7 +49,13 @@ const ToasterProvider: FC<{ children: React.ReactNode }> = ({ children }) => {
     setStore({
       ...store,
       //   toasterType: null,
-      toasterProps: {},
+      // toasterProps: {},
+    });
+  };
+  const changeStore = (value: any) => {
+    setStore({
+      ...store,
+      [value]: value,
     });
   };
 
@@ -59,6 +72,8 @@ const ToasterProvider: FC<{ children: React.ReactNode }> = ({ children }) => {
         hideToaster,
         toasterType,
         offToast,
+        store,
+        changeStore,
       }}
     >
       {renderToasterComponent()}
