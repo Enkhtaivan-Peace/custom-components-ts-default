@@ -1,8 +1,8 @@
 import React, { useState, useRef } from "react";
 import { ITooltip } from "./_interface";
-import { TooltipStyled, TipText } from "./_style";
+import { TooltipStyled, Tipbox, TipText } from "./_style";
 const Tooltip = (props: ITooltip) => {
-  const { text } = props;
+  const { text, tipView, tipText } = props;
   const tooltipRef = useRef() as React.MutableRefObject<HTMLDivElement>;
   const [isHover, setIsHover] = useState<boolean>(false);
 
@@ -13,10 +13,9 @@ const Tooltip = (props: ITooltip) => {
       onMouseLeave={() => setIsHover(false)}
     >
       {text}
-      <TipText isHover={isHover} {...props}>
-        {" "}
-        Tooltip text{" "}
-      </TipText>
+      <Tipbox isHover={isHover} {...props}>
+        {tipView ? tipView : <TipText>{tipText}</TipText>}
+      </Tipbox>
     </TooltipStyled>
   );
 };

@@ -24,13 +24,17 @@ export const TooltipStyled = styled.div`
 interface ITiptext extends ITooltip {
   isHover?: boolean;
 }
-export const TipText = styled.span<ITiptext>`
-  width: 120px;
+export const Tipbox = styled.span<ITiptext>`
+  width: 100%;
   /* visibility: visible; */
   visibility: ${({ isHover }) => (isHover ? "visible" : "hidden")};
   position: absolute;
   ${CheckTooltipPosition}
   padding: 3px;
-  background-color: grey;
   border-radius: 3px;
+`;
+export const TipText = styled.p`
+  min-width: fit-content;
+  white-space: nowrap;
+  background-color: grey;
 `;

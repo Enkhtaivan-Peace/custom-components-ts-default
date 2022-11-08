@@ -4,4 +4,6 @@ export interface ITooltip {
   left?: boolean;
   bottom?: boolean;
   right?: boolean;
+  tipView?: JSX.Element;
+  tipText?: string;
 }
