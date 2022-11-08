@@ -1,6 +1,7 @@
 import React from "react";
 import { useRoutes } from "react-router-dom";
 import {
+  AccordionPage,
   ListPage,
   HomePage,
   HamburgerPage,
@@ -33,6 +34,10 @@ const AllRoutes = () => {
     {
       path: "/",
       element: <HomePage />,
+    },
+    {
+      path: "/accordion",
+      element: <AccordionPage />,
     },
     {
       path: "/hamburger",

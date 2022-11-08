@@ -18,8 +18,9 @@ const Menu: React.FC<IMenu> = ({ padding, margin, column }): JSX.Element => {
       column={column}
     >
       <MenuItem text="Нүүр" href="/" />
-      <MenuItem text="Лист" href="/list" />
-      <MenuItem text="Грид" href="/grid" />
+      <MenuItem text="Accordion" href="/accordion" />
+      <MenuItem text="List" href="/list" />
+      <MenuItem text="Grid" href="/grid" />
       <MenuItem text="Typography" href="/typography" />
       <MenuItem text="Form" href="/form" />
       <MenuItem text="Form Elements" href="/formElements" />
