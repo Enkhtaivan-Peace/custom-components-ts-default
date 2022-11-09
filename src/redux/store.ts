@@ -3,11 +3,11 @@ import uiStore from "common/ui/uiStore";
 import cookieStore from "common/cookie/cookieStore";
 import counterReducer from "./counter/counterSlice";
 import productReducer from "./product/productSlice";
-import globalReducer from "./global/globalSlice";
+import sidebarReducer from "./sidebar/sidebarSlice";
 import storageStore from "common/storage/storageStore";
 export const store = configureStore({
   reducer: {
-    global: globalReducer,
+    sidebar: sidebarReducer,
     ui: uiStore,
     cookies: cookieStore,
     storage: storageStore,

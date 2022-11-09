@@ -1,6 +1,6 @@
 import { useDispatch } from "react-redux";
 import { rdxRemoveStorage, rdxSetStorage } from "./storageStore";
-import { Storage } from "./_interface";
+import { Storage } from "./_enums";
 
 export function useLocal() {
   const dispatch = useDispatch();

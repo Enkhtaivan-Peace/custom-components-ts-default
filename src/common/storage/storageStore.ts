@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { Storage } from "./_interface";
+import { Storage } from "./_enums";
 
 const name = "storage";
 

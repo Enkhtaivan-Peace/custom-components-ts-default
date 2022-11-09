@@ -9,7 +9,7 @@ import { AnimatePresence } from "framer-motion";
 import { GlobalModalProvider } from "components/ui/modal/context";
 import Sidebarmenu from "components/ui/sidebarmenu/Sidebarmenu";
 import { useAppSelector } from "redux/hooks";
-import { selectGlobalStore } from "redux/global/globalSlice";
+import { selectGlobalStore } from "redux/sidebar/sidebarSlice";
 import { ToasterProvider } from "components/ui/toaster/_context";
 import { config } from "common/config/config";
 function App() {

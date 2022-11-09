@@ -2,7 +2,7 @@ import { Counter } from "components/Counter/Counter";
 import Hamburger from "components/ui/hamburger/Hamburger";
 import { SmallText } from "components/ui/typography/typography";
 import React from "react";
-import { selectGlobalStore, toggleSidebar } from "redux/global/globalSlice";
+import { selectGlobalStore, toggleSidebar } from "redux/sidebar/sidebarSlice";
 import { useAppDispatch, useAppSelector } from "redux/hooks";
 
 const SidebarPage = () => {

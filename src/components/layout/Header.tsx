@@ -5,7 +5,7 @@ import { useWindowSize } from "usehooks-ts";
 import Hamburger from "components/ui/hamburger/Hamburger";
 import { IVariant, Variant } from "styles/styleTypes";
 import { useAppDispatch, useAppSelector } from "redux/hooks";
-import { selectGlobalStore, toggleSidebar } from "redux/global/globalSlice";
+import { selectGlobalStore, toggleSidebar } from "redux/sidebar/sidebarSlice";
 interface IHeader extends IVariant {
   height?: number;
   padding?: IPadding;
