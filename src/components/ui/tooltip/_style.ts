@@ -37,4 +37,5 @@ export const TipText = styled.p`
   min-width: fit-content;
   white-space: nowrap;
   background-color: grey;
+  border-radius: 3px;
 `;

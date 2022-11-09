@@ -15,7 +15,7 @@ const TooltipPageStyled = styled.div`
 
 const CustomTipView = (): JSX.Element => {
   return (
-    <div>
+    <div style={{ width: "500px!important", background: "yellow" }}>
       <Title
         text="өгөгдөл харуулах өөрийн custom компонэнт - ийг дамжуулах боломжтой"
         danger

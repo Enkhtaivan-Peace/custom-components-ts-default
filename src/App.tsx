@@ -11,9 +11,12 @@ import Sidebarmenu from "components/ui/sidebarmenu/Sidebarmenu";
 import { useAppSelector } from "redux/hooks";
 import { selectGlobalStore } from "redux/global/globalSlice";
 import { ToasterProvider } from "components/ui/toaster/_context";
+import { config } from "common/config/config";
 function App() {
   const [theme] = useState(lightTheme);
   const { isSidebarOpen } = useAppSelector(selectGlobalStore);
+  console.log(config.Url.BACKEND_URL);
+
   return (
     <ThemeProvider theme={theme}>
       <GlobalModalProvider>
