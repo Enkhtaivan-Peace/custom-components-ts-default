@@ -16,7 +16,9 @@ const cookiesSlice = createSlice({
       Cookie.set(action.payload.name, action.payload.value, { expires: temp });
     },
     rdxRemoveCookie(_, action: PayloadAction<string>) {
-      Cookie.remove(action.payload, { path: "" });
+      // Cookie.remove(action.payload, { path: "" });
+      document.cookie =
+        action.payload + "=; expires=Thu, 01 Jan 1970 00:00:01 GMT;";
     },
   },
 });

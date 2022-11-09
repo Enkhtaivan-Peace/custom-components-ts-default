@@ -35,16 +35,13 @@ const Header: React.FC<IHeader> = (props) => {
   const windowSize = useWindowSize();
   const { isSidebarOpen } = useAppSelector(selectGlobalStore);
   const dispatch = useAppDispatch();
-  const navigate = useNavigate();
   const { logout } = useAuth();
   const handleClick = () => {
     dispatch(toggleSidebar({}));
   };
 
   const handleLogout = async () => {
-    logout()
-      .then(() => console.log("aaa"))
-      .catch((e) => console.error(e));
+    logout();
   };
   return (
     <HeaderCss

@@ -14,19 +14,17 @@ const useAuth = () => {
     dispatch(loginUser(loginData));
   }
 
-  async function logout() {
+  function logout() {
     dispatch(logoutUser());
-    if (!auth.user) {
-      removeCookie("access_token");
-    }
+    removeCookie("access_token");
   }
 
   useEffect(() => {
     const parsedToken = parseToken(auth.token);
-    if (auth.token) {
+    if (auth.user && auth.token) {
       setCookie("access_token", auth.token, parsedToken.exp);
     }
-  }, [auth.token]);
+  }, [auth.user]);
 
   return { auth, login, logout };
 };
