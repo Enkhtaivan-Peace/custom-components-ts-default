@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { sliderImages } from "utils/AllImages";
+import { sliderImages } from "utils/allImages";
 import Slide from "./Slide";
 const Slider = () => {
   const [items, setItems] = useState<Array<any>>([]);

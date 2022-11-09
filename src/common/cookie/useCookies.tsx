@@ -9,7 +9,7 @@ import { rdxRemoveCookie, rdxSetCookie } from "./cookieStore";
 const useCookies = () => {
   const dispatch = useDispatch();
 
-  const set = async (
+  const setCookie = async (
     name: string,
     value: string,
     expire: string
@@ -17,16 +17,16 @@ const useCookies = () => {
     dispatch(rdxSetCookie({ name, value, expire }));
   };
 
-  const get = async (name: string): Promise<string | undefined> => {
+  const getCookie = async (name: string): Promise<string | undefined> => {
     const value = document.cookie.match("(^|;) ?" + name + "=([^;]*)(;|$)");
     return value ? unescape(value[2]) : undefined;
   };
 
-  const remove = async (name: string): Promise<void> => {
+  const removeCookie = async (name: string): Promise<void> => {
     dispatch(rdxRemoveCookie(name));
   };
 
-  return { set, get, remove };
+  return { setCookie, getCookie, removeCookie };
 };
 
 export async function getCookies(name: string): Promise<string | undefined> {

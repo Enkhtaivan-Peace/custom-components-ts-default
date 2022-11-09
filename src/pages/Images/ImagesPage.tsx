@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Img from "components/ui/image/Img";
 import { Flex, Grid } from "styles/globalLayout";
-import { Images } from "utils/AllImages";
+import { Images } from "utils/allImages";
 import axios from "axios";
 import { Title } from "components/ui/typography/typography";
 import LazyLoadImg from "components/ui/image/LazyLoadImg";

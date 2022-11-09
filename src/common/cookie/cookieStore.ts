@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-
+import Cookie from "js-cookie";
 const name = "cookies";
 
 const cookiesSlice = createSlice({
@@ -13,10 +13,10 @@ const cookiesSlice = createSlice({
       const now = new Date().getTime();
       const max = new Date(action.payload.expire).getTime();
       const temp = Math.floor((max - now) / 1000);
-      document.cookie = `${action.payload.name}=${action.payload.value};max-age=${temp};path=/;`;
+      Cookie.set(action.payload.name, action.payload.value, { expires: temp });
     },
     rdxRemoveCookie(_, action: PayloadAction<string>) {
-      document.cookie = `${action.payload}=;expires=Thu, 01 Jan 1970 00:00:01 GMT;path=/;`;
+      Cookie.remove(action.payload, { path: "" });
     },
   },
 });

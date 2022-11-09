@@ -8,6 +8,7 @@ import {
   Border,
 } from "./styledFunctions";
 export const Flex = styled.div<{
+  fullWidth?: boolean;
   width?: number;
   gap?: number;
   column?: boolean;
@@ -26,7 +27,8 @@ export const Flex = styled.div<{
   display: flex;
   flex-direction: ${({ column }) => (column ? "column" : "row")};
   flex-wrap: wrap;
-  width: ${({ width }) => (width && `${width}px`) || "auto"};
+  width: ${({ width, fullWidth }) =>
+    fullWidth ? "100%" : (width && `${width}px`) || "auto"};
   gap: ${({ gap }) => (gap ? gap : "0")}px;
   ${Padding}
   ${Margin}

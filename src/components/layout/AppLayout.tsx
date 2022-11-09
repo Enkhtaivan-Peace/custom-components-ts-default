@@ -16,7 +16,7 @@ const PanelWrapper = styled.div`
 interface ILayout {
   children?: React.ReactNode;
 }
-const Layout: React.FC<ILayout> = ({ children }) => {
+const AppLayout: React.FC<ILayout> = ({ children }) => {
   return (
     <AppWrapper>
       <Header shadow />
@@ -33,4 +33,4 @@ const Layout: React.FC<ILayout> = ({ children }) => {
   );
 };
 
-export default Layout;
+export default AppLayout;

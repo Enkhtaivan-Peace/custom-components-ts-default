@@ -1,12 +1,14 @@
 import { configureStore, ThunkAction, Action } from "@reduxjs/toolkit";
 import uiStore from "common/ui/uiStore";
 import cookieStore from "common/cookie/cookieStore";
+import storageStore from "common/storage/storageStore";
 import counterReducer from "./counter/counterSlice";
 import productReducer from "./product/productSlice";
 import sidebarReducer from "./sidebar/sidebarSlice";
-import storageStore from "common/storage/storageStore";
+import authReducer from "./auth/authSlice";
 export const store = configureStore({
   reducer: {
+    auth: authReducer,
     sidebar: sidebarReducer,
     ui: uiStore,
     cookies: cookieStore,
