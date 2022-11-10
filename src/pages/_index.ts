@@ -18,6 +18,7 @@ export { default as ImagesPage } from "./Images/ImagesPage";
 export { default as SidebarPage } from "./Sidebar/SidebarPage";
 export { default as TabsPage } from "./Tabs/TabsPage";
 export { default as GsapPage } from "./Gsap/GsapPage";
+export { default as LoaderPage } from "./Loader/LoaderPage";
 export { default as InfiniteScrollPage } from "./InfiniteScroll/InfiniteScrollPage";
 export { default as RichTextEditorPage } from "./RichTextEditor/RichTextEditorPage";
 export { default as FramerPage } from "./Framer/FramerPage";

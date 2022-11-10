@@ -27,6 +27,7 @@ import {
   MultiplePanelsPage,
   MegaMenuPage,
   ToasterPage,
+  LoaderPage,
   NotFoundPage,
 } from "pages/_index";
 import Products from "components/_ProductScreen/Products";
@@ -47,6 +48,10 @@ const AllRoutes = () => {
     {
       path: "/hamburger",
       element: <HamburgerPage />,
+    },
+    {
+      path: "/loader",
+      element: <LoaderPage />,
     },
     {
       path: "/form",

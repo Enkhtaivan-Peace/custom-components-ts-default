@@ -1,6 +1,7 @@
 import styled, { css } from "styled-components";
 import { IVariant } from "styles/styleTypes";
 import { ISize, IWeight } from "styles/styleTypes";
+
 export const UITextColor = css<IVariant>`
   color: ${(props) =>
     props.primary
@@ -67,7 +68,7 @@ export const UIBackgroundColor = css<IVariant>`
       ? "var(--color-dark)"
       : props.disabled
       ? "grey"
-      : "initial"};
+      : "#fff"};
 `;
 
 interface IUIBorder extends IVariant {
