@@ -1,16 +1,13 @@
-import useCookies from "common/cookie/useCookies";
-import { getLocal } from "common/storage/storageHook";
 import AppLayout from "components/layout/AppLayout";
 import LoginPage from "pages/Login/LoginPage";
-import React, { FC, Suspense, useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { Suspense } from "react";
 import useAuth from "redux/auth/useAuth";
 import { IProtectedRoute } from "./_interface";
 
 const ProtectedRoute = ({ children }: IProtectedRoute) => {
-  const { auth } = useAuth();
+  const { accessToken } = useAuth();
 
-  return auth.user ? (
+  return accessToken ? (
     <AppLayout>
       <Suspense fallback={<div>spinner</div>}>{children}</Suspense>
     </AppLayout>
@@ -19,4 +16,4 @@ const ProtectedRoute = ({ children }: IProtectedRoute) => {
   );
 };
 
-export default ProtectedRoute;
+export default React.memo(ProtectedRoute);
