@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { BrowserRouter } from "react-router-dom";
 import { ThemeProvider } from "styled-components";
 import GlobalStyle from "styles/global";
@@ -13,9 +13,26 @@ import { useAppSelector } from "redux/hooks";
 import { selectGlobalStore } from "redux/sidebar/sidebarSlice";
 import { ToasterProvider } from "components/ui/toaster/_context";
 import { config } from "common/config/config";
+import Cookies from "js-cookie";
+import { getLocal, setLocal } from "common/storage/storageHook";
+import useAuth from "redux/auth/useAuth";
+
 function App() {
   const [theme] = useState(lightTheme);
   const { isSidebarOpen } = useAppSelector(selectGlobalStore);
+  const { login, logout } = useAuth();
+  useEffect(() => {
+    const cookieToken = Cookies.get("access_token");
+    if (cookieToken) {
+      const localUser = JSON.parse(getLocal("authUser")!);
+      login({
+        email: localUser?.email,
+        password: "1234",
+      });
+    } else {
+      logout();
+    }
+  }, []);
   return (
     <ThemeProvider theme={theme}>
       <GlobalModalProvider>

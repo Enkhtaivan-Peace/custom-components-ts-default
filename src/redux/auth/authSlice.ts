@@ -21,6 +21,7 @@ export const loginUser = createAsyncThunk(
       );
       return response;
     } catch (e: any) {
+      // return e?.response?.data;
       throw new Error(e);
     }
   }
@@ -50,10 +51,10 @@ const authSlice = createSlice({
       })
       .addCase(loginUser.fulfilled, (state, action) => {
         state.status = "idle";
-        state.success = action.payload.success;
-        state.user = action.payload.user;
-        state.token = action.payload.token;
-        state.message = action.payload.message;
+        state.success = action?.payload?.success;
+        state.user = action?.payload?.user;
+        state.token = action?.payload?.token;
+        state.message = action?.payload?.message;
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.status = "failed";
@@ -64,6 +65,7 @@ const authSlice = createSlice({
       .addCase(logoutUser.fulfilled, (state, action) => {
         state.status = "idle";
         state.success = action.payload.success;
+        state.token = null;
         state.message = action.payload.message;
         state.user = null;
       })

@@ -68,7 +68,7 @@ export const UIBackgroundColor = css<IVariant>`
       ? "var(--color-dark)"
       : props.disabled
       ? "grey"
-      : "#fff"};
+      : "initial"};
 `;
 
 interface IUIBorder extends IVariant {
