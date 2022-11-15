@@ -23,11 +23,12 @@ function App() {
   const { login, logout } = useAuth();
   useEffect(() => {
     const cookieToken = Cookies.get("access_token");
-    if (cookieToken) {
-      const localUser = JSON.parse(getLocal("authUser")!);
+    const localPass = getLocal("authPass")!;
+    const localUser = JSON.parse(getLocal("authUser")!);
+    if (cookieToken && localUser && localPass) {
       login({
         email: localUser?.email,
-        password: "1234",
+        password: localPass,
       });
     } else {
       logout();

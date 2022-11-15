@@ -1,9 +1,9 @@
 import { useInputText } from "common/ui/inputHooks";
-import React, { useRef, useState } from "react";
+import React, { useState, forwardRef } from "react";
 import Input from "./Input";
 import { IInput } from "./_interface";
 
-const InputUI = (props: IInput) => {
+const InputUI = (props: IInput, ref: React.ForwardedRef<HTMLInputElement>) => {
   const {
     inputname,
     isError,
@@ -30,7 +30,7 @@ const InputUI = (props: IInput) => {
   const [inputVal, setInputVal] = useState<string | number | null>(
     defaultValue ? defaultValue : null
   );
-  const ref = useRef() as React.MutableRefObject<HTMLInputElement>;
+  // const ref = useRef() as React.MutableRefObject<HTMLInputElement>;
   const { inputTextValue: updatedVal } = useInputText(inputname, inputVal);
 
   const handleChange = (e: React.ChangeEvent<any>) => {
@@ -65,4 +65,4 @@ const InputUI = (props: IInput) => {
   );
 };
 
-export default InputUI;
+export default forwardRef(InputUI);

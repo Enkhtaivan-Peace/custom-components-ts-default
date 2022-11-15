@@ -6,15 +6,14 @@ import useAuth from "redux/auth/useAuth";
 import { IProtectedRoute } from "./_interface";
 
 const ProtectedRoute = ({ children }: IProtectedRoute) => {
-  const { accessToken, auth } = useAuth();
+  const { localUser, auth } = useAuth();
   const navigate = useNavigate();
   React.useEffect(() => {
-    if (!auth.user) {
+    if (!localUser) {
       navigate("/login");
     }
-    console.log("protected route renders ...");
   }, [auth.user]);
-  return accessToken ? (
+  return auth.user ? (
     <AppLayout>
       <Suspense fallback={<div>spinner</div>}>{children}</Suspense>
     </AppLayout>

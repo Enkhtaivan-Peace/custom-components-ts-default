@@ -1,5 +1,10 @@
 import { IAuthState, ILoginData, IResLogin } from "./_interface";
-import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
+import {
+  createAsyncThunk,
+  createSlice,
+  isRejectedWithValue,
+  PayloadAction,
+} from "@reduxjs/toolkit";
 import { RootState } from "redux/store";
 import { getModel, postModel } from "common/axios/crud";
 
@@ -13,7 +18,7 @@ const initialAuthState: IAuthState = {
 
 export const loginUser = createAsyncThunk(
   "auth/userLogin",
-  async (loginUserData: ILoginData) => {
+  async (loginUserData: ILoginData, { rejectWithValue }) => {
     try {
       const response = await postModel(
         "adminPanel/admins/login",
@@ -22,7 +27,7 @@ export const loginUser = createAsyncThunk(
       return response;
     } catch (e: any) {
       // return e?.response?.data;
-      throw new Error(e);
+      return rejectWithValue(e.response.data);
     }
   }
 );
@@ -56,8 +61,10 @@ const authSlice = createSlice({
         state.token = action?.payload?.token;
         state.message = action?.payload?.message;
       })
-      .addCase(loginUser.rejected, (state, action) => {
+      .addCase(loginUser.rejected, (state, action: PayloadAction<any>) => {
+        console.log("action", action);
         state.status = "failed";
+        state.message = action?.payload?.error.message;
       })
       .addCase(logoutUser.pending, (state, action) => {
         state.status = "loading";
@@ -69,8 +76,9 @@ const authSlice = createSlice({
         state.message = action.payload.message;
         state.user = null;
       })
-      .addCase(logoutUser.rejected, (state, action) => {
+      .addCase(logoutUser.rejected, (state, action: PayloadAction<any>) => {
         state.status = "failed";
+        state.success = false;
       });
   },
 });
