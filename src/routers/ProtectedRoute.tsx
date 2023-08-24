@@ -13,13 +13,18 @@ const ProtectedRoute = ({ children }: IProtectedRoute) => {
       navigate("/login");
     }
   }, [auth.user]);
-  return auth.user ? (
+  // return auth.user ? (
+  //   <AppLayout>
+  //     <Suspense fallback={<div>spinner</div>}>{children}</Suspense>
+  //   </AppLayout>
+  // ) : (
+  //   <LoginPage />
+  // );
+  return (
     <AppLayout>
-      <Suspense fallback={<div>spinner</div>}>{children}</Suspense>
+        <Suspense fallback={<div>spinner</div>}>{children}</Suspense>
     </AppLayout>
-  ) : (
-    <LoginPage />
-  );
+  )
 };
 
 export default ProtectedRoute;
